@@ -1,0 +1,8 @@
+Pack: Digging Underground
+URL: https://opengameart.org/content/digging-underground
+Author (OpenGameArt submitter): Almitory
+Licence(s) listed on the page: CC-BY 4.0, CC-BY 3.0, CC-BY-SA 4.0, CC-BY-SA 3.0, GPL 3.0, GPL 2.0, OGA-BY 3.0, CC0
+Licence used: CC0
+Attribution instructions on page: (none)
+Licence text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+Evidence: archived page HTML in dl/oga/digging-underground/page.html (fetched 2026-12-27)

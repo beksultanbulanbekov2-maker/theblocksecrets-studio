@@ -1,0 +1,8 @@
+Pack: 51 UI sound effects (buttons, switches and clicks)
+URL: https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks
+Author (OpenGameArt submitter): Kenney
+Licence(s) listed on the page: CC0
+Licence used: CC0
+Attribution instructions on page: Credit "Kenney.nl" or "www.kenney.nl", this is not mandatory.
+Licence text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+Evidence: archived page HTML in dl/oga/51-ui-sound-effects-buttons-switches-and-clicks/page.html (fetched 2026-12-27)

@@ -1,0 +1,8 @@
+Pack: Gem collect SFX
+URL: https://opengameart.org/content/gem-collect-sfx
+Author (OpenGameArt submitter): Bobjt
+Licence(s) listed on the page: CC0
+Licence used: CC0
+Attribution instructions on page: (none)
+Licence text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+Evidence: archived page HTML in dl/oga/gem-collect-sfx/page.html (fetched 2026-12-27)

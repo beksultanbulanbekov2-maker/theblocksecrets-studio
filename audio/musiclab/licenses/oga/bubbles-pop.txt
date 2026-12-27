@@ -1,0 +1,8 @@
+Pack: bubbles 'pop'
+URL: https://opengameart.org/content/bubbles-pop
+Author (OpenGameArt submitter): farfadet46
+Licence(s) listed on the page: CC0
+Licence used: CC0
+Attribution instructions on page: nothing to do, just use it :)
+Licence text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+Evidence: archived page HTML in dl/oga/bubbles-pop/page.html (fetched 2026-12-27)

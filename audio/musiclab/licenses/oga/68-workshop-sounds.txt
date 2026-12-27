@@ -1,0 +1,8 @@
+Pack: 68 Workshop Sounds
+URL: https://opengameart.org/content/68-workshop-sounds
+Author (OpenGameArt submitter): bart
+Licence(s) listed on the page: CC0
+Licence used: CC0
+Attribution instructions on page: (none)
+Licence text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+Evidence: archived page HTML in dl/oga/68-workshop-sounds/page.html (fetched 2026-12-27)
