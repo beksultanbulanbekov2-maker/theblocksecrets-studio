@@ -1,0 +1,7 @@
+*.mp4
+*.wav
+*.ogg
+*.zip
+frames/
+__pycache__/
+*.blend1
