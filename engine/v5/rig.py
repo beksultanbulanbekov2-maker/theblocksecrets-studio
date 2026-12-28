@@ -137,7 +137,7 @@ class Char:
     # ---------------------------------------------------------- materials
     def m(self, c):
         if c == "skin": return self.skin
-        if c == "check": return CHECK("grandpa_check", (84, 168, 60), (58, 128, 44), 2.2 * self.px)
+        if c == "check": return FLAT("grandpa_flat", (76, 156, 56))  # no pattern (user rule)
         key = f"{self.kind}_{c[0]}_{c[1]}_{c[2]}"
         return FLAT(key, c)
 
