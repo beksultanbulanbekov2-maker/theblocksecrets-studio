@@ -47,3 +47,23 @@ How the motion is built:
 - A waving arm on the camera side covers the face. Turn the character toward the camera before waving (t5: Pip turns to yaw 22).
 - Keep flowers and tufts out of actor paths (the `keep` list in t5).
 - Render cost at 1080x1920 on 4 CPU cores: ~60–90 s/frame at 32–48 spp with denoise.
+
+## v5.1 CARTOON (2026-12-28) — user: "Minecraft-like, but cartoony and high quality"
+Look comes from albedo + light only (Standard view, no grade/bloom/vignette/contrast look).
+* `mkassets51.py` → assets/face51_*, pupil51_* (3x3 iris + white highlight), mouth51_* (14 big shapes), brow51_* (5),
+  happy51_* (^ ^ laughing eyes), blink51_*; assets/blk2/ = toy block textures (8x8 big pixels, 2-3 tones, saturated).
+  v5 assets are untouched.
+* `rig.py`: `Char(kind, style="v51")` → SPEC51 brighter colours, cartoon face layers (brows on their own plane,
+  animated up/down), new `hat` bone (caps/hats skinned to it → follow-through). `EX51` maps expression →
+  (mouth, brow, eyes, brow lift). Expressions: neutral smile happy grin laugh laugh2 oh shock worried sad smirk talk focus angry.
+  `set_bone(..., sq=s)` = volume-preserving bone squash/stretch.
+* `anim.py` new (old API unchanged): `jump(f0,f1,to,h,ant,rec)` (crouch → stretch → ballistic arc, both feet tucked →
+  squash landing → settle; feet planned/planted), `take(f,amt)` surprise take, `wave_big(f0,f1)` over-the-top two-arm
+  wave with body bounce, `stumble(f0,f1)` windmill + damped wobble, `laugh_big(f0,f1)` (head/chest squash pulses +
+  mouth flaps laugh/laugh2), `brow(f,lift)` accents, `wave(..., abd=, fwd=)`, `look(f, callable)`.
+  Channels `sq.root/sq.chest/sq.head` (root = object scale (1/√s,1/√s,s), IK compensates), auto hat spring
+  (`hat.pitch/roll/lift` from head rotation + vertical motion), brow lift spring (overshoot on expression change).
+* `core.set_blk_dir("blk2")` switches block textures.
+* `t5b.py` = 5 s cartoon test (Pip waves, Rocky's huge wave, hop, stumble, both laugh). Audio `dev/t5b_audio.py`,
+  QC `dev/footqc2.py -- t5b dev/qc_b.json` (foot slide / ground penetration / character-character BVH overlap + step frames).
+* Outputs: test2/ (frames, T5b_silent.mp4, T5b_with_audio.mp4, audio, register, credits, qc/, compare.jpg).

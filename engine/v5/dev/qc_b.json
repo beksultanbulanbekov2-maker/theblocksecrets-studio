@@ -1,0 +1,36 @@
+{
+ "qc": {
+  "pip": {
+   "contacts": 117,
+   "pen": [],
+   "slides": []
+  },
+  "rocky": {
+   "contacts": 86,
+   "pen": [
+    [
+     17,
+     "L",
+     -0.013
+    ]
+   ],
+   "slides": []
+  }
+ },
+ "inter": [],
+ "steps": {
+  "pip": [],
+  "pip_jumps": [],
+  "rocky": [
+   76.51,
+   82.01,
+   87.51
+  ],
+  "rocky_jumps": [
+   [
+    59,
+    70
+   ]
+  ]
+ }
+}

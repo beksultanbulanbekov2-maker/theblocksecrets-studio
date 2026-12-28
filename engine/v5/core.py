@@ -227,3 +227,9 @@ def setup_render(W, H, spp, start=1, end=120, motion_blur=0.35, persistent=True)
     try: r.image_settings.color_depth = "8"
     except Exception: pass
     s.render.threads_mode = "AUTO"
+
+
+def set_blk_dir(sub):
+    """switch block texture folder (e.g. 'blk2' = v5.1 toy textures)"""
+    global BA
+    BA = A + sub + os.sep

@@ -33,6 +33,24 @@ SPEC = {
                  arm=[(12, 14.2, "skin"), (14.2, 15, (100, 30, 165)), (15, 24, (118, 38, 190))],
                  leg=[(0, 1.7, (240, 240, 240)), (1.7, 12, (30, 28, 38))]),
 }
+# v5.1 cartoon: brighter, more saturated albedo (MS34-like warmth); expression -> (mouth, brow, eyes, brow lift in face px)
+SPEC51 = {
+    "pip": dict(skin=(250, 206, 164), hair=(120, 70, 34), cap=(70, 196, 64),
+                torso=[(12, 13, (30, 110, 220)), (13, 24, (44, 132, 240))],
+                arm=[(12, 14.2, "skin"), (14.2, 15, (30, 112, 224)), (15, 24, (44, 132, 240))],
+                leg=[(0, 1.7, (245, 245, 250)), (1.7, 12, (46, 60, 150))]),
+    "rocky": dict(skin=(184, 104, 56), hair=(40, 26, 18), cap=(255, 132, 24),
+                  torso=[(12, 13, (44, 44, 52)), (13, 18.6, (72, 104, 150)), (18.6, 19.8, (255, 212, 40)), (19.8, 24, (72, 104, 150))],
+                  arm=[(12, 14.2, "skin"), (14.2, 15.4, (255, 212, 40)), (15.4, 24, (72, 104, 150))],
+                  leg=[(0, 1.9, (70, 46, 28)), (1.9, 12, (62, 68, 84))]),
+}
+EX51 = {"neutral": ("neutral", "neutral", "open", 0.0), "smile": ("smile", "neutral", "open", 0.15),
+        "happy": ("happy", "up", "open", 0.3), "grin": ("grin", "up", "open", 0.45), "laugh": ("laugh", "up", "happy", 0.5),
+        "laugh2": ("laugh2", "up", "happy", 0.35), "oh": ("oh", "up", "open", 0.7), "shock": ("shock", "up", "open", 1.1),
+        "worried": ("worried", "sad", "open", 0.45), "sad": ("sad", "sad", "open", 0.2), "smirk": ("smirk", "arch", "open", 0.2),
+        "talk": ("talk", "neutral", "open", 0.1), "focus": ("focus", "angry", "open", -0.2), "angry": ("angry", "angry", "open", -0.4)}
+MOUTHS51 = ("neutral", "smile", "happy", "grin", "laugh", "laugh2", "oh", "shock", "worried", "sad", "smirk", "talk", "focus", "angry")
+BROWS51 = ("neutral", "up", "sad", "angry", "arch")
 EXPRS = ("neutral", "happy", "laugh", "smirk", "sad", "worried", "angry", "shock", "focus", "talk", "oh")
 PUPILS = ("C", "L", "R", "U")
 
@@ -104,14 +122,15 @@ def zs_for(z0, z1, joints, bands, dense=2.2, step=0.45, coarse=1.5):
 
 class Char:
     """Char(kind, loc=(x,y), yaw_deg). Root = armature object (location/yaw keyed by anim.bake)."""
-    def __init__(self, kind, loc=(0, 0), yaw=0.0, name=None):
-        self.kind = kind; sp = SPEC[kind]; self.sp = sp
+    def __init__(self, kind, loc=(0, 0), yaw=0.0, name=None, style="v5"):
+        self.kind = kind; self.style = style
+        sp = dict(SPEC[kind]); sp.update(SPEC51.get(kind, {}) if style == "v51" else {}); self.sp = sp
         self.px = px = sp["h"] / 32.0; self.name = name or kind
         self.skin = FLAT(f"{kind}_skin", sp["skin"], 0.6)
         self._mats = {}
         self._build_armature()
         self._build_body()
-        self._build_face()
+        self._build_face() if style != "v51" else self._build_face51()
         self.arm.location = (loc[0], loc[1], 0); self.arm.rotation_euler = (0, 0, R(yaw))
         self.cur = {"expr": "neutral", "pupil": "C"}
 
@@ -139,6 +158,7 @@ class Char:
         B("chest", (0, 0, 19), (0, 0, NECK_Z), "spine")
         B("neck", (0, 0, NECK_Z - 0.6), (0, 0, NECK_Z + 0.4), "chest")
         B("head", (0, 0, NECK_Z), (0, 0, 32), "neck")
+        B("hat", (0, 0, 31), (0, 0, 34), "head")
         for s, sd in ((1, "L"), (-1, "R")):
             B("upperarm." + sd, (6 * s, 0, SHOULDER_Z), (6 * s, 0.05, ELBOW_Z), "chest")
             B("forearm." + sd, (6 * s, 0.05, ELBOW_Z), (6 * s, 0, WRIST_Z), "upperarm." + sd)
@@ -176,6 +196,7 @@ class Char:
         self.torso_w, self.arm_w, self.leg_w = torso_w, arm_w, leg_w
         head_w = lambda p: {"head": 1.0}
         self.head_w = head_w
+        self.hat_w = lambda p: {"hat": 1.0}
 
         for s, sd in ((1, "L"), (-1, "R")):
             x0, x1 = (0.0, 4.0) if s > 0 else (-4.0, 0.0)
@@ -206,7 +227,7 @@ class Char:
 
     def _dress_pip(self, mb):
         self._hair(mb, top=False)
-        cap = self.m((60, 175, 60)); hw = self.head_w
+        cap = self.m(self.sp.get("cap", (60, 175, 60))); hw = self.hat_w
         mb.box((0, 0, 32.4), (8.7, 8.7, 2.0), cap, hw)
         mb.box((0, -5.6, 31.6), (6.6, 3.2, 0.55), cap, hw)
         hood = self.m((30, 104, 195)); tw = self.torso_w
@@ -216,7 +237,7 @@ class Char:
 
     def _dress_rocky(self, mb):
         self._hair(mb, top=False)
-        hat = self.m((240, 120, 25)); hw = self.head_w; tw = self.torso_w
+        hat = self.m(self.sp.get("cap", (240, 120, 25))); hw = self.hat_w; tw = self.torso_w
         mb.box((0, 0, 32.6), (8.6, 8.6, 2.6), hat, hw)
         mb.box((0, -0.4, 31.5), (9.6, 10.0, 0.5), hat, hw)
         mb.box((0, -4.55, 32.8), (1.8, 0.5, 1.4), self.m((255, 236, 150)), hw)
@@ -224,7 +245,7 @@ class Char:
 
     def _dress_grandpa(self, mb):
         self._hair(mb, top=False)
-        st = self.m((236, 200, 90)); hw = self.head_w; tw = self.torso_w
+        st = self.m((236, 200, 90)); hw = self.hat_w; tw = self.torso_w
         mb.box((0, 0, 32.4), (13.0, 13.0, 0.6), st, hw)
         mb.box((0, 0, 34.0), (8.2, 8.2, 2.8), st, hw)
         mb.box((0, 0, 33.0), (8.4, 8.4, 0.8), self.m((200, 40, 35)), hw)
@@ -269,8 +290,19 @@ class Char:
         self.exprs = {e: self._plane(f"{k}_ex{e}", SHEET(f"expr_{k}_{e}", A + f"expr_{k}_{e}.png"), -4.09, e == "neutral") for e in EXPRS}
         self.blinkp = self._plane(k + "_blink", SHEET(f"blink_{k}", A + f"blink_{k}.png"), -4.12, False)
 
+    def _build_face51(self):
+        """v5.1 cartoon face: base / pupils / mouth / brows (own plane, animated z) / happy-eyes + blink overlays"""
+        k = self.kind
+        self.face = self._plane(k + "_face", SHEET(f"face51_{k}", A + f"face51_{k}.png", opaque=True), -4.03)
+        self.pupils = {p: self._plane(f"{k}_pup{p}", SHEET(f"pupil51_{k}_{p}", A + f"pupil51_{k}_{p}.png"), -4.06, p == "C") for p in PUPILS}
+        self.mouths = {m: self._plane(f"{k}_mo{m}", SHEET(f"mouth51_{k}_{m}", A + f"mouth51_{k}_{m}.png"), -4.08, m == "neutral") for m in MOUTHS51}
+        self.brows = {b: self._plane(f"{k}_br{b}", SHEET(f"brow51_{k}_{b}", A + f"brow51_{k}_{b}.png"), -4.10, b == "neutral") for b in BROWS51}
+        self.happyp = self._plane(k + "_happy", SHEET(f"happy51_{k}", A + f"happy51_{k}.png"), -4.12, False)
+        self.blinkp = self._plane(k + "_blink", SHEET(f"blink51_{k}", A + f"blink51_{k}.png"), -4.13, False)
+        self.exprs = None
+
     # ---------------------------------------------------------- pose application helpers
-    def set_bone(self, name, Rc, loc=None):
+    def set_bone(self, name, Rc, loc=None, sq=None):
         """Rc: relative rotation (3x3, armature-space axes, applied in the parent's frame)."""
         B = self.rest[name].to_3x3(); Bi = B.inverted()
         Lq = (Bi @ Rc @ B).to_quaternion()
@@ -280,3 +312,5 @@ class Char:
         pb.rotation_quaternion = Lq; pb["_q"] = list(Lq)
         if loc is not None: pb.location = Bi @ V(loc)
         else: pb.location = (0, 0, 0)
+        if sq is not None:
+            k = 1.0 / math.sqrt(max(0.2, sq)); pb.scale = (k, sq, k)   # bone Y = along the bone (volume preserving)
