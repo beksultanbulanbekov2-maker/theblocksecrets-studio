@@ -5,7 +5,10 @@ assets/skin53/<kind>_<A|B>_<expr>.png : face sheets (A = 8x8 classic, B = 16x16 
 assets/skin53/<kind>_<A|B>_blink.png  : closed-eye overlay. All crisp pixel art, designed shading (no random noise).
 Run: python3 mkskin53.py"""
 import os
-from PIL import Image
+try:
+    from PIL import Image          # only needed to (re)build the skins; Blender (kit) imports this module for the layout tables
+except ImportError:
+    Image = None
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "skin53")
 os.makedirs(OUT, exist_ok=True)
