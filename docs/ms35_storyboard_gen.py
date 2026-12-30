@@ -1,270 +1,309 @@
-# Generates /home/user/mc_build/STORYBOARD_MS35.md from the shot list below.
-# MS35 "We Went Looking for HEROBRINE" (user theme 2026-12-30). Old carrot version: ms35_storyboard_gen_carrot_old.py
-import sys
+# Generates /home/user/mc_build/STORYBOARD_MS35.md — MS35 v2 "We Went Looking for HEROBRINE" (darker, more events,
+# more characters, changing weather). v1: ms35_storyboard_gen_v1.py / STORYBOARD_MS35_v1.md. Carrot: *_carrot_old.*
 OUT="/home/user/mc_build/STORYBOARD_MS35.md"
-SEQ={}   # seq id -> (title, environment, lighting, music)
-SH=[]    # shots
-def seq(i,title,env,light,music): SEQ[i]=(title,env,light,music); SH.append(("SEQ",i))
-STRETCH=1.075  # pacing: emotional/establishing holds +7.5% (not added content); hook (A0) and <2.5 s shots unchanged
-def s(dur,cam,pos,act,face,vfx="—",cap="—",sfx="—",trans="cut",purpose="",env=None,light=None,music=None):
-    if dur>=2.5 and SEQ and list(SEQ)[-1]!='A0': dur=round(dur*STRETCH*4)/4
-    SH.append(dict(dur=dur,cam=cam,pos=pos,act=act,face=face,vfx=vfx,cap=cap,sfx=sfx,trans=trans,purpose=purpose,env=env,light=light,music=music))
+SEQ={}; SH=[]
+def seq(i,title,env,light,weather,music):
+    SEQ[i]=(title,env,light,weather,music); SH.append(("SEQ",i))
+STRETCH=1.07  # pacing: holds >=3 s (+7%) for clarity of wordless staging; A0 hook untouched
+def s(dur,cam,pos,act,face,vfx="—",cap="—",sfx="—",trans="cut",purpose="",beat=""):
+    # beat: SCARE / RELIEF / REHOOK / CLUE / PAYOFF tags (used for the rhythm map)
+    if dur>=3.0 and list(SEQ)[-1]!='A0': dur=round(dur*STRETCH*4)/4
+    SH.append(dict(dur=dur,cam=cam,pos=pos,act=act,face=face,vfx=vfx,cap=cap,sfx=sfx,trans=trans,purpose=purpose,beat=beat))
 
-# Cast short names: PIP (1.5 u, blue hoodie, green cap), ROCKY (2.15 u, orange miner helmet + lamp, grey-blue jacket),
-# KAI (goggles, yellow shirt, brown overalls, satchel), GRANDPA (straw hat, green sweater, beard-less, white brows),
-# HB = Herobrine, OUR design (2.6 u, charcoal hooded cloak, violet trim, slate-grey skin, glowing white eyes) — see PLAN §5.
+# CAST (details in PLAN §5): PIP, ROCKY, KAI, GRANDPA, HB (Herobrine, our design), WICK (lantern keeper),
+# BRICK + FUSE (rival hunters), MO (lost kid, yellow raincoat), TILDA (Mo's mother).
+# LOOK (user 2026-12-30, this video only): dark horror-film grade + fog + vignette + grain + god rays + lightning ALLOWED.
 
-# ================================================================ A0 HOOK
-seq("A0","COLD OPEN — flash-forward to the scariest moment (hook ≤5 s)",
-    "SET E temple hall (dark): cracked stone-brick pillars, mural wall, one torch in Pip's hand",
-    "CAVE/TEMPLE preset: near black, single warm point light on Pip's torch (orange, falloff ~4 m), faint cold bounce",
-    "tense (pedal strings) → hard silence")
-s(2.0,"MCU Pip 3/4 front, slow push-in, torch lights his face from below","Pip centre, dark doorway behind his left shoulder","Pip tiptoes forward, holding torch high, breath held (chest rise), looks left-right","nervous, eyes wide","torch flame flicker (emissive 255,80,10 str ≥3), dust motes in torchlight","—","torch crackle, slow heartbeat (low drum)","cut","Establish fear + Pip")
-s(2.0,"same framing, rack focus to the doorway behind Pip","Pip foreground (soft), doorway 3 m behind","IN THE DARK behind Pip two WHITE GLOWING EYES open (2 px, bright) — Pip doesn't see","Pip unaware","eye glow (emissive white 12, tiny halo via light, no post bloom)","—","sub drone swell, music cuts out","cut","HOOK: the legend is behind him")
-s(1.5,"ECU Rocky's face, fast zoom-punch, camera shake","Rocky at Pip's right, helmet lamp swings onto camera","Rocky sees the eyes: jaw drops, whole body jolts, helmet jumps up 0.1 u (squash/stretch)","TERROR (brows up, mouth huge O)","shake 0.4 s, lamp flare","—","stinger_surprise + sharp whoosh, then hard SILENCE","smash cut to black 6f","Jump-scare-lite; cut BEFORE anything is shown")
-s(2.5,"black → title card","—","LuckiestGuy caption fades in on black, then out","—","—","EARLIER THAT NIGHT…","clock tick x3","fade from black 12f","Promise: we'll see how they got there")
+# ================================================================ A0
+seq("A0","COLD OPEN — lightning reveals him (hook ≤5 s)",
+ "Statue room (SET F): dark stone hall, rows of stone statues, cracks in the roof",
+ "GRADE night teal-green, heavy vignette, grain; Pip's torch the only warm light; lightning = 2-frame white key from the roof cracks",
+ "THUNDERSTORM outside (muffled thunder, rain streaks visible through roof cracks)",
+ "tense pedal → silence")
+s(2.0,"MCU Pip, slow push-in, torch from below","Pip centre, statues soft behind","Pip tiptoes, torch high, breath held","nervous","torch flicker, dust motes, rain streaks in the roof crack","—","rain muffled, torch crackle, slow heartbeat","cut","Establish fear + Pip","SCARE")
+s(2.0,"same, LIGHTNING flash 2 frames","statues behind Pip","in the flash: one 'statue' behind Pip is TALLER than the rest — two white eyes open as darkness returns","Pip unaware","lightning flash, eye glow","—","thunder crack, music out","cut","HOOK: something stands among the statues","SCARE")
+s(1.5,"ECU Rocky, crash zoom + shake","Rocky in a doorway, helmet lamp hits camera","Rocky sees it: full-body jolt, helmet jumps (squash/stretch)","TERROR","shake, lens flare from lamp","—","stinger hit → hard silence","smash to black","Jump-scare-lite, cut before anything is shown","SCARE")
+s(2.5,"black → caption","—","caption fades in/out","—","—","EARLIER THAT EVENING…","rain stops; clock tick x3","fade","Promise of the story")
 
-# ================================================================ A1 THE LEGEND
-seq("A1","THE LEGEND — Grandpa's campfire story",
-    "SET A village edge at night: campfire ring (cobble + logs) at (0,0), 3 logs to sit on, Grandpa's plank house (warm windows) at (−6,4), dark forest line at y=+14, a far MOUNTAIN silhouette to the north (y=+80) with one tiny white light on top",
-    "NIGHT preset: blue moon key (low), WARM campfire point light 800 W orange at (0,0,0.6), window glow; no post grade",
-    "night (music-box, soft) → mystery (dorian) under the story → comedic stings for Rocky")
-s(4.0,"WIDE establishing, slow crane-down from treetops to the fire","all 4 around the fire: Grandpa (0,−1.6) on log facing +y, Pip (−1.5,0.6), Rocky (1.7,0.8), Kai (0.2,1.8)","sparks float up; Pip toasts a marshmallow-like bread cube on a stick; Kai tinkers with a small box","cosy, smiling","fire sparks (sparse particles), fireflies near forest","—","fire_crackling loop, crickets, owl-free night amb","dissolve from black","Establish place, cast, cosy tone (contrast for later fear)")
-s(3.5,"MS Grandpa 3/4, low","Grandpa on log","Grandpa lifts an OLD BOOK from his lap, blows dust off, opens it slowly; looks up at the kids over it","mysterious half-smile, one brow up","dust puff in firelight","—","book open (paper rustle), dust whoosh soft","cut","Introduce the storyteller + the book (key prop)")
-s(3.0,"INSERT book cover, top-down","book in Grandpa's hands","cover shows pixel letters HEROBRINE and two white pixel eyes; Grandpa's finger taps the eyes","—","—","(in-world book title) HEROBRINE","tap","cut","Name the legend without words")
-s(3.5,"3-SHOT reverse over Grandpa's shoulder (camera at (0.6,−3.2,1.4), 30 mm)","Pip, Kai, Rocky facing camera across the fire, staggered heights, no face hidden","Pip leans in eagerly; Kai pushes goggles up, interested; Rocky slowly hugs his own knees","Pip excited, Kai curious, Rocky uneasy","—","—","—","cut","Three reactions = three personalities")
-s(4.0,"INSERT book page, slow push-in","illustrated page: tall dark figure with glowing eyes in a forest, tiny people running away","Grandpa's hand turns the page: second illustration — the figure on top of a MOUNTAIN","—","page illustration = flat 2D pixel art texture; faint warm firelight on paper","—","page turn","cut","Show the legend visually: he lives on the mountain")
-s(3.0,"MS Grandpa, he points past camera","Grandpa raises arm, points north","Grandpa points dramatically into the dark, holds the pose","serious, eyes narrowed","—","—","music: low string swell","cut","Lead our eyes to the mountain")
-s(3.5,"WIDE from behind the kids toward the north, long lens 85 mm","silhouettes of the kids' heads foreground, mountain far away","on the mountain top a tiny WHITE LIGHT blinks twice, then goes out","—","emissive dot on mountain, 2 blinks","—","single soft chime (bell, reverb)","cut","Re-hook: the legend might be real")
-s(2.5,"CU Rocky","Rocky","Rocky jumps, helmet lamp clicks ON by itself from his flinch; he grabs the brim with both hands","scared, mouth wobbly","lamp beam cone (emissive, 30% alpha)","—","ui_click, comic boing small","cut","Comedy: big Rocky is scared of the dark; plant his lamp (it flickers later)")
-s(3.5,"MS Kai sneaks a torch under his chin","Kai leans behind Rocky","Kai holds Pip's spare torch under his chin (spooky up-light), taps Rocky's shoulder; Rocky turns — sees the glowing face — jumps off the log and lands behind it, only helmet visible","Kai spooky grin; Rocky TERROR","torch up-light on Kai","—","stinger_surprise (small), boing, thud","cut","Comedy: establishes Rocky's fear before the trip")
-s(3.0,"2-SHOT Pip + Kai laughing, Rocky peeks up","Rocky's eyes over the log","Pip and Kai laugh; Rocky rises slowly, pouting, brushes off his jacket","laughing / grumpy","—","—","musical laugh","cut","Release, friendship tone")
-s(3.0,"CU Pip","Pip","Pip stands up on the log, fist raised, grin","determined, sparkling eyes","—","WE'RE GOING!","stinger_success (light)","cut","Goal stated: find Herobrine")
-s(3.0,"2-SHOT Kai + Rocky","Kai (0.2,1.8), Rocky (1.7,0.8)","Kai nods and raises his little box (antenna pops up); Rocky shakes his head NO very fast (head + helmet overlap)","Kai smug; Rocky horrified","—","—","spring boing (antenna), swish x3","cut","Team split: two in, one scared")
-s(3.5,"MS Grandpa","Grandpa","Grandpa closes the book, looks at the mountain; the smile fades; he quietly rubs the brim of his straw hat","SAD, distant (brows tilted, mouth flat)","—","—","music: one sad oboe phrase (2 bars)","cut","PLANT: Grandpa has a secret connection (payoff: FRIENDS page 6:18, reunion 7:38)")
-s(3.0,"MCU Grandpa yawning, 2 jump cuts","Grandpa","Grandpa yawns big, waves the kids off to bed, his eyes close; he dozes off sitting (head nods, upright — NOT lying)","sleepy → asleep","Zzz pixel icons","—","yawn = musical bassoon slide, soft snore woodwind","jump cut","Time + opportunity for the page")
-s(3.0,"INSERT book on Grandpa's lap, wind gust","book","a wind gust flips pages; a TORN HALF-PAGE slips out and flutters toward Pip","—","leaf + paper drift (2 bones flutter)","—","wind gust (mild-wind), paper flutter","cut","Plant clue #1: the torn page")
-s(3.5,"MS Pip catches the page","Pip at (−1.5,0.6)","Pip catches it, looks: a CHILD in a STRAW HAT holding the hand of… (the other half is torn off — only a dark sleeve and one white eye-dot at the tear)","curious → puzzled","—","—","paper rustle, mystery chime","cut","Clue #1 readable: kid in straw hat + half of a dark figure")
-s(3.0,"CU Pip, then he looks at sleeping Grandpa's straw hat","Pip, Grandpa soft in background","Pip compares hat on page vs Grandpa's hat, shrugs, folds the page, puts it in his hoodie pocket","thinking, then cheerful","—","—","paper fold, pocket rustle","cut","Pip keeps the page → needed in the twist")
-s(4.0,"WIDE, fire burns lower","Grandpa asleep on log; kids walk off toward Pip's house","Kai pats Pip's back; Rocky walks backwards watching the dark forest, bumps into a fence post, jumps","—","fire embers","—","footsteps grass, wood bump, boing","dissolve 12f","Close the scene with a laugh")
+# ================================================================ A1
+seq("A1","THE VILLAGE — a missing child, a legend, two rivals",
+ "SET A village (STYLE53 blocks): notice board, Grandpa's porch + campfire, Tilda's house, forest edge to the north, far MOUNTAIN with a tiny light",
+ "GRADE warm-to-cold: golden sunset → blue dusk; campfire warm key; light fog at forest edge",
+ "CLEAR sunset → clouds roll in from the north, first wind gusts at the end",
+ "sad (oboe) → mystery → comedic (rivals) → night")
+s(4.0,"WIDE crane-down over the village at sunset, dark forest behind","village street, notice board centre","wind moves the leaves; long shadows; one paper flaps on the notice board","—","sun shafts (god rays), drifting leaves","—","wind, distant birds, village amb","fade in","Establish the place before night","")
+s(3.5,"INSERT notice board, push-in","poster: a drawing of a small kid in a yellow raincoat + pixel arrow to the forest","the poster flaps in the wind","—","—","(in-world) MISSING: MO","paper flap","cut","Stakes #1: a child is lost in the forest","REHOOK")
+s(3.5,"MS Tilda at her doorstep","Tilda holds Mo's other yellow boot, looks at the forest","she hugs the boot, wipes an eye; Pip passes and notices","worried, sad","—","—","sad oboe","cut","Emotion: someone is waiting for Mo","")
+s(3.5,"MS Pip, Kai, Rocky by the board","trio staggered; Rocky eating bread","Pip points at the poster then at the forest; Rocky stops chewing, shakes head","Pip determined; Rocky scared","—","—","—","cut","Goal forms: find Mo","")
+s(4.0,"WIDE Grandpa's porch, campfire lit at dusk","Grandpa on his bench, kids gather","Grandpa waves them over, opens the OLD BOOK","mysterious","fire sparks","—","fire crackle, wind","dissolve","Legend scene","")
+s(3.0,"INSERT book cover","book","pixel letters + two white pixel eyes","—","—","(in-world) HEROBRINE","page rustle","cut","Name the legend","")
+s(4.0,"INSERT book pages, slow push","illustrations: tall dark figure among trees; villagers running; figure on the mountain","Grandpa's finger taps the forest, then the missing poster idea (he mimes 'took the child?')","—","flat pixel illustrations","—","page turn, low drone","cut","Village belief: Herobrine took Mo (false — payoff later)","")
+s(3.0,"MS Grandpa points north","Grandpa","he points at the mountain, grave face","serious","—","—","string swell","cut","Lead eyes to the mountain","")
+s(3.0,"WIDE long lens to the mountain","kids' silhouettes foreground","a white light blinks twice on the summit","—","emissive blink","—","soft chime","cut","Mystery light (payoff 7:3x)","REHOOK")
+s(2.5,"MS a window shutter behind Rocky","Rocky by the house wall","a gust slams the shutter — BANG — Rocky leaps into Kai's arms (Kai staggers)","TERROR → embarrassment","—","—","wood slam, boing","cut","Scare + gag in 2.5 s","SCARE")
+s(2.5,"2-SHOT","Kai holding big Rocky","Kai drops him; Pip laughs","laughing / grumpy","—","—","musical laugh","cut","Relief","RELIEF")
+s(3.5,"WIDE street — the RIVALS arrive","BRICK (short, wide, red bandana, huge backpack) and FUSE (tall thin, purple vest, monocle, butterfly net) march in","Fuse slaps a poster on the board over Mo's poster: HEROBRINE — REWARD + a gold-block icon; Brick flexes","smug","—","(in-world) REWARD","stomp steps, paper slap, comedic brass","cut","New characters + rival goal (fame/reward)","REHOOK")
+s(3.0,"MS Pip moves their poster","Pip at the board","Pip calmly moves the REWARD poster so MO is visible again; Fuse sniffs, rivals march off into the forest","Pip firm; Fuse offended","—","—","paper, footsteps","cut","Values contrast: kids want to save Mo, rivals want a prize","")
+s(3.0,"CU Pip","Pip","Pip stands on the bench, fist up","determined","—","WE'RE GOING!","stinger success","cut","Goal stated","")
+s(3.5,"MS Grandpa","Grandpa","Grandpa closes the book, touches his straw hat, looks at the mountain sadly","sad, distant","—","—","sad 2 bars","cut","Plant: Grandpa's secret","CLUE")
+s(3.5,"INSERT book in the wind","book on the bench","a gust flips pages; a TORN HALF-PAGE flies to Pip; he catches it: a child in a STRAW HAT holding a dark sleeve (torn)","—","paper flutter","—","wind gust, paper","cut","Clue #1 torn page","CLUE")
+s(3.0,"WIDE clouds roll over the mountain","sky","dark clouds slide over the moon; first thunder far away","—","cloud cards move fast, light dims 40%","—","distant thunder roll","dissolve","Weather turns: danger coming","")
 
-# ================================================================ A2 DEPARTURE
-seq("A2","DEPARTURE — the plan, the gadget, Rocky can't stay alone",
-    "SET A village path at night (later same night): lantern post at the forest gate (0,12), path into the trees",
-    "NIGHT preset, warm lantern at gate",
-    "build (light) → comedic → mystery")
-s(3.0,"MS Pip packing, 3/4 high","Pip at his doorstep","Pip stuffs a torch, bread and a pickaxe into a backpack, jumps to close it","excited","—","—","item pickups x3, zipper-like cloth swish","cut","Preparation, pace up")
-s(3.5,"CU Kai's gadget","Kai holding the box","Kai flips a switch: a needle dial and a small round lamp; he waves it at Pip's eyes — lamp blinks fast; grins","proud nerd smile","lamp blink emissive green","(label on box) EYE-DETECTOR 3000","ui_click, beep-free: blink = soft tick sound","cut","Gadget rule: blinks near glowing eyes (pays off 3x)")
-s(4.0,"MS Pip passes sleeping Grandpa at the fire","Grandpa asleep sitting on the log (upright), Pip tiptoes past","Pip stops and lays a wool blanket over Grandpa's shoulders (rigid blanket mesh, no cloth sim), tucks the book under Grandpa's hand","tender","embers","—","fire low crackle, soft music-box","cut","Pip's kindness (sets him up as the one who will understand HB)")
-s(3.0,"INSERT Grandpa smiles in his sleep","Grandpa","Grandpa smiles in his sleep, mumbling (mouth moves, no sound) — his hand touches his hat","peaceful","Zzz","—","soft snore woodwind","cut","Grandpa ↔ hat link repeated")
-s(3.0,"2-SHOT Pip + Kai at gate, lantern","Pip (−0.6,12), Kai (0.6,12)","they high-five, turn and step into the dark path together","brave grins","—","—","high-five clap, footsteps","cut","Departure")
-s(3.0,"MS Rocky at his window, inside warm room","Rocky behind window glass","Rocky waves them off happily, closes curtain — relieved","relieved","—","—","curtain swish","cut","Rocky stays home… for now")
-s(3.5,"MS Rocky's room interior","Rocky in his room, one glowstone lamp","glowstone lamp flickers and goes OUT; total dark except his helmet lamp; something creaks","freeze → panic","lamp goes out (light keyed to 0)","—","creaky-door-hinge-spooky, wood creak","cut","Cause: alone in the dark is WORSE")
-s(2.5,"WIDE exterior, house","Rocky's door","door bursts open, Rocky sprints out with helmet lamp swinging","panic run","speed lines subtle","WAIT FOR MEEE!","door slam, fast footsteps, whoosh","cut","Comedy re-hook + Rocky joins")
-s(3.5,"MS at forest gate, Pip and Kai turn","Pip, Kai at (0,13.5); Rocky skids in from behind (0,10)→(0,12.6)","Rocky skid-stops between them, pretends to be calm, adjusts helmet, gives thumbs-up (shaking hand)","Pip & Kai amused; Rocky fake-brave","dust puff at skid","—","skid (gravel), thumbs-up = tiny ding","cut","Trio formed; Rocky's fear = running gag")
-s(4.0,"WIDE low, trio walking into the forest path, camera static, they walk away from lens","trio in a line, Rocky clinging close behind Pip","trees close around them; the gate lantern behind them gets smaller","—","fireflies","THE DARK FOREST","crickets → quieter, wind in leaves","dissolve 12f","Chapter card; enter location 2")
+# ================================================================ A2
+seq("A2","DEPARTURE — Rocky can't stay alone; drizzle",
+ "SET A village at night: Rocky's room interior; the forest gate with a lantern",
+ "GRADE cold night blue; lantern warm; light fog at the gate",
+ "DRIZZLE starts (thin streaks, small ripples in puddles)",
+ "build → comedic → mystery")
+s(3.0,"MS Pip packing, Kai tests EYE-DETECTOR 3000","Pip's porch","Pip packs torch/bread; Kai's box lamp blinks fast at a glowing lantern — he grins","excited","detector blink","(in-world) EYE-DETECTOR 3000","pickups, tick","cut","Gadget rule: blinks at glowing eyes","")
+s(3.0,"MS Rocky's backpack","Rocky stuffs 20 torches into his bag; the bottom bursts — torches everywhere","Kai hands him back exactly ONE torch","proud → deflated","—","—","wood clatter, comedic sting","cut","Character gag (Rocky's fear of the dark)","")
+s(3.0,"MS Rocky at his window","Rocky inside","waves goodbye, pulls the curtain, relieved","relieved","—","—","curtain","cut","Rocky stays… for now","")
+s(3.5,"MS Rocky's room","Rocky, one lamp","the lamp dies; thunder; the wardrobe door creaks open by itself","freeze → panic","lamp keyed off, lightning through window","—","creaky door, thunder","cut","Scare beat","SCARE")
+s(3.0,"WIDE Rocky's house","door bursts open","Rocky sprints out into the drizzle, the wardrobe swings shut behind him — it was the wind","panic","rain begins, speed lines","WAIT FOR MEEE!","door slam, fast steps","cut","Relief/gag + Rocky joins","RELIEF")
+s(3.5,"MS forest gate","Pip, Kai; Rocky skids in","Rocky skid-stops, fake-calm thumbs-up with shaking hand","amused / fake-brave","drizzle, skid splash","—","skid splash","cut","Trio formed","")
+s(4.0,"WIDE low, trio walk into the trees away from camera","trio single file","the gate lantern shrinks behind them, drizzle on the leaves","—","rain streaks, fog","THE DARK FOREST","rain on leaves, crickets stop","dissolve","Chapter card","")
 
-# ================================================================ B1 DARK FOREST
-seq("B1","THE DARK FOREST — signs, false scares, the invisible helper",
-    "SET B forest: tall dark oaks (wide spacing ≥3 u around path), path 3 u wide, bushes BEHIND path only, a block sign 'TURN BACK', a 2-wide ravine at y=+40 (depth 4), mossy cobble rocks",
-    "FOREST NIGHT preset: moonlight through canopy (sparse sun 0.25 blue), Rocky helmet spot light (warm white, cone 35°), Pip's torch (orange point); optional thin world-volume mist (density low, test CPU cost)",
-    "mystery (dorian) → sneaky → tense → comedic release")
-s(3.5,"TRACKING side (camera −x, 35 mm), slow","trio walk (0,16)→(0,22) in single file: Pip front with torch, Kai, Rocky","Pip walks bravely, Kai checks detector, Rocky walks on tiptoe looking up at every branch","Pip curious, Kai focused, Rocky scared","fireflies, torch flicker","—","footsteps leaves, owl-free amb, branch creak","cut","Travel + character staging")
-s(3.0,"POV Rocky, helmet beam sweeps across trees","beam on tree trunks","beam passes a trunk — a carved FACE in the bark? no: just a knot; beam swings back, it is only a knot","—","beam","—","tree-creaking","cut","False scare 1 (tension builder)")
-s(2.5,"CU Rocky","Rocky","Rocky exhales, wipes forehead, then a leaf falls on his helmet; he jumps 0.3 u","relief → yelp","leaf drop","—","boing small, rustle","cut","Comedy beat")
-s(3.0,"MS Kai's detector","Kai stops, detector lamp starts BLINKING","Kai raises a hand: STOP; all freeze; Kai points the box at a bush","alert","detector blink green","—","tick-tick accelerating","cut","Tension: the gadget detects eyes")
-s(3.0,"WIDE the bush, slow push-in","bush at (2.5,25), trio left foreground","inside the bush two WHITE DOTS glow side by side…","—","2 emissive dots","—","heartbeat drum, music drops","cut","False scare 2 setup")
-s(2.0,"CU trio faces, 3-in-a-row (low, 40 mm)","Pip, Kai, Rocky","all three lean back slowly, Rocky grabs Kai's shoulder","fear","—","—","sub drone","cut","Shared fear")
-s(3.0,"MS bush","bush","the two dots float apart — they're two FIREFLIES; they fly out, circle Rocky's helmet","—","fireflies drift with soft paths","—","musical 'blip' x2, comedic flute","cut","Release: false alarm")
-s(3.0,"3-SHOT","trio","Pip and Kai laugh; Kai shakes his detector, taps it; Rocky pretends he wasn't scared, swats a firefly","laughing; Rocky embarrassed","—","—","laugh = musical phrase (no voices)","cut","Comedy + plant: detector reacts to any glow (rule)")
-s(3.5,"WIDE high, a FORK in the path","fork at (0,26): left path pitch black, right path has a faint torch far away","trio stop at the fork; Kai's detector shows nothing; Pip points at the distant torch on the right","thinking","distant torch flicker","—","owl-free night amb, wind","cut","Choice point (helper again guides them)")
-s(3.0,"MS Rocky points left (dark) — then sees the dark, points right instead","trio at fork","Rocky confidently points left, looks at the black path, slowly swings his arm to point right; everyone nods","comic retreat","—","—","comedic 'bwomp' tuba","cut","Comedy + they take the guided path")
-s(3.5,"WIDE, an animal-like RUSTLE, Rocky hides behind tiny Pip","trio on the right path","a bush rustles; Rocky crouches behind Pip (Rocky 2× bigger, totally visible); Pip raises his torch bravely; a small wind blows leaves out of the bush — nothing","Rocky hiding; Pip brave","leaf burst","—","rustle-dry-leaves, wind","cut","Visual gag: big hides behind small")
-s(2.5,"CU Kai deadpan","Kai","Kai looks at Rocky hiding behind Pip, raises one eyebrow; Rocky stands up, whistles innocently (mouth 'O')","deadpan / innocent","—","—","short whistle (flute 3 notes)","cut","Character comedy")
-s(3.5,"TRACKING front (camera walks backwards ahead of them, 28 mm)","trio walk (0,27)→(0,31)","walking deeper; trees get bigger; moon disappears behind clouds — light drops","nervous","moon light keyed down 50%","—","wind rises, tree creak","cut","Escalation of darkness")
-s(3.5,"WIDE, the path ahead","block SIGN at (0,34) in the middle of the path, words 'TURN BACK' made of dark blocks","trio approach and stop in front of it","—","—","(in-world sign) TURN BACK","music: tense pedal hits","cut","Clue #2: a warning (payoff ravine)")
-s(2.5,"CU Rocky reads it","Rocky","Rocky reads, nods firmly, turns 180° and marches back the way they came","decided, 'nope'","—","—","comedic sting, footsteps fast","cut","Comedy: Rocky obeys instantly")
-s(3.0,"2-SHOT Pip grabs Rocky's jacket","Pip catches Rocky by the jacket back, Rocky keeps walking in place (feet slipping on leaves)","Pip pulls; Rocky's legs keep 'running' on the spot, then he gives up and droops","Pip determined; Rocky defeated pout","leaf scuff particles","—","scuff loop, boing","cut","Physical comedy, Pip leads")
-s(3.0,"MS Kai examines the sign","Kai crouches at the sign base","Kai notices the blocks are FRESH (no moss) and there are BIG footprints (long, narrow) going around it","suspicious, curious","—","—","ding (soft clue sound)","cut","Clue #3: someone was here recently, someone tall")
-s(3.5,"INSERT footprints, Pip's boot beside one","big narrow print vs Pip's small boot","the print is 2× longer than Pip's foot","—","decal prints on dirt","—","pop","cut","Scale clue: he is TALL")
-s(3.0,"POV between trees, deep in the forest, long lens","far between trunks, 20 m away","for 1.2 s a TALL DARK SILHOUETTE stands between two trees with glowing eyes — then the moon goes dark and it's gone","—","eyes emissive; silhouette is a flat dark shape (unlit)","—","single low cello note","cut","Re-hook ~2:46: first real glimpse (only the audience)")
-s(2.0,"CU Pip turns his head","Pip","Pip looks at that spot a beat too late — nothing; frowns","suspicious","—","—","—","cut","Dramatic irony")
-s(4.0,"TRACKING side, faster, trio walks on, edge of the RAVINE ahead (unseen to them, viewers see it)","trio (0,36)→(0,39.2); ravine edge at y=40","Rocky walks backwards watching behind them (scared), heading straight toward the ravine edge","Rocky looking back","—","—","music: tense rising","cut","Suspense: Rocky will step into the gap")
-s(2.5,"LOW CU Rocky's boot at the edge","boot on the edge block; ravine dark below","Rocky's boot steps OUT over the void","—","small pebbles fall (2 cubes)","—","stone crumble, music stab","cut","Peril")
-s(2.0,"ECU same angle, motion-held","boot mid-air","a DARK HAND (slate grey, long fingers, violet sleeve edge) slides a stone block under the boot in 4 frames and pulls back out of frame — boot lands safely ON the new block","—","block pop-in with dust","—","stone place (thunk), soft whoosh","cut","CLUE #4: an invisible helper (audience sees, heroes don't)")
-s(3.0,"MS Rocky turns, sees the ravine","Rocky standing on the single new block over the gap","Rocky looks down, realises, windmills arms, leaps back to the path (big jump, lands crouched)","shock → terror","dust puff","—","whoosh, land thud","cut","Comic peril")
-s(3.0,"3-SHOT at the edge","Pip and Kai rush up beside Rocky","they look down into the ravine, then back toward the sign behind them — the sign was a WARNING","realisation, wide eyes","—","—","ding (realisation)","cut","Cause→effect: the sign protected them (first doubt about 'scary' Herobrine)")
-s(4.0,"WIDE Kai builds a bridge","Kai places 3 blocks across the 2-wide ravine (block by block, from the edge)","trio cross carefully: Pip runs, Kai walks, Rocky crawls-walks bent low with arms out (NOT crawling on floor)","focused; Rocky terrified","block pop-ins","—","block_place x3, careful steps","cut","Problem solved by the heroes themselves")
-s(3.0,"MS on the other side, cave mouth ahead","trio arrive at a hill face with a dark CAVE entrance (3 u high)","torches on both sides of the entrance light up BY THEMSELVES one after another (left then right)","shock","torch light-on (key from 0 to full in 3f) + flame grows","—","fire ignite whoosh x2","cut","Creepy → actually helpful (payoff in twist)")
-s(3.5,"MS trio react","trio in front of the cave","Rocky points at the torches, mouths 'WHO?!'; Pip shrugs and smiles, walks in; Kai follows; Rocky looks back at dark forest, then runs in after them","Rocky panicked; Pip brave","—","THE DEEP CAVE","footsteps → stone, cave reverb starts","dissolve 12f","Chapter card; location 3")
+# ================================================================ B1
+seq("B1","THE DARK FOREST IN THE RAIN — rival traps, Mo's boot",
+ "SET B forest: tall STYLE53 oaks, path 3 u, bushes behind path only, a leaf-covered pit trap, a hollow log",
+ "GRADE dark teal; torch + helmet spot; rain backlit by Pip's torch; mist between trunks",
+ "RAIN steady (streaks + puddle ripples) → eases → STOPS at the end of the sequence",
+ "mystery → sneaky → comedic")
+s(3.5,"TRACKING side, rain","trio walk, Pip front with torch, Rocky holding a big leaf over his helmet","rain drips, Rocky flinches at every drop","Pip brave; Rocky miserable","rain streaks, torch hiss on drops","—","rain, footsteps squelch","cut","Travel + comedy","")
+s(3.0,"POV between trunks","a hunched shape with a big hump behind a tree","the shape doesn't move; the camera creeps closer","—","fog","—","heartbeat, drone","cut","Scare setup","SCARE")
+s(2.5,"MS Pip lifts the torch","the shape","it's BRICK's huge backpack hanging on a branch, a gold-block-icon patch on it","relief","—","—","comedic 'bwomp'","cut","Relief + rivals are ahead","RELIEF")
+s(3.0,"LOW CU Rocky's foot on leaves","leaf-covered patch","Rocky steps — the leaves collapse — he drops waist-deep into the rivals' pit trap","shock","leaf burst","—","crunch, thud, boing","cut","Physical comedy (no injury)","")
+s(3.0,"MS Rocky stuck waist-deep","Pip and Kai pull his arms","they tug; Rocky pops out like a cork, all three tumble back onto their feet","strain → laugh","mud splash","—","pop, splash","cut","Teamwork gag","RELIEF")
+s(3.0,"INSERT a sign beside the pit","sign","crooked letters: a pixel drawing of Herobrine's eyes + a net","—","—","(in-world) TRAP FOR HEROBRINE","ding","cut","Rivals are dangerous fools","")
+s(3.5,"MS Kai's detector","Kai","detector blinks slowly toward a hollow log; Kai motions STOP","alert","blink","—","tick tick","cut","Tension","")
+s(3.0,"CU hollow log, push-in","log opening","something yellow inside… a hand reaches in (Pip)","—","—","—","drone","cut","Mystery","")
+s(3.5,"INSERT Pip pulls out a small YELLOW BOOT","Pip","the boot matches Tilda's; tiny footprints lead deeper into the forest — and BIG narrow prints walk beside them","shock → worry","prints decals","—","mystery chime","cut","Clue #2: Mo was here, and someone tall walked with Mo","CLUE")
+s(3.0,"3-SHOT","trio around the boot","Rocky points at the big prints, mimes 'monster took him!'; Pip puts the boot in his backpack","Rocky panic; Pip resolute","rain thins","—","rain easing","cut","Stakes up; misread (big prints = protector)","REHOOK")
+s(3.5,"WIDE, rain stops","trio under the trees","last drops fall; dripping leaves; total silence","uneasy","drips, mist rising from ground","—","drips only, silence","dissolve","Weather change → fog","")
 
-# ================================================================ C1 THE CAVE
-seq("C1","THE DEEP CAVE — the detector goes crazy, Rocky's lamp dies, Pip falls",
-    "SET C cave: tunnel 3–4 u wide, ≥3.5 u high (rule: no narrow tunnels), stone + andesite-like smooth grey blocks (flat colour, no noise), small ore-like colour blocks (OUR colours: teal + pink crystals, no Mojang ores), mural scratches on walls, a cracked floor patch at (0,62)",
-    "CAVE preset: no sky light; torches on walls every 6 u (orange points), Rocky's helmet spot, crystals emissive dim teal; dark between torches",
-    "mystery → tense → comedic → tense hit")
-s(3.5,"WIDE tunnel, static, torches receding","trio enter from back (0,48)→(0,52)","they walk under the first wall torch; long shadows","awe + nerves","crystal glints","—","cave amb (low wind), drip (small water splash, sparse), footsteps stone","cut","Establish cave scale + light rhythm")
-s(3.0,"MS crystals, Pip touches one","Pip at teal crystal cluster","Pip taps a crystal; it chimes and glows brighter for a second","delighted","crystal glow pulse","—","chime (bell)","cut","Wonder beat (not only fear)")
-s(3.0,"CU Kai's detector","Kai","detector blinks FAST, needle swings to the max, the box shakes in his hands","excited → nervous","fast blink","—","rapid ticks","cut","Escalation: he is close (true this time)")
-s(3.5,"MS wall drawing","wall at (−1.8,55)","Pip's torch reveals a scratched drawing: tall figure + tiny figures holding torches, all smiling (children's style)","Pip puzzled","—","—","mystery chime","cut","Clue #5: someone drew friendly pictures (setup for murals)")
-s(3.0,"MS Rocky's lamp flickers","Rocky","his helmet lamp flickers, he taps it, it steadies; taps again — dies completely","nervous → panic","lamp flicker (keyed)","—","electric-free: soft click x3","cut","Running gag escalates")
-s(3.0,"DARK frame: only Pip's torch far left, Rocky in near darkness","Rocky (1,57) almost black, Pip's torch 3 u away","in the dark beside Rocky's head appear two GLOWING EYES…","—","2 emissive dots","—","drone, heartbeat","cut","Jump-scare-lite setup")
-s(2.0,"CU Rocky shaking, whips his head","Rocky","Rocky screams (silent), smacks his helmet — lamp ON: the 'eyes' are Kai's GOGGLES reflecting Pip's torch, Kai's face 20 cm from his","scream → embarrassed","lamp flash on; goggle lens reflection highlights","—","stinger_surprise (short), then comedic 'wah-wah' trombone","cut","Comedic release (Kai's goggles)")
-s(3.0,"2-SHOT Kai + Rocky","Kai pushes goggles up, giggles; Rocky puts hand on chest, then pretends to fix his helmet","—","Kai laughing; Rocky sulky","—","—","laugh musical","cut","Breather")
-s(4.0,"WIDE crane-up, a big CRYSTAL CAVERN opens","trio step into a round chamber (12 u wide, 8 u high) full of teal + pink crystal clusters and glowing mushroom-like plants (OUR design: round caps, flat colours)","they walk in slowly, heads tilting up","awe, all three smile","crystal emissive glow, slow floating light motes","—","choir pad (magic mood), chimes","cut","Wonder: the adventure is beautiful, not only scary (pacing breath)")
-s(3.5,"MS Rocky relaxes","Rocky among glowing plants","Rocky smiles for the first time, touches a glowing cap; it bounces (squash) and lights up his face","delighted","glow pulse","—","boing soft, chime","cut","Rocky can enjoy the dark when there is light (theme)")
-s(3.5,"WIDE, a SHADOW passes across the crystals","high ledge at (4,58,5) above the chamber","a tall shadow glides across the crystal wall (the silhouette walking on the ledge above, out of their sight); crystals dim as it passes","—","shadow = dark card moving across emissive wall; eyes 2 dots briefly","—","low cello, crystals 'hum' down","cut","Audience re-hook: he is following them")
-s(2.5,"CU Kai","Kai","Kai looks up at the ledge — empty; detector blinks once","suspicious","—","—","single tick","cut","Tension maintained")
-s(3.5,"TRACKING behind trio, tunnel bends","trio walk around a bend (0,58)→(1,61)","Pip runs ahead, excited, toward a strange light glow at the far end","Pip eager; Kai and Rocky behind","far white glow at tunnel end (emissive)","—","footsteps, music: mystery motif","cut","Pip's curiosity drives him forward (cause for the fall)")
-s(2.5,"LOW CU cracked floor","cracked block patch (cracks = dark lines decal)","Pip's boot lands on the cracked block; a crack spreads under it","—","crack decal grows (3 stages)","—","stone crack sfx","cut","Plant the danger 0.5 s before")
-s(2.5,"MS Pip, 3/4 front","Pip on the crack","Pip freezes, looks down, looks up at camera","'uh-oh' face","—","—","silence 1 beat","cut","Comic timing before the drop")
-s(2.0,"WIDE same tunnel","floor patch","floor breaks; Pip drops straight down out of frame (only 3 u, into the lower tunnel); his CAP pops off and lands on the edge","—","block break particles (stone chips)","—","rock break, whoosh down","cut","Separation (act break)")
-s(3.0,"MS Kai and Rocky run to the hole","Kai (0,61.2), Rocky (0.8,61.4) at the edge","they kneel at the edge (deep crouch), look down into darkness","shock, fear","dust rising from hole","PIP?!","footsteps run, music hit","cut","Re-hook ~4:10: Pip is gone")
-s(2.5,"CU Rocky picks up Pip's cap","Rocky","Rocky lifts the green cap, stares at it","worried, guilty","—","—","cloth rustle","cut","Emotional object; motivates Rocky")
+# ================================================================ B2
+seq("B2","FOG — the lantern keeper",
+ "SET B2 foggy clearing: dead tree, stone ring, WICK's tiny moss-roofed hut with a lantern pole",
+ "GRADE grey-green; thick volumetric FOG (world volume) — silhouettes only beyond 6 u; Wick's lantern warm",
+ "FOG rolls in (dense), no rain",
+ "tense → mystery → warm (short)")
+s(3.5,"WIDE fog rolls toward camera","trio in the clearing","fog swallows the trees; they huddle back to back","fear","fog bank moving (animated density)","—","low wind, drone","cut","Atmosphere","")
+s(3.5,"POV into the fog","—","a LANTERN light swings toward them in the fog, getting closer; a tall-ish hunched shape","—","lantern glow halo in fog","—","creak… creak… (lantern), slow steps","cut","Scare build","SCARE")
+s(2.0,"CU trio","trio","they grab each other","terror","—","—","stinger","cut","Peak","SCARE")
+s(3.5,"MS the shape steps out","OLD WICK: hunched, long grey coat, moss-green scarf, eye patch, lantern on a crooked staff","Wick raises the lantern to their faces, squints with his one eye","grumpy-scary → curious","—","—","lantern creak","cut","Relief: an old man — new character","RELIEF")
+s(3.5,"2-SHOT Wick + Pip","Wick, Pip","Wick points at the mountain, crosses his arms in a big X, then draws a 'TURN BACK' finger-line in the air","stern","—","—","—","cut","Warning (pantomime)","")
+s(3.0,"MS Pip shows the yellow boot","Pip holds up the boot","Wick's face softens; he looks at the mountain, then at the boot","stern → soft","—","—","sad note","cut","Cause: the boot changes Wick's mind","")
+s(3.5,"MS Wick gives a lantern","Wick hands Pip a small lantern, taps it (it glows a cold white for a beat), points to a hidden path","Wick winks with his one eye as if he knows something","sly smile","lantern white glint","—","chime","cut","Clue #3: Wick knows the truth (payoff end)","CLUE")
+s(3.0,"WIDE Wick fades into the fog","Wick walks back, lantern disappears","the fog swallows him; Rocky turns — Wick is gone already","eerie","fog","—","lantern creak fading","cut","Mysterious ally","")
+s(3.5,"WIDE fog thins, moon appears","trio on the hidden path","the fog lifts, a full moon lights the hills","relief, awe","moonlight god rays through trees","—","night music-box","dissolve","Weather: clear moon","")
 
-# ================================================================ C2 PIP ALONE / ROCKY'S CHOICE
-seq("C2","PIP ALONE + ROCKY'S CHOICE (cross-cut)",
-    "SET C2 lower tunnel (below the hole): 4 u wide, smooth stone, no torches; leads to a carved stone doorway with pillars (temple entrance). Upper tunnel = SET C",
-    "LOWER: Pip's dying torch only, then helper torches (orange); UPPER: Kai's lantern-free, only Rocky's lamp",
-    "tense → magic (soft celesta when the torch appears) → epic (small, Rocky's courage)")
-s(3.0,"MS Pip in lower tunnel, landing","Pip lands at (0,62,−3) in a CROUCH (squash), stands up, dusts off","his torch sputters to a tiny flame","dizzy → scared","torch flame shrinks","—","land thud, torch sputter","cut","Pip alone, light dying")
-s(3.0,"CU Pip, torch goes out","Pip","the flame dies; only a faint teal crystal glow on his face; he hugs himself","scared, small","torch light keyed to 0","—","fizz, silence, tiny heartbeat","cut","Lowest point for Pip")
-s(3.0,"MS Pip from the side, dark","Pip centre, darkness right","from the right, a LONG DARK ARM (same slate hand, violet sleeve) gently places a lit torch on the floor beside Pip, then withdraws","Pip gasps, steps back","new torch light-on","—","torch ignite, soft celesta note","cut","CLUE #6: the helper again — gentle")
-s(3.0,"POV Pip, down the tunnel","tunnel ahead","one after another, torches on the walls light up into the distance, making a PATH toward a carved doorway","—","torch chain light-on, 0.3 s apart","—","ignite x5 (pitch rising)","cut","Invitation (re-hook)")
-s(3.0,"CU Pip","Pip","Pip picks up the torch; fear turns into curiosity; he takes a breath and walks forward","brave","—","—","music: magic motif","cut","Pip chooses to follow")
-s(4.0,"WIDE side room off the tunnel (cutaway wall), Pip peeks in","small stone room (4×4, 3.5 u high): a stone table, TWO chairs — one tall, one tiny and dusty — a drawing on the wall of two figures","Pip steps in with his torch, looks around slowly","curious → touched","dust motes","—","echo footsteps, music-box (Grandpa theme, far)","cut","HB's home: he lives alone (setup)")
-s(3.5,"INSERT the tiny chair","tiny dusty chair facing the tall one","Pip wipes the dust off the tiny chair seat with his sleeve — it's been empty for a long time; a cobweb-free clean ring where a cup stood","sad","dust puff","—","cloth wipe","cut","Loneliness made visible (someone used to sit here)")
-s(3.0,"CU Pip","Pip","Pip looks back at the torch path, no longer scared; a small determined nod","empathy, resolve","—","—","—","cut","Emotional shift: Pip starts to understand")
-s(3.0,"UPPER: MS Kai places blocks down the hole","Kai at the hole","Kai builds a block STAIRCASE down into the hole (3 blocks, snappy); the detector on his belt blinks, then its light dies (battery)","determined → dismay","block pop-ins; detector light dies","—","block_place x3, sad 'power down' tone (descending chime)","cut","Kai's tool fails → only Rocky's lamp remains")
-s(3.5,"MS Rocky at the top of the stairs, looking down into black","Rocky (0.5,61), Kai one step lower looking up at him","Kai points at Rocky's helmet lamp — Rocky must lead; Rocky shakes, steps back","Kai pleading; Rocky terrified","lamp beam into dark","—","drone","cut","Rocky's choice")
-s(3.0,"CU Rocky looks at Pip's cap","Rocky","Rocky looks at the cap in his hands… takes a breath… puts the small cap ON TOP of his helmet (tiny on him)","fear → resolve (brows lower, mouth firm)","—","—","music: small epic rise (strings + timpani soft)","cut","Courage arc turning point")
-s(3.5,"LOW WIDE stairs, Rocky goes first","Rocky walks down the stairs into the dark, beam ahead; Kai follows","Rocky's knees shake but he keeps walking; Kai holds his jacket","brave but scared","beam","—","footsteps stone, heartbeat steady","cut","Character growth, cause for later climax")
+# ================================================================ B3
+seq("B3","CLEAR MOON — the fake Herobrine",
+ "SET B3 moonlit hill with big rocks and dead trees; a cliff edge view to a gorge far ahead",
+ "GRADE cold blue moon key, deep shadows, light haze",
+ "CLEAR full moon, wind",
+ "sneaky → stinger → comedic → tense sting")
+s(3.5,"TRACKING low, trio climb the moonlit hill","trio","the lantern sways; Kai's detector suddenly goes CRAZY","alert","blink fast","—","fast ticks","cut","Setup","")
+s(3.0,"WIDE silhouette on a rock against the moon","a TALL dark figure with two glowing eyes, arms out","it raises its arms slowly","—","glowing eyes, moon rim","—","choir chord, drum","cut","Scare: is it him?","SCARE")
+s(2.0,"CU Rocky","Rocky","Rocky faints standing — knees buckle, Kai props him up","terror","—","—","stinger","cut","Gag inside the scare","")
+s(3.0,"MS the figure wobbles","figure","it sways… sways… and splits in two: BRICK on FUSE's shoulders under a dark blanket, two GLOWING MUSHROOMS held as eyes","—","—","—","wobble creak, thud","cut","Relief: it's the rivals' prank","RELIEF")
+s(3.0,"2-SHOT rivals laughing","Brick, Fuse tangled in the blanket","they roll with laughter, point at Rocky","mocking","—","—","musical laugh (rivals theme)","cut","Comedy","")
+s(3.0,"MS Pip yanks the blanket","Pip","Pip pulls the blanket away, hands on hips; Fuse snatches Kai's detector and both run off giggling","Pip angry; Kai shocked","—","—","swish, footsteps","cut","Conflict: the detector is stolen (payoff in the mine)","")
+s(3.0,"WIDE rocks, rivals running away (audience only)","rivals far left; behind the rock on the right…","a REAL tall shadow with dim eyes steps back behind the rock as clouds cover the moon","—","eyes dim","—","low cello","cut","Re-hook: the real one is watching","REHOOK")
+s(3.0,"WIDE horizon — storm wall","huge black clouds over the gorge ahead","a lightning tree crawls inside the clouds","fear","lightning inside clouds","—","long thunder roll","cut","Weather turns: storm","")
+s(3.5,"WIDE they run for shelter under a rock overhang, rain starts hammering","trio dives under the ledge","lightning reveals two OTHER faces already hiding there in the dark","—","lightning, rain wall","—","thunder, rain hits","cut","Scare","SCARE")
+s(2.5,"MS everyone screams at each other","trio + Brick and Fuse face to face","all five scream, then recognise each other; rivals grab their stuff and dash out toward the bridge","shock → annoyed","—","—","stinger, comedic run","cut","Relief + rivals get ahead onto the bridge (cause for C1)","RELIEF")
 
-# ================================================================ D1 THE TEMPLE
-seq("D1","THE LOST TEMPLE — the murals tell another story",
-    "SET D ancient temple hall: 10×14 u, ceiling 6 u, stone-brick pillars (cracked, flat colours), mossy edges (soft green, no noise), MURAL WALL with 4 pixel-art panels, an alcove with an old wooden chest, big doorway behind (doorway from A0 hook)",
-    "TEMPLE preset: torches on pillars (lit by the helper), soft teal crystal fill, moon shaft from a roof crack (cool spot)",
-    "mystery → magic (wonder) → tense")
-s(4.0,"WIDE, crane-up as Pip enters","Pip enters (0,70)→(0,73) with torch","the hall opens up; pillars, the roof crack with a moonbeam","awe, mouth open","dust motes in moonbeam","THE LOST TEMPLE","reverb footsteps, choir pad soft","dissolve 12f","Chapter card; location 4, wonder")
-s(3.5,"MS Pip at mural 1","mural panel 1 (pixel art): the tall figure alone on the mountain","Pip lifts the torch to look","curious","—","—","—","cut","Murals = silent storytelling")
-s(3.5,"INSERT murals 2 & 3, slow pan","panel 2: villagers running from his glowing eyes; panel 3: the figure sitting alone, eyes dim, head down","torchlight pans across","—","—","—","sad oboe phrase","cut","His pain: everyone runs from his eyes")
-s(4.0,"INSERT mural 4, push-in","panel 4: the figure holding hands with a CHILD in a STRAW HAT; both smiling","—","—","—","—","music-box motif (Grandpa's theme)","cut","The same picture as the torn page")
-s(3.5,"CU Pip pulls out the torn page","Pip holds the page up next to mural 4","the page half matches the mural's child exactly","realisation","—","—","ding","cut","Clue #1 connects to murals")
-s(3.0,"CU Pip","Pip","Pip looks from page to mural… whispers (no sound, mouth shape 'O') — he recognises the straw hat","eyes wide → small gasp","—","GRANDPA?!","stinger_reveal (soft)","cut","Mid-twist re-hook ~5:17")
-s(3.5,"MS doorway, Rocky + Kai enter","Rocky first (cap on helmet), Kai behind","Rocky sees Pip, runs to him, lifts him in a big hug (Pip's feet off the ground), puts the cap back on Pip's head","relief, joy","—","—","footsteps run, cloth, warm music swell short","cut","Reunion, Rocky's bravery paid off")
-s(3.5,"3-SHOT at the mural (camera (−2.5,72,1.5), 28 mm, staggered)","Pip (0,75.5) pointing at mural 4, Kai (1.2,75), Rocky (2.2,74.6) back-right","Pip shows the page; Kai compares; Rocky scratches his helmet, confused","Pip excited; Kai thinking; Rocky lost","—","—","—","cut","Team shares the clue")
-s(2.5,"MS alcove chest","old chest in alcove","Kai notices something on the chest: a tiny old STRAW HAT (child-size) lies on it","surprised","dust","—","mystery chime","cut","Clue #7: the hat itself is here")
+# ================================================================ C1
+seq("C1","THUNDERSTORM — the collapsing bridge",
+ "SET C gorge 12 u wide, 15 u deep, plank-and-rope bridge (wood blocks on rope lines, rigid), cliff walls, mine entrance on the far side",
+ "GRADE storm: near-black, lightning flashes (2–4 frames) light everything blue-white; heavy rain streaks; lantern + helmet",
+ "THUNDERSTORM: heavy rain, wind, lightning every 4–8 s",
+ "chase → epic tense → relief")
+s(3.5,"WIDE gorge in heavy rain, crane-down","bridge, trio at the near end; rivals already halfway across","the bridge sways in the wind","fear","heavy rain, wind on ropes","—","storm, thunder","cut","Location + danger","")
+s(3.0,"LIGHTNING insert: far cliff","cliff wall","in the flash, a TALL SHADOW stands on the far cliff top — next flash: gone","—","2 flashes","—","thunder x2","cut","Shadow in lightning (scare)","SCARE")
+s(3.0,"MS rivals mid-bridge","Fuse and Brick","a plank snaps under Brick; they cling to the rope rail; Fuse drops the detector — it lands on a plank","panic","plank break chips","—","wood crack, rope creak","cut","Rivals in danger","")
+s(3.5,"TRACKING trio running onto the bridge","Pip, Kai, Rocky","Pip runs out, grabs Fuse's hand; Rocky grabs Brick's backpack strap","brave","rain, sway","—","running planks, thunder","cut","Heroes help rivals (values)","")
+s(3.0,"WIDE planks falling one by one from the near end","bridge","planks drop behind them like dominoes toward the group","horror","plank chain fall","GO GO GO!","crack chain","cut","Peril escalates","REHOOK")
+s(3.0,"TRACKING front, everyone runs","5 characters single file","they sprint across; Kai scoops up the detector on the run","panic","planks falling behind","—","chase music","cut","Chase","")
+s(2.5,"LOW CU Rocky's boot — the last plank breaks","Rocky last","his boot steps into empty air…","—","—","—","music stab","cut","Peril","")
+s(2.0,"ECU same","boot","a DARK HAND (slate, violet sleeve) slides a stone block under his boot from below the edge and vanishes","—","block pop-in","—","stone thunk","cut","Clue #4 helper (audience only)","CLUE")
+s(3.0,"WIDE far side","all 5 tumble onto the far ledge on their feet","the whole bridge falls into the gorge behind them","shock","bridge collapse, rain","—","huge crash, thunder","cut","No way back","")
+s(3.0,"3-SHOT + rivals panting","group on the ledge","Rocky looks down at the single stone block in the air at the edge — confused","confused","lightning","—","rain","cut","Mystery block","")
+s(3.0,"MS Fuse and Brick","rivals","Fuse awkwardly offers his hand to Pip; Pip shakes it; Brick hugs Rocky in relief, too tight","sheepish → grateful","—","—","musical laugh","cut","Rivals start to change","RELIEF")
+s(3.0,"WIDE the mine entrance","old mine mouth with rotten beams; sign 'DANGER'","lightning shows the sign; they run in to escape the rain","—","lightning","THE OLD MINE","thunder, then cave reverb","dissolve","Chapter card","")
 
-# ================================================================ D2 THE ENCOUNTER (hook payoff + chase)
-seq("D2","THE ENCOUNTER — the hook moment, the chase, Rocky stands up",
-    "SET D temple hall + side corridor (4 u wide) to a DEAD END wall with a mural",
-    "TEMPLE preset; torches go out one by one at the start (helper is shy?) → only Pip's torch + Rocky's lamp; HB eyes emissive white",
-    "tense → (silence) → chase → tense pedal → silence")
-s(3.0,"WIDE hall","trio by the mural","the pillar torches go out one by one from the far end toward them","fear rising","torches keyed off in sequence","—","fizz x6 approaching","cut","Escalation: darkness comes")
-s(2.0,"MCU Pip (EXACT repeat of hook shot 1 framing)","Pip centre, doorway behind","Pip holds torch up, nervous (same as hook)","nervous","torch flicker","—","heartbeat","cut","Callback — the audience knows what's next")
-s(2.0,"rack focus to doorway (= hook shot 2)","doorway behind Pip","two WHITE EYES open in the dark","—","eye glow","—","drone swell → silence","cut","Hook moment delivered")
-s(1.5,"ECU Rocky (= hook shot 3)","Rocky","Rocky's terror take","TERROR","shake","—","stinger_surprise","cut","Hook matched")
-s(3.0,"WIDE, HB steps into the moonbeam","HB (0,79) steps forward from the doorway, 3 u from the trio; trio (0,75)","Herobrine fully seen for the first time: 2.6 u, dark hooded cloak, eyes blazing; he slowly raises one long hand toward them","— (HB face in hood shadow, only eyes)","moonbeam on cloak edges; cloak tassels sway (bones)","—","low choir chord, single deep drum","cut","REVEAL of Herobrine — scary but not violent")
-s(2.0,"CU trio","trio","all three scream (silent mouths) and run","panic","—","—","whoosh","whip-pan","Start chase")
-s(3.5,"TRACKING chase, side corridor (camera ahead, backwards dolly, 24 mm)","trio run (0,74)→(6,74) down the corridor; HB far behind walking SLOWLY with hand still raised","Rocky runs with Pip under one arm and Kai by the hand; HB follows calmly","panic","speed lines subtle, torch trail","—","chase music, footsteps fast","cut","Chase energy (no violence: HB only walks)")
-s(3.0,"WIDE corridor gap","a 2-block gap in the corridor floor (broken), trio approach running","Rocky leaps it with Pip under his arm and Kai's hand in his — all land safely, Rocky stumbles 2 steps and recovers (no fall)","panic → relief","dust","—","jump whoosh, land thud, stumble steps","cut","Action beat in the chase")
-s(2.5,"MS HB reaches the gap","HB at the gap","HB calmly places one block in the gap and steps over it (no hurry)","eyes only","block pop-in","—","block place, slow step","cut","Even in the chase he builds, not destroys (hint)")
-s(2.5,"MS HB walking (low angle)","HB in corridor","HB walks with long smooth strides; something small swings in his raised hand (we can't see what)","eyes only","—","—","heavy slow steps","cut","Plant: he's holding something (payoff)")
-s(3.0,"WIDE dead end","trio hit the end wall at (9,74)","they spin around: no way out","horror","—","—","impact thud, music cuts","cut","Trapped")
-s(3.5,"MS Rocky steps in front, wide 3/4","Rocky (8.2,74) in front, Pip and Kai behind him","Rocky puts Pip down, spreads both arms wide to shield his friends; knees shaking, helmet lamp pointed at the dark","fear + COURAGE (brows set, mouth tight)","lamp flicker","—","music: tense pedal, one heroic horn note","cut","CLIMAX of Rocky's arc: the scared one protects")
-s(3.0,"POV Rocky, HB enters the beam","HB (4.5,74) walks into the lamp beam and STOPS","HB stops 2.5 u away; his raised hand opens — it holds the OTHER HALF of the torn page","—","beam on HB","—","silence, then soft celesta","cut","Turn: the scary gesture was an offering")
-s(3.0,"CU HB, eyes soften","HB face in hood","HB's eyes dim from blazing white to soft pale glow; pixel pupils appear; he blinks shyly and lowers his head","shy, gentle (eyes curved)","eye emission 12→3 over 1 s","—","music: magic, warm","cut","Emotion flip: he's shy, not evil")
-s(3.0,"2-SHOT Rocky + HB (side, 35 mm)","Rocky (8.2,74), HB (5.7,74) kneels on one knee to be smaller","HB kneels, holds out the half page with both hands; Rocky lowers his arms slowly","Rocky confused → calmer; HB hopeful","—","—","—","cut","Trust begins")
+# ================================================================ C2
+seq("C2","THE OLD MINE — signs that move, the flood, Pip disappears",
+ "SET D abandoned mine: rails, broken minecart, wooden supports, tunnels ≥3.5 u high/≥3 u wide, side chamber, cracked floor patch, a lower tunnel 3 u below",
+ "GRADE warm torch pools vs cold teal darkness; water reflections; dust",
+ "STORM OUTSIDE (thunder muffled); RAIN WATER pours in from cracks → floor flooding rises",
+ "sneaky → tense → chase → tense hit")
+s(3.5,"WIDE tunnel, 5 characters enter","group with lantern + helmet","dripping, rails disappearing into the dark","nervous","drips, dust","—","cave reverb, drips, muffled thunder","cut","Location","")
+s(3.0,"MS a creaking sound — a MINECART rolls out of the dark by itself","rails","the empty cart rolls slowly toward them, squeaking","—","—","—","rail squeal, drone","cut","Scare","SCARE")
+s(2.5,"MS everyone jumps aside","group","the cart bumps Rocky's backside, stops; inside: Brick's lost lunchbox","relief, Brick delighted","—","—","clunk, boing","cut","Relief gag","RELIEF")
+s(3.5,"MS wall sign","a fresh wooden sign","new letters: 'DON'T BE AFRAID'","puzzled","—","(in-world) DON'T BE AFRAID","creak","cut","Talking-sign mystery #1","CLUE")
+s(3.0,"MS next junction, push-in","second fresh sign","'MO IS SAFE' with an arrow down a tunnel","Pip gasps","—","(in-world) MO IS SAFE","ding","cut","Mystery #2 — who writes these?","REHOOK")
+s(3.0,"3-SHOT","Pip, Kai, Rocky","Kai checks the detector — it blinks toward the arrow; Rocky shakes his head (trap!)","hope vs fear","—","—","ticks","cut","Choice","")
+s(3.5,"WIDE water bursts through a crack","tunnel wall","rainwater sprays from a crack; the floor starts flooding (water plane rises 0 → 0.4 u)","alarm","water jet, rising plane, ripples","THE WATER IS RISING!","water gush","cut","Flood begins","")
+s(3.0,"TRACKING everyone runs splashing","group","run toward the arrow; Fuse slips but Brick catches him (rival teamwork)","panic","splashes","—","chase music, splashes","cut","Chase","")
+s(3.0,"WIDE a rock falls between the group","rock block drops from the ceiling","Pip, Kai and Rocky on one side, rivals on the other; rivals wave 'go!'","shock","dust, splash","—","rock crash","cut","Split","")
+s(3.0,"MS Pip runs ahead with the lantern","Pip on the cracked floor patch","the floor cracks under his feet","uh-oh","crack decal grows","—","crack","cut","Plant","")
+s(2.0,"WIDE floor gives way","Pip","Pip drops through with a splash of water; his green CAP stays on the edge","—","stone chips, water pours down","—","crash, whoosh","cut","Midpoint cliffhanger","SCARE")
+s(3.0,"MS Rocky + Kai at the hole","Rocky kneels, picks up the cap","only darkness and pouring water below","horror","—","PIP?!","music hit","cut","Re-hook: Pip is missing","REHOOK")
 
-# ================================================================ E1 THE TWIST
-seq("E1","THE TWIST — he was helping all along; Grandpa was his friend",
-    "SET D side corridor / then temple hall; torches re-light warmly",
-    "TEMPLE preset warmed: all pillar torches back ON, more orange, moonbeam",
-    "magic → sad (short, tender) → warm → comedic")
-s(3.5,"CU Pip steps out from behind Rocky","Pip moves to Rocky's side, then forward","Pip takes his half page from his pocket and walks to HB, holds it next to HB's half","brave, gentle","—","—","paper rustle","cut","Pip's curiosity leads to understanding")
-s(4.0,"INSERT the two halves join, top-down","two page halves in Pip's hand + HB's long hand","the halves fit: the CHILD in a straw hat + HB, holding hands; pixel letters at the bottom: FRIENDS","—","soft glow outline on the joined page (magic sparkles, 6 particles)","(in-world) FRIENDS","magic chime, music-box Grandpa theme","cut","TWIST 1: Herobrine was Grandpa's childhood friend")
-s(3.0,"CU HB","HB","HB unhooks the tiny STRAW HAT from his belt (from the chest), holds it to his chest; looks toward the mountain (off-screen) sadly","lonely, missing his friend","—","—","sad oboe 2 bars","cut","He kept the hat for 50 years: loneliness")
-s(5.0,"FLASHBACK MONTAGE 4 × 1.25 s — new angles of earlier moments (no colour grade; a thin white card border in the overlay layer marks 'memory'), white flash between","re-use: (a) TURN BACK sign, (b) block under Rocky's boot, (c) cave torches lighting themselves, (d) torch placed beside Pip","each beat now shows HB's hand/silhouette clearly doing it","—","white flash 2f between","HE WAS HELPING US?!","whoosh-chime per beat","flash cuts","TWIST 2: every 'scary' sign was protection — payoff of clues #2, #4, #6")
-s(3.0,"CU Rocky","Rocky","Rocky's fear melts: shoulders drop, he smiles, wipes his eye","moved, warm","—","—","warm swell","cut","Rocky's arc resolves")
-s(3.5,"2-SHOT Rocky + HB","Rocky walks forward, offers his hand","HB looks at it, unsure, then shakes it (his hand is much longer); Rocky winces comically at the strong grip, then laughs","HB surprised → happy; Rocky laughs","—","—","handshake pat, musical laugh","cut","Friendship")
-s(3.0,"MS Kai's detector","Kai holds the detector near HB's eyes","detector (battery dead) suddenly blinks to life FAST from HB's glow; Kai shows it to everyone, proud","proud nerd","detector blink","—","tick-tick, ding","cut","Gadget payoff #2 (comedy)")
-s(3.5,"MS Rocky's lamp dies again","Rocky","Rocky's helmet lamp flickers off; darkness on his side","annoyed","lamp off","—","click-click, sad trombone note","cut","Running-gag setup for the button")
-s(3.5,"MS HB leans in","HB bends down beside Rocky","HB's soft white eyes light up the corridor like a lamp; Rocky looks at him — HB tilts his head like 'better?'","Rocky delighted; HB shy smile","eye glow light (point light at eyes, white, 150 W)","—","magic sparkle","cut","Joke: his eyes are the best lamp")
-s(3.0,"3-SHOT + HB, hall","Pip points at the page (Grandpa), then points up/back toward home; makes a 'come' gesture","HB hesitates, looks at the straw hat, then nods","Pip hopeful; HB nervous-hopeful","—","—","music: warm","cut","Goal for the last act: bring him home to Grandpa")
-s(4.0,"WIDE, the group walks out, HB lighting the way","HB leads with his glowing eyes, Pip beside him, Kai, Rocky","they walk up a stone stair through the temple roof toward a pale dawn light","happy","dawn light from exit","—","footsteps, warm music","dissolve 12f","Transition to the mountain top")
+# ================================================================ D1
+seq("D1","PIP ALONE — the statue room, Mo found",
+ "Lower tunnel → STATUE ROOM (SET F): long hall with ~12 stone statues of people (carved simply, blocky), cracked roof with rain falling in one corner; small side alcove with a campfire",
+ "GRADE very dark; Pip's lantern; lightning through roof cracks throws moving statue shadows; alcove fire warm",
+ "STORM above: rain falls through one roof crack, thunder close",
+ "tense → mystery → warm (Mo) → tense")
+s(3.0,"MS Pip lands in a crouch in shallow water","Pip","stands, shakes water off; his lantern still glows white","dizzy → scared","drips","—","splash, land","cut","Pip alone","")
+s(3.0,"POV lantern on the tunnel","tunnel","wall torches light one by one ahead, leading him on","—","torch ignite chain","—","ignite x4","cut","Helper guides","CLUE")
+s(4.0,"WIDE STATUE ROOM, crane-up","rows of stone people facing Pip","Pip walks in slowly between them","fear, awe","rain column in a crack, dust","—","rain, echo steps, drone","cut","Creepy location","")
+s(3.0,"LIGHTNING: statue shadows move on the wall","statues","the flash makes the shadows jump; one statue's head seems turned toward Pip — next flash it faces forward","—","2 flashes","—","thunder close","cut","Scare (ambiguous)","SCARE")
+s(3.0,"CU Pip whirls around","Pip","nothing moves; he holds the lantern up with shaking hands","scared","—","—","heartbeat","cut","Tension","")
+s(3.0,"MS footsteps approach — Pip hides behind a statue","Pip squeezes behind a statue, lantern under his hoodie","slow TAP… TAP… echoes closer","holding breath","—","—","tap echoes, heartbeat","cut","Scare build","SCARE")
+s(3.0,"INSERT the source","a roof crack","the 'footsteps' are big drops falling into a metal bucket left under the crack","—","drops","—","drip-plink","cut","Relief","RELIEF")
+s(3.5,"MS a statue of a CHILD in a STRAW HAT","statue","Pip lifts the torn page: the statue is the child from the page","realisation","—","—","music-box (Grandpa theme)","cut","Clue #1 connects","CLUE")
+s(3.0,"CU Pip","Pip","he looks from page to statue to the sky (home)","gasp","—","GRANDPA?!","stinger reveal soft","cut","Mid-twist re-hook","REHOOK")
+s(3.0,"MS a tiny sniffle from the alcove","alcove glow","Pip hears a sniffle; walks toward the warm light","curious","fire glow","—","sniffle (musical, soft), fire","cut","Lead","")
+s(4.0,"MS alcove: MO by a small fire","Mo (small, yellow raincoat, one boot) sits wrapped in a big dark CLOAK, eating bread","Mo looks up, scared, then sees Pip's friendly face","scared → hopeful","fire sparks","—","fire crackle, warm music swell","cut","Found Mo — alive, safe, fed","PAYOFF")
+s(3.5,"2-SHOT","Pip kneels, gives Mo the yellow boot","Mo puts it on, hugs Pip","joy","—","—","warm swell","cut","Emotion","")
+s(3.0,"CU Pip touches the cloak","Pip","the cloak is huge, dark, with violet trim — Pip frowns: whose?","curious","—","—","mystery chime","cut","Clue #5: someone gave Mo his cloak","CLUE")
+s(3.0,"MS Mo points behind Pip","Mo","Mo smiles and points past Pip's shoulder…","happy","—","—","music drops","cut","Cut before the reveal (cross-cut)","REHOOK")
 
-# ================================================================ E2 MOUNTAIN TOP
-seq("E2","THE MOUNTAIN TOP AT DAWN — the light from Act 1 explained",
-    "SET F mountain summit (the mountain from A1, which the temple sits inside): flat stone top 8×8, one LANTERN on a post, a bench of two blocks (one tall, one tiny), view down to the village (Grandpa's house tiny, window lit), soft clouds below",
-    "DAWN preset: pre-sunrise blue-pink sky, sun just rising (warm rim), lantern warm",
-    "warm → sad (short) → warm hopeful")
-s(4.0,"WIDE, they step out onto the summit, crane-up","group emerges from a stair hole onto the summit","the whole valley appears below them; clouds; sunrise begins","awe","clouds (simple flat cards), sun rim","—","wind (mild), birds far, choir pad","cut","New location reveal; beauty")
-s(3.5,"MS HB at his lantern","HB beside the lantern post","HB lifts the lantern shutter twice — blink, blink — the same white blink we saw from the campfire","gentle, a little sad","lantern blink x2","—","the same soft chime as shot A1","cut","PAYOFF: the light on the mountain was HIM")
-s(4.0,"POV HB, long lens down to the village","Grandpa's house far below, its window lit","the window light in Grandpa's house blinks back once (Grandpa awake?) — no: it stays still","—","window emissive","—","—","cut","Every night he signalled; nobody answered")
-s(3.5,"2-SHOT Pip + HB on the bench (Pip on the tiny block, HB on the tall one)","Pip sits on the tiny block seat, HB on the tall one","HB looks at Pip sitting where the child used to sit, eyes soften; Pip pats HB's arm","HB moved; Pip warm","sunrise light","—","music-box theme","cut","He is not alone anymore (emotional)")
-s(3.0,"3-SHOT Rocky + Kai behind","Rocky and Kai stand behind the bench","Rocky waves at the sunrise, Kai takes a mental 'snapshot' (frame with fingers)","happy","—","—","warm swell","cut","Shared moment; transition to going home")
+# ================================================================ D2
+seq("D2","ROCKY'S CHOICE — into the flooded dark",
+ "Upper mine (SET D) flooding, Kai's block staircase down the hole; rivals reunite",
+ "GRADE dark; helmet lamp the main light; water reflections",
+ "STORM; water still rising",
+ "tense → small epic")
+s(3.0,"MS Kai builds a block staircase down the hole","Kai","snappy block placement; the detector's light dies (battery)","determined → dismay","block pop-ins","—","block place x3, power-down chime","cut","Only Rocky's lamp remains","")
+s(3.5,"MS Rocky at the top, black below","Rocky, Kai","Kai points at Rocky's lamp; Rocky steps back, trembling","pleading / terrified","beam into dark","—","drone, water","cut","The choice","")
+s(3.0,"CU Rocky puts Pip's cap on top of his helmet","Rocky","breath… resolve","fear → resolve","—","—","small heroic rise","cut","Courage turn","")
+s(3.0,"WIDE rivals splash in from the side tunnel","Brick + Fuse","they found a way around; Fuse points down the hole: 'we come too'","wet, sheepish, brave","splashes","—","splashing","cut","Rivals join the rescue","")
+s(3.5,"TRACKING Rocky wading, water to his knees","Rocky front with beam, others behind","something brushes Rocky's leg under the black water — he freezes","terror","dark water, beam reflections","—","water swirl, drone","cut","Scare","SCARE")
+s(2.5,"MS Rocky leaps onto a crate","Rocky","he jumps onto a floating crate, which sinks slowly; Fuse fishes out the culprit: his own lost butterfly net","panic → embarrassed","splash","—","splash, comedic bwomp","cut","Relief","RELIEF")
+s(3.0,"MS Rocky carries Brick and Fuse across a deep spot","Rocky with a rival under each arm","they look at each other, impressed","grateful","splashes","—","heavy steps in water","cut","Rocky's strength turns heroic; rivals' respect","")
+s(3.5,"LOW WIDE Rocky leads down the stairs into the dark","Rocky, Kai, Fuse, Brick in a line","Rocky's knees shake, he keeps going","brave but scared","beam, falling water","—","steps, heartbeat steady","cut","Character growth","")
 
-# ================================================================ F1 HOME
-seq("F1","HOME AT DAWN — the reunion, the new friend, the final gag",
-    "SET A village at dawn: campfire ashes, Grandpa still on his log (woke up), the book beside him; flowers along the path; then SET A at night again for the final gag",
-    "DAWN preset: warm low sun (255,190,130), long soft shadows; final gag at NIGHT preset with campfire",
-    "warm → emotional swell → happy → comedic → stinger")
-s(4.0,"WIDE village at sunrise, crane-down","Grandpa at the campfire ashes (0,−1.6), looking at the forest path","Grandpa stands, worried, leaning on his walking stick, searching the path","worried","morning birds, mist-free","—","amb_birds, soft wind","dissolve","Grandpa waited all night (stakes)")
-s(3.5,"MS forest path exit, low","path at (0,12)","Pip runs out of the forest first, waving; Kai and Rocky behind","joy","—","—","footsteps run, happy music hit","cut","Return")
-s(2.5,"CU Grandpa","Grandpa","Grandpa smiles with relief — then his face changes, looking behind the kids","relief → surprise","—","—","music stops 1 beat","cut","Set up the reveal")
-s(3.5,"WIDE, HB steps out of the forest","HB at the forest edge (0,13), slowly, half-hiding behind a tree","HB peeks out from behind the tree, holding the tiny straw hat","shy, nervous","sun rim on his cloak","—","single soft chime","cut","The legend comes to the village")
-s(4.0,"MS Grandpa, slow push-in","Grandpa","Grandpa drops his walking stick; his hand goes to his chest; his eyes water","shock → deep emotion","—","—","stick clatter (wood), music: Grandpa's music-box theme swells","cut","Emotional peak 1")
-s(4.0,"2-SHOT side, slow","Grandpa walks toward HB (−0,2)→(0,9); HB steps out (0,12)→(0,10)","they meet; HB kneels and offers the tiny straw hat with both hands","Grandpa tearful smile; HB hopeful","—","—","footsteps grass, music swells","cut","Reunion")
-s(4.0,"CU hands + hat","Grandpa takes the tiny hat","Grandpa puts the tiny child's hat ON TOP of his own big straw hat; HB laughs (shoulders bounce)","both laughing","—","—","musical laugh, warm","cut","Tender + funny")
-s(4.0,"WIDE, Grandpa hugs HB","Grandpa hugs HB around the neck while HB kneels; kids run in and join (group hug, staggered so faces show)","Rocky hugs everyone, lifting slightly; Pip squeezed in the middle","joy","—","—","cloth, warm swell","cut","Emotional peak 2: loneliness ends")
-s(3.5,"MS Kai's detector, comic insert","Kai, detector clipped on his belt","detector blinks like crazy pressed against HB in the hug; Kai switches it off with a grin","goofy","—","—","fast ticks → click","cut","Gadget payoff #3")
-s(6.0,"BUILD MONTAGE 3 × 2 s (whip transitions)","by Grandpa's house: (a) Rocky stacks dark-stone blocks, (b) Kai fits a window, (c) Pip hangs HB's lantern by a new door","building a house for HB next to Grandpa's","busy, happy","block pop-ins","—","block_place x5, build music","whip x2","He gets a home in the village (resolution of loneliness)")
-s(3.5,"MS the new door — too low","HB walks to the 2-block-high door","HB bonks his head on the top of the door frame; staggers back, rubs his hood","surprised 'oops'","dizzy stars (≤4.5 rad/s, not self-spinning)","—","wood bonk, boing","cut","Comedy: he is too tall")
-s(3.0,"MS Rocky fixes it","Rocky removes the block above the door, HB walks in, peeks out of the window and waves","—","Rocky proud; HB happy","block pop-out","—","block break soft, ding","cut","Problem solved kindly")
-s(3.5,"WIDE time-lapse, sun → night (sky ramp)","same village, campfire re-lit","day passes; the campfire is lit again at dusk; everyone gathers","—","sky/light ramp","THAT NIGHT…","time-lapse whoosh","dissolve via light ramp","Bookend: back to the campfire")
-s(4.0,"WIDE campfire (= opening composition)","HB now sits on the log where Grandpa sat, Grandpa beside him, kids opposite","HB holds the book and 'tells' the story with big gestures; Grandpa nods along","warm, happy","sparks","—","fire crackle, night music-box","cut","Bookend: the legend now tells his own story")
-s(3.0,"MS Rocky sitting RIGHT NEXT TO HB","Rocky leaning on HB's shoulder, totally relaxed","Rocky eats bread, unafraid of the dark now","content","—","—","bite crunch","cut","Rocky's arc complete")
-s(4.0,"FINAL GAG — MS Pip, Rocky behind him","Rocky taps his helmet: the lamp now shines WHITE like HB's eyes (HB fixed it — a beat earlier HB taps the lamp)","Rocky sneaks behind Pip and switches it on in the dark — Pip jumps out of his boots, then everybody laughs, HB the loudest","Pip startled → laughing; Rocky laughing","lamp white glow","—","stinger_surprise small → big musical laugh","cut","Comedy button: the scared one becomes the scarer")
-s(5.0,"END CARD: WIDE, slow push-out, all 5 at the campfire","HB centre-back, Grandpa left, Pip/Kai/Rocky front","everyone waves at the camera; HB waves shyly","happy","fireflies","WOULD YOU BE HIS FRIEND?","jingle_win soft, music resolve","fade to black 12f","Comment prompt + satisfying end")
-s(4.0,"POST-CREDIT TEASER: WIDE dark mountain from the village, long lens","mountain top far away","on the mountain, two pairs of glowing eyes blink — one tall pair, one SMALL pair next to it","—","emissive dots","THE END…?","single low chime","cut to black","Purposeful mini-cliffhanger (optional; can be cut if no Ep2 is planned)")
+# ================================================================ E1
+seq("E1","THE ENCOUNTER — the hook moment, Rocky stands up",
+ "STATUE ROOM (SET F) + alcove",
+ "GRADE darkest: only Pip's lantern + Rocky's beam + HB's eyes; lightning flashes",
+ "THUNDERSTORM at its peak (closest thunder, rain through the cracks)",
+ "tense → silence → soft magic")
+s(2.0,"MCU Pip (= hook shot 1)","Pip, statues behind","Pip turns, lantern high","nervous","—","—","heartbeat","cut","Callback","")
+s(2.0,"LIGHTNING (= hook shot 2)","statues","the tall 'statue' behind Pip opens white eyes","—","flash, eye glow","—","thunder crack","cut","Hook delivered","SCARE")
+s(1.5,"ECU Rocky (= hook shot 3)","Rocky arriving in the doorway","terror take","TERROR","shake","—","stinger","cut","Hook matched","SCARE")
+s(3.5,"WIDE HB steps out of the statue row","HB (2.6 u; his long outer cape is on Mo, so we see his hood-cowl, slate tunic and long arms) faces Pip and Mo","he raises one long hand slowly","eyes blazing","lightning backlight, rain column","—","choir chord, deep drum","cut","Full reveal","SCARE")
+s(3.0,"TRACKING Rocky charges across the hall","Rocky runs, Kai and rivals behind","Rocky slides between HB and the kids","heroic panic","splash, speed","—","run splash, horn note","cut","Action","")
+s(3.5,"MS Rocky shields Pip and Mo, arms wide","Rocky in front, kids behind, rivals hide behind a statue","knees shaking, lamp pointed at HB","fear + COURAGE","lamp flicker","—","tense pedal","cut","Climax of Rocky's arc","")
+s(2.5,"MS rivals behind the statue","Brick, Fuse","Fuse raises his net… then lowers it, ashamed","fear → shame","—","—","—","cut","Rivals' choice: they don't attack","")
+s(3.0,"POV Rocky, HB in the beam","HB stops","HB's open hand holds the OTHER HALF of the torn page","—","beam","—","silence → celesta","cut","Turn: an offering","")
+s(3.0,"CU HB eyes soften","HB","eyes dim, pupils appear, he blinks shyly, lowers his head","shy, gentle","eye emission 12→3","—","magic soft","cut","Emotion flip","")
+s(3.0,"MS Mo runs to HB","Mo slips past Rocky and hugs HB's leg","HB kneels, gently pats Mo's hood","Mo happy; Rocky stunned","—","—","warm swell","cut","Proof: he saved Mo","PAYOFF")
+
+# ================================================================ E2
+seq("E2","THE TWIST — he was protecting everyone; Grandpa's friend",
+ "STATUE ROOM, torches re-light warmly",
+ "GRADE warms up (torches orange), lightning fades",
+ "STORM easing (thunder farther, rain through crack thins)",
+ "magic → sad (short) → warm → comedic")
+s(3.5,"CU Pip joins the page halves","Pip + HB's hand","halves fit: child in a straw hat + HB holding hands; pixel letters FRIENDS","awe","sparkles","(in-world) FRIENDS","magic chime","cut","TWIST 1","PAYOFF")
+s(3.5,"WIDE HB shows the statues","HB walks among the statues, touches one","each statue is a person he once met who ran away — he carved them to have company","lonely","—","—","sad oboe","cut","The statues = loneliness (creepy → sad)","PAYOFF")
+s(3.0,"CU HB holds a tiny straw hat","HB","from a shelf he takes a child-size straw hat, holds it to his chest","missing his friend","—","—","music-box","cut","He kept Grandpa's hat","")
+s(5.0,"FLASHBACK 4 × 1.25 s (white card border, flash cuts)","new angles of: block under Rocky's boot; HB writing 'MO IS SAFE'; HB putting his cloak on crying Mo in the rain; HB lighting the tunnel torches","each now shows HB clearly helping","—","white flash 2 f","HE WAS HELPING US?!","whoosh-chime per beat","flash cuts","TWIST 2: payoff of clues #2–#5","PAYOFF")
+s(3.0,"CU Rocky","Rocky","fear melts; he wipes an eye, smiles","moved","—","—","warm swell","cut","Rocky's arc resolves","")
+s(3.5,"2-SHOT handshake","Rocky offers his hand","HB shakes it; Rocky winces at the grip, laughs","both laughing","—","—","musical laugh","cut","Friendship","RELIEF")
+s(3.0,"MS rivals","Fuse tears up the REWARD poster; Brick nods","they bow awkwardly to HB","ashamed → sincere","paper bits","—","paper tear","cut","Rivals' redemption","")
+s(3.0,"MS Kai's detector revives","Kai near HB's eyes","the dead detector blinks wildly; Kai shows everyone","proud","blink","—","ticks, ding","cut","Gadget payoff (comedy)","RELIEF")
+s(3.0,"WIDE LIGHTNING strikes the mountain — the hall shakes","everyone","dust pours, a big roof slab cracks right above the kids","horror","shake, dust, lightning through cracks","—","huge thunder, rumble","cut","Last scare","SCARE")
+s(3.5,"MS HB holds up the falling slab","HB raises both arms and holds the stone slab over the group; Rocky helps push","he sets it aside safely","strain → calm","dust, stone chips","—","stone grind, thud","cut","Protection shown LIVE (not only in flashback)","PAYOFF")
+s(3.0,"MS water blocks the old exit — HB builds a stair upward","HB","HB places blocks quickly toward a crack of grey light","focused","block pop-ins","—","block place x4","cut","He leads them out","")
+s(3.0,"MS Rocky's lamp dies","Rocky","lamp off; HB leans in — his eyes light the hall like a lamp; Rocky gives a thumbs-up","delighted","eye light","—","click, sparkle","cut","Running gag","")
+s(4.0,"WIDE group walks out, HB carries Mo on his shoulder","all","up a stair toward grey dawn light","happy","dawn light from exit","—","warm music","dissolve","Transition","")
+
+# ================================================================ F1
+seq("F1","THE SUMMIT AT DAWN — the light explained",
+ "SET G mountain summit (STYLE53 stone): lantern post, a 2-block bench (tall + tiny), village far below",
+ "GRADE storm clouds breaking: cold blue → pink → gold sunrise; god rays",
+ "STORM ENDS: last drizzle stops, clouds part, moon sets, SUNRISE",
+ "warm → sad (short) → hopeful")
+s(4.0,"WIDE group steps onto the summit, crane-up","all 8 staggered","clouds tear open; the valley appears; sunrise begins","awe","god rays, wet stone sheen","—","wind, birds far, choir","cut","Beauty after the storm","")
+s(3.0,"3-SHOT Kai and the rivals","Kai, Brick, Fuse at the edge","Fuse cleans his monocle, Brick wipes a tear; Kai frames the view with his fingers","awe","sunrise","—","warm pad","cut","Shared moment","")
+s(3.5,"MS HB at his lantern","HB","he blinks the lantern twice — the same blink from the village","gentle, sad","lantern blink","—","the same chime","cut","PAYOFF: the light was him signalling","PAYOFF")
+s(3.5,"POV long lens to the village","Grandpa's porch far below","nobody answers… then Grandpa's porch lantern blinks twice back","—","emissive blink","—","chime answered","cut","Grandpa answers (emotional turn)","REHOOK")
+s(3.0,"2-SHOT Mo on the tiny seat, HB on the tall","bench","HB looks at Mo where the child used to sit; Pip pats his arm","moved","sunrise","—","music-box","cut","He's not alone now","")
+
+# ================================================================ G1
+seq("G1","HOME — Mo returns, the reunion, the final gag",
+ "SET A village in the morning: puddles, wet roofs, Tilda's house, Grandpa's porch; later the night campfire",
+ "GRADE clean warm morning (grade lightened, low grain); night campfire warm",
+ "CLEAR after rain (puddles, drips, faint rainbow) → clear starry night → teaser: distant thunder",
+ "warm → emotional → happy → comedic → stinger")
+s(3.5,"WIDE village morning, crane-down","Tilda at the board, villagers' doors closed","Tilda looks at the forest path","worried","puddles, rainbow","—","birds, drips","dissolve","Stakes resolved soon","")
+s(3.0,"MS forest path","Pip runs out carrying the lantern, Mo on Rocky's shoulders","Mo waves","joy","—","—","footsteps, happy hit","cut","Return","")
+s(4.0,"MS Tilda and Mo","Tilda runs, Mo jumps down","big hug, Tilda lifts Mo","tears of joy","—","—","warm swell","cut","Emotional peak 1","PAYOFF")
+s(3.0,"WIDE HB steps out from the trees","HB half-hides behind a tree","Tilda freezes, scared; Mo pulls her hand toward HB, gives back the cloak","fear → surprise","—","—","chime","cut","Village meets him (mild startle for Tilda)","SCARE")
+s(3.0,"MS Tilda thanks HB","Tilda offers HB a loaf of bread from her basket; HB takes it carefully with two fingers","Mo giggles","shy, thankful","—","—","warm","cut","The village accepts him","")
+s(3.5,"MS Grandpa on his porch","Grandpa","he drops his walking stick; hand to chest; eyes water","shock → emotion","—","—","stick clatter, Grandpa theme","cut","Emotional peak 2","")
+s(4.0,"2-SHOT Grandpa + HB","they meet; HB kneels, offers the tiny hat","Grandpa puts the tiny hat on top of his own; both laugh","tears + laughs","—","—","musical laugh, warm","cut","Reunion","PAYOFF")
+s(3.5,"WIDE group hug","Grandpa, HB, kids; rivals awkwardly join last","staggered so faces show","joy","—","—","warm swell","cut","Loneliness ends","")
+s(3.0,"MS Wick at the forest edge","Wick leans on his staff, lantern","he smiles and winks — he knew all along — and walks back into the trees","knowing smile","—","—","lantern creak","cut","Payoff of Wick's wink","PAYOFF")
+s(4.0,"MONTAGE 3 × 1.3 s (whips)","(a) rivals stack dark blocks, (b) Kai fits a window, (c) Mo hangs the lantern","building HB a house by Grandpa's","busy, happy","pop-ins","—","block place, build music","whip x2","He gets a home","")
+s(3.0,"MS rivals set up a stall","sign HEROBRINE TOURS + gold icon","Wick walks by, takes the sign, turns it around: 'HELPERS WANTED'; rivals shrug and pick up hammers","Wick stern → rivals sheepish","—","(in-world) HELPERS WANTED","wood, comedic sting","cut","Rivals' final turn (comedy)","")
+s(3.0,"MS too-low door","HB bonks his head on the door frame; Rocky removes a block; HB walks in","—","oops → happy","dizzy stars (≤4.5 rad/s)","—","bonk, boing, ding","cut","Comedy","RELIEF")
+s(3.0,"WIDE sky time-lapse day → starry night","village","campfire lit at dusk","—","sky ramp","THAT NIGHT…","whoosh","dissolve","Bookend","")
+s(4.0,"WIDE campfire (= opening composition)","HB on Grandpa's bench 'telling' the story with the book; Mo on his knee; everyone around","sparks, laughter","warm","sparks, stars","—","fire, night music-box","cut","The legend tells his own story","")
+s(4.0,"FINAL GAG MS","Rocky's lamp now shines WHITE (HB fixed it); Rocky sneaks behind Brick and Fuse and switches it on","the rivals scream and jump; everyone laughs, HB loudest","laughing","white lamp glow","—","stinger small → laughs","cut","Comedy button: the scared one scares the pranksters","SCARE")
+s(5.0,"END CARD WIDE push-out","all characters at the fire","everyone waves; HB waves shyly","happy","fireflies","WOULD YOU BE HIS FRIEND?","jingle soft, resolve","fade 12f","Comment prompt","")
+s(4.0,"TEASER WIDE dark mountain, distant lightning","summit far away","in a far flash: TWO pairs of eyes — one tall, one SMALL — blink","—","lightning far, emissive dots","THE END…?","distant thunder","cut to black","Optional mini-cliffhanger","")
 
 # ---------------------------------------------------------------- write
 def fmt(t): return f"{int(t//60)}:{t%60:04.1f}"
-t=0.0; n=0; lines=[]; cur=None
+t=0.0; n=0; lines=[]; cur=None; beats=[]
 for x in SH:
     if isinstance(x,tuple):
-        cur=x[1]; title,env,light,music=SEQ[cur]
-        lines.append(f"\n## {cur} · {title}\n_Env:_ {env}  \n_Light:_ {light}  \n_Music:_ {music}\n")
+        cur=x[1]; title,env,light,weather,music=SEQ[cur]
+        lines.append(f"\n## {cur} · {title}\n_Env:_ {env}  \n_Light/grade:_ {light}  \n_WEATHER:_ {weather}  \n_Music:_ {music}\n")
         continue
-    n+=1; title,env,light,music=SEQ[cur]
+    n+=1
     f0=round(t*24); f1=round((t+x['dur'])*24)-1
-    lines.append(f"**{n:03d}** · {fmt(t)} · {x['dur']:.1f}s (f{f0}–{f1})  \n"
+    if x['beat']: beats.append((t,x['beat'],n))
+    lines.append(f"**{n:03d}** · {fmt(t)} · {x['dur']:.1f}s (f{f0}–{f1}){'  · **'+x['beat']+'**' if x['beat'] else ''}  \n"
       f"- Camera: {x['cam']}\n- Positions: {x['pos']}\n- Action: {x['act']}\n- Faces: {x['face']}\n"
-      f"- Env/Light: {x['env'] or ('as '+cur)} / {x['light'] or ('as '+cur)}\n"
-      f"- VFX: {x['vfx']}\n- Caption: {x['cap']}\n- SFX: {x['sfx']}\n- Music: {x['music'] or ('as '+cur)}\n"
-      f"- Transition: {x['trans']}\n- Purpose: {x['purpose']}\n")
+      f"- VFX: {x['vfx']}\n- Caption: {x['cap']}\n- SFX: {x['sfx']}\n- Transition: {x['trans']}\n- Purpose: {x['purpose']}\n")
     t+=x['dur']
 TOTAL=t
-# section timing summary
 acc={}; tt=0; cur=None
 for x in SH:
     if isinstance(x,tuple): cur=x[1]; acc.setdefault(cur,[tt,0]); continue
     acc[cur][1]+=x['dur']; tt+=x['dur']
-summ="\n".join(f"| {k} | {fmt(a)}–{fmt(a+d)} | {d:.1f} s | {SEQ[k][0]} |" for k,(a,d) in acc.items())
-head=f"""# STORYBOARD — MS35 "We Went Looking for HEROBRINE" (working title)
-Horizontal 1920x1080, 24 fps, silent (no spoken words; faces/poses + few LuckiestGuy captions), v5.2 style (Minecraft block proportions + cartoon: flat saturated colours, big expressive pixel faces, squash & stretch, professional smooth motion, NO pattern/noise textures, NO post filters/grade — mood comes from lights only).
-Generated by /home/user/mc_build/ms35_storyboard_gen.py (edit the shot list there and re-run). **Shots: {n} · total {fmt(TOTAL)} ({round(TOTAL*24)} frames).**
-Cast: Pip (small, brave-curious), Rocky (tall miner, scared of the dark), Kai (goggles, EYE-DETECTOR 3000), Grandpa (straw hat, storyteller), HEROBRINE = our ORIGINAL design (see PLAN_MS35.md §5; NOT the Steve skin).
-Captions: LuckiestGuy, top or bottom third, never over a face. "(in-world)" = text on a prop/sign, not an overlay. "—" = none.
-Safety: no violence, no blood; Herobrine never attacks — he only walks, offers, helps. Jump scares are short and released by comedy within 2–3 s.
+summ="\n".join(f"| {k} | {fmt(a)}–{fmt(a+d)} | {d:.1f} s | {SEQ[k][0]} | {SEQ[k][3]} |" for k,(a,d) in acc.items())
+def gaps(tag):
+    ts=[b[0] for b in beats if b[1] in tag]; ts=[0]+ts+[TOTAL]
+    return max(b-a for a,b in zip(ts,ts[1:]))
+scares=[f"{fmt(a)}(#{k})" for a,b,k in beats if b=="SCARE"]
+rehooks=[f"{fmt(a)}(#{k})" for a,b,k in beats if b in ("REHOOK","SCARE","PAYOFF")]
+head=f"""# STORYBOARD — MS35 v2 "We Went Looking for HEROBRINE" (working title)
+Horizontal 1920x1080, 24 fps, wordless (faces/poses + short LuckiestGuy captions + in-world signs).
+Look: environment STYLE53 (approved Minecraft-like 16x16 world); characters = v5.3 Minecraft-skin style (A/B choice pending).
+**This video only (user 2026-12-30): dark horror-film look ALLOWED** — teal-green night grade, fog, vignette, grain, god rays, lightning, particles; camera always moving (dolly/crane/push/pull), varied angles.
+Kid-safe: no blood/gore/violence/death; nobody is hurt; Herobrine never attacks. Every scare is followed by relief within ~3 s.
+Generated by /home/user/mc_build/ms35_storyboard_gen.py (edit and re-run). v1: STORYBOARD_MS35_v1.md.
+**Shots: {n} · total {fmt(TOTAL)} ({round(TOTAL*24)} frames).**
 
-| Seq | Time | Dur | Content |
-|---|---|---|---|
+| Seq | Time | Dur | Content | Weather |
+|---|---|---|---|---|
 {summ}
 
-Re-hook map (gap never > 55 s): 0:02 eyes behind Pip · 0:30 light on the mountain · 0:44 WE'RE GOING · 1:36 WAIT FOR MEEE · 2:00 eyes in the bush · 2:29 TURN BACK · 2:46 silhouette between trees · 2:58 block under Rocky's boot · 3:11 torches light themselves · 3:52 shadow over the crystals · 4:10 PIP?! · 4:22 torch placed beside Pip · 5:17 GRANDPA?! · 5:35 HOOK MOMENT → 5:39 reveal · 6:00 Rocky shields friends · 6:04 the offering · 6:18 FRIENDS twist · 6:25 HE WAS HELPING US?! · 7:00 the mountain light was him · 7:38 reunion · 8:15 final gag · 8:25 teaser.
-(Exact times: see per-shot start stamps below; the map is approximate.)
+**Rhythm check (computed):** longest gap between SCARE beats = {gaps(('SCARE',)):.0f} s; longest gap between any re-hook (REHOOK/SCARE/PAYOFF) = {gaps(('REHOOK','SCARE','PAYOFF')):.0f} s.
+SCARE beats: {', '.join(scares)}
+Re-hook beats: {', '.join(rehooks)}
 """
 open(OUT,"w").write(head+"\n".join(lines))
-print(n, fmt(TOTAL), round(TOTAL*24))
+print(n, fmt(TOTAL), round(TOTAL*24), "scare-gap", round(gaps(('SCARE',))), "rehook-gap", round(gaps(('REHOOK','SCARE','PAYOFF'))))
 for k,(a,d) in acc.items(): print(k, fmt(a), round(d,1))
+sc=[b[0] for b in beats if b[1]=='SCARE']; print("scare gaps:", [round(b-a) for a,b in zip([0]+sc, sc+[TOTAL])])
