@@ -1,4 +1,5 @@
-# Generates /home/user/mc_build/STORYBOARD_MS35.md — MS35 v2 "We Went Looking for HEROBRINE" (darker, more events,
+# Generates /home/user/mc_build/STORYBOARD_MS35.md — MS35 v3 (real horror-film tone to the end; v2 = ms35_storyboard_gen_v2.py)
+# MS35 v2 "We Went Looking for HEROBRINE" (darker, more events,
 # more characters, changing weather). v1: ms35_storyboard_gen_v1.py / STORYBOARD_MS35_v1.md. Carrot: *_carrot_old.*
 OUT="/home/user/mc_build/STORYBOARD_MS35.md"
 SEQ={}; SH=[]
@@ -14,23 +15,27 @@ def s(dur,cam,pos,act,face,vfx="—",cap="—",sfx="—",trans="cut",purpose="",
 # BRICK + FUSE (rival hunters), MO (lost kid, yellow raincoat), TILDA (Mo's mother).
 # LOOK (user 2026-12-30, this video only): dark horror-film grade + fog + vignette + grain + god rays + lightning ALLOWED.
 
-# ================================================================ A0
-seq("A0","COLD OPEN — lightning reveals him (hook ≤5 s)",
- "Statue room (SET F): dark stone hall, rows of stone statues, cracks in the roof",
- "GRADE night teal-green, heavy vignette, grain; Pip's torch the only warm light; lightning = 2-frame white key from the roof cracks",
- "THUNDERSTORM outside (muffled thunder, rain streaks visible through roof cracks)",
- "tense pedal → silence")
-s(2.0,"MCU Pip, slow push-in, torch from below","Pip centre, statues soft behind","Pip tiptoes, torch high, breath held","nervous","torch flicker, dust motes, rain streaks in the roof crack","—","rain muffled, torch crackle, slow heartbeat","cut","Establish fear + Pip","SCARE")
-s(2.0,"same, LIGHTNING flash 2 frames","statues behind Pip","in the flash: one 'statue' behind Pip is TALLER than the rest — two white eyes open as darkness returns","Pip unaware","lightning flash, eye glow","—","thunder crack, music out","cut","HOOK: something stands among the statues","SCARE")
-s(1.5,"ECU Rocky, crash zoom + shake","Rocky in a doorway, helmet lamp hits camera","Rocky sees it: full-body jolt, helmet jumps (squash/stretch)","TERROR","shake, lens flare from lamp","—","stinger hit → hard silence","smash to black","Jump-scare-lite, cut before anything is shown","SCARE")
-s(2.5,"black → caption","—","caption fades in/out","—","—","EARLIER THAT EVENING…","rain stops; clock tick x3","fade","Promise of the story")
-
+# ================================================================ A0  HOOK (user: scariest part of the video)
+seq("A0","HORROR COLD OPEN — silence, slow reveal, jump scare (0:00–0:15)",
+ "Statue room (SET F): long black stone hall, two rows of blocky stone statues of people, roof cracks, puddles on the floor",
+ "GRADE near-black teal, heavy vignette + grain; ONLY light = Pip's lantern (white-cold) and lightning (2–4 f white key from roof cracks); god-ray shafts of rain through the cracks",
+ "THUNDERSTORM above, heard muffled; single drops falling into puddles",
+ "NO music. Sound design: sub-bass drone (rising very slowly), single water drips, distant muffled thunder, Pip's breathing, heartbeat entering at 0:06; at the scare: silence 12 frames → orchestral stinger + metallic screech-free 'whoosh-hit' → hard cut to total silence")
+s(2.5,"BLACK frame, then ultra-slow fade in on a puddle (ECU, ground level)","puddle in the dark","a drop falls… the ripple reflects a cold lantern light approaching","—","ripple, faint light reflection","—","SILENCE → one drip (very loud, reverb), sub drone fades in","fade from black","Pull the viewer in with silence (retention: curiosity)","")
+s(2.5,"LOW dolly backwards in front of Pip's boots → tilt up to his face","Pip walks toward camera between the statue rows","he tiptoes, lantern held high, breath visible as small puffs","terrified, eyes darting","breath puffs, dust in lantern beam","—","slow footsteps in water, his breathing, drone rising","cut","Who is he? where? — tension","SCARE")
+s(2.0,"POV Pip's lantern sliding across statue faces, handheld","statues one after another","blank stone faces pass in the light… one statue is MISSING from its stand (empty pedestal)","—","lantern beam","—","heartbeat starts (slow), drip","cut","Plant: something left its place","")
+s(2.0,"MCU Pip, slow push-in, statues soft behind","Pip centre","Pip stops, listens; behind him (out of focus) the dark between two statues is deeper than it should be","listening, frozen","—","—","ALL sound drops except heartbeat","cut","Slow build — the audience searches the frame","")
+s(1.5,"same frame, LIGHTNING 3 frames","behind Pip","the flash shows a TALL dark figure standing right behind Pip among the statues; dark again","Pip unaware","lightning flash","—","thunder muffled + 12 frames of total silence","cut","First half-glimpse","SCARE")
+s(1.0,"ECU Pip's eyes, then his head turns very slowly","Pip","he slowly turns around…","dread","—","—","silence, one breath","cut","Hold the beat (silence before the sting)","")
+s(1.0,"CRASH ZOOM into the dark: TWO WHITE EYES open 1 m from the lens","the figure (only eyes visible)","eyes snap open, lantern light flickers out","—","eye glow, shake, lantern dies","—","STINGER (full orchestra hit + low boom)","smash cut","BIG JUMP SCARE (kid-safe: no face, no gore, only eyes)","SCARE")
+s(1.0,"ECU Rocky in a doorway, helmet lamp pointing at camera","Rocky","full-body jolt, helmet jumps up (squash/stretch)","TERROR","lamp flare, shake","—","stinger tail cut dead","smash to black","Second reaction for emphasis","SCARE")
+s(2.5,"BLACK → caption fades in, a drip, fades out","—","—","—","—","EARLIER THAT EVENING…","silence, single drip, a far wind","fade","Title cut: promise of the story","")
 # ================================================================ A1
 seq("A1","THE VILLAGE — a missing child, a legend, two rivals",
  "SET A village (STYLE53 blocks): notice board, Grandpa's porch + campfire, Tilda's house, forest edge to the north, far MOUNTAIN with a tiny light",
- "GRADE warm-to-cold: golden sunset → blue dusk; campfire warm key; light fog at forest edge",
- "CLEAR sunset → clouds roll in from the north, first wind gusts at the end",
- "sad (oboe) → mystery → comedic (rivals) → night")
+ "GRADE dusk already: last red strip of sun sinking behind the forest → cold blue; campfire warm key; low fog creeping from the forest edge; vignette + grain",
+ "LAST LIGHT OF SUNSET, sky clear but darkening → black clouds roll in from the north, wind gusts, distant thunder",
+ "Sound: wind through empty streets, a loose shutter knocking, crows-free silence, sad oboe → mystery drone → short comic brass for rivals → tense")
 s(4.0,"WIDE crane-down over the village at sunset, dark forest behind","village street, notice board centre","wind moves the leaves; long shadows; one paper flaps on the notice board","—","sun shafts (god rays), drifting leaves","—","wind, distant birds, village amb","fade in","Establish the place before night","")
 s(3.5,"INSERT notice board, push-in","poster: a drawing of a small kid in a yellow raincoat + pixel arrow to the forest","the poster flaps in the wind","—","—","(in-world) MISSING: MO","paper flap","cut","Stakes #1: a child is lost in the forest","REHOOK")
 s(3.5,"MS Tilda at her doorstep","Tilda holds Mo's other yellow boot, looks at the forest","she hugs the boot, wipes an eye; Pip passes and notices","worried, sad","—","—","sad oboe","cut","Emotion: someone is waiting for Mo","")
@@ -183,9 +188,12 @@ s(3.0,"MS Kai builds a block staircase down the hole","Kai","snappy block placem
 s(3.5,"MS Rocky at the top, black below","Rocky, Kai","Kai points at Rocky's lamp; Rocky steps back, trembling","pleading / terrified","beam into dark","—","drone, water","cut","The choice","")
 s(3.0,"CU Rocky puts Pip's cap on top of his helmet","Rocky","breath… resolve","fear → resolve","—","—","small heroic rise","cut","Courage turn","")
 s(3.0,"WIDE rivals splash in from the side tunnel","Brick + Fuse","they found a way around; Fuse points down the hole: 'we come too'","wet, sheepish, brave","splashes","—","splashing","cut","Rivals join the rescue","")
-s(3.5,"TRACKING Rocky wading, water to his knees","Rocky front with beam, others behind","something brushes Rocky's leg under the black water — he freezes","terror","dark water, beam reflections","—","water swirl, drone","cut","Scare","SCARE")
-s(2.5,"MS Rocky leaps onto a crate","Rocky","he jumps onto a floating crate, which sinks slowly; Fuse fishes out the culprit: his own lost butterfly net","panic → embarrassed","splash","—","splash, comedic bwomp","cut","Relief","RELIEF")
-s(3.0,"MS Rocky carries Brick and Fuse across a deep spot","Rocky with a rival under each arm","they look at each other, impressed","grateful","splashes","—","heavy steps in water","cut","Rocky's strength turns heroic; rivals' respect","")
+s(3.5,"TRACKING Rocky wading, water to his knees, others in a line behind","Rocky front with beam, Kai, Brick, Fuse last","they wade in silence; only the beam and dripping","dread","dark water, beam reflections","—","water sloshing, drone, far thunder","cut","Build","")
+s(3.0,"MS Rocky looks back over his shoulder","the line behind him","Kai… Brick… and where Fuse was — only his butterfly NET floating, slowly turning","—","ripples","—","silence → low string swell","cut","SCARE: Fuse vanished","SCARE")
+s(2.5,"CU Brick","Brick","Brick grabs the net, spins around, beam finds nothing","panic","—","—","heartbeat","cut","Panic","")
+s(3.0,"MS lamp flickers — dark 1 second","group","Rocky's lamp stutters; in the dark we hear a splash; lamp back on: Brick is GONE, only his red bandana on the water","horror","lamp flicker, ripples","—","flicker clicks, splash, STINGER","cut","SCARE: Brick vanished (no struggle shown)","SCARE")
+s(3.0,"2-SHOT Rocky + Kai back to back","the two left","they press back to back in the water, beam sweeping wildly","terror","—","WHERE ARE THEY?!","drone, whisper-like wind through tunnel","cut","Re-hook: rivals disappearing one by one","REHOOK")
+s(3.0,"WIDE far end of the tunnel","the beam reaches a doorway","for a frame, a tall silhouette crosses the doorway carrying something big under each arm","—","—","—","heavy slow steps echo","cut","Audience clue: he carried them out of the deep water (payoff later)","CLUE")
 s(3.5,"LOW WIDE Rocky leads down the stairs into the dark","Rocky, Kai, Fuse, Brick in a line","Rocky's knees shake, he keeps going","brave but scared","beam, falling water","—","steps, heartbeat steady","cut","Character growth","")
 
 # ================================================================ E1
@@ -200,7 +208,7 @@ s(1.5,"ECU Rocky (= hook shot 3)","Rocky arriving in the doorway","terror take",
 s(3.5,"WIDE HB steps out of the statue row","HB (2.6 u; his long outer cape is on Mo, so we see his hood-cowl, slate tunic and long arms) faces Pip and Mo","he raises one long hand slowly","eyes blazing","lightning backlight, rain column","—","choir chord, deep drum","cut","Full reveal","SCARE")
 s(3.0,"TRACKING Rocky charges across the hall","Rocky runs, Kai and rivals behind","Rocky slides between HB and the kids","heroic panic","splash, speed","—","run splash, horn note","cut","Action","")
 s(3.5,"MS Rocky shields Pip and Mo, arms wide","Rocky in front, kids behind, rivals hide behind a statue","knees shaking, lamp pointed at HB","fear + COURAGE","lamp flicker","—","tense pedal","cut","Climax of Rocky's arc","")
-s(2.5,"MS rivals behind the statue","Brick, Fuse","Fuse raises his net… then lowers it, ashamed","fear → shame","—","—","—","cut","Rivals' choice: they don't attack","")
+s(2.5,"MS Kai hides behind a statue","Kai","Kai peeks out, holding the dead detector like a shield","fear","—","—","—","cut","Kai's reaction","")
 s(3.0,"POV Rocky, HB in the beam","HB stops","HB's open hand holds the OTHER HALF of the torn page","—","beam","—","silence → celesta","cut","Turn: an offering","")
 s(3.0,"CU HB eyes soften","HB","eyes dim, pupils appear, he blinks shyly, lowers his head","shy, gentle","eye emission 12→3","—","magic soft","cut","Emotion flip","")
 s(3.0,"MS Mo runs to HB","Mo slips past Rocky and hugs HB's leg","HB kneels, gently pats Mo's hood","Mo happy; Rocky stunned","—","—","warm swell","cut","Proof: he saved Mo","PAYOFF")
@@ -208,7 +216,7 @@ s(3.0,"MS Mo runs to HB","Mo slips past Rocky and hugs HB's leg","HB kneels, gen
 # ================================================================ E2
 seq("E2","THE TWIST — he was protecting everyone; Grandpa's friend",
  "STATUE ROOM, torches re-light warmly",
- "GRADE warms up (torches orange), lightning fades",
+ "GRADE stays dark: torches re-light dim orange, lightning keeps flashing farther away",
  "STORM easing (thunder farther, rain through crack thins)",
  "magic → sad (short) → warm → comedic")
 s(3.5,"CU Pip joins the page halves","Pip + HB's hand","halves fit: child in a straw hat + HB holding hands; pixel letters FRIENDS","awe","sparkles","(in-world) FRIENDS","magic chime","cut","TWIST 1","PAYOFF")
@@ -217,49 +225,48 @@ s(3.0,"CU HB holds a tiny straw hat","HB","from a shelf he takes a child-size st
 s(5.0,"FLASHBACK 4 × 1.25 s (white card border, flash cuts)","new angles of: block under Rocky's boot; HB writing 'MO IS SAFE'; HB putting his cloak on crying Mo in the rain; HB lighting the tunnel torches","each now shows HB clearly helping","—","white flash 2 f","HE WAS HELPING US?!","whoosh-chime per beat","flash cuts","TWIST 2: payoff of clues #2–#5","PAYOFF")
 s(3.0,"CU Rocky","Rocky","fear melts; he wipes an eye, smiles","moved","—","—","warm swell","cut","Rocky's arc resolves","")
 s(3.5,"2-SHOT handshake","Rocky offers his hand","HB shakes it; Rocky winces at the grip, laughs","both laughing","—","—","musical laugh","cut","Friendship","RELIEF")
-s(3.0,"MS rivals","Fuse tears up the REWARD poster; Brick nods","they bow awkwardly to HB","ashamed → sincere","paper bits","—","paper tear","cut","Rivals' redemption","")
+s(3.0,"MS the alcove behind the fire — the missing rivals","Brick and Fuse sit wrapped in dry blankets, asleep, safe, snoring softly","Kai shines the lamp: relief; Brick wakes, sees HB, faints standing-up gag… then Fuse quietly tears the REWARD poster","relief → shame","fire glow","—","soft snore, paper tear","cut","PAYOFF: the vanished rivals were rescued from deep water","PAYOFF")
 s(3.0,"MS Kai's detector revives","Kai near HB's eyes","the dead detector blinks wildly; Kai shows everyone","proud","blink","—","ticks, ding","cut","Gadget payoff (comedy)","RELIEF")
 s(3.0,"WIDE LIGHTNING strikes the mountain — the hall shakes","everyone","dust pours, a big roof slab cracks right above the kids","horror","shake, dust, lightning through cracks","—","huge thunder, rumble","cut","Last scare","SCARE")
 s(3.5,"MS HB holds up the falling slab","HB raises both arms and holds the stone slab over the group; Rocky helps push","he sets it aside safely","strain → calm","dust, stone chips","—","stone grind, thud","cut","Protection shown LIVE (not only in flashback)","PAYOFF")
 s(3.0,"MS water blocks the old exit — HB builds a stair upward","HB","HB places blocks quickly toward a crack of grey light","focused","block pop-ins","—","block place x4","cut","He leads them out","")
 s(3.0,"MS Rocky's lamp dies","Rocky","lamp off; HB leans in — his eyes light the hall like a lamp; Rocky gives a thumbs-up","delighted","eye light","—","click, sparkle","cut","Running gag","")
-s(4.0,"WIDE group walks out, HB carries Mo on his shoulder","all","up a stair toward grey dawn light","happy","dawn light from exit","—","warm music","dissolve","Transition","")
+s(4.0,"WIDE group walks out, HB carries Mo on his shoulder","all","up a stone stair toward cold moonlight","happy","moonlight shaft from the exit, fog","—","warm music","dissolve","Transition","")
 
 # ================================================================ F1
-seq("F1","THE SUMMIT AT DAWN — the light explained",
- "SET G mountain summit (STYLE53 stone): lantern post, a 2-block bench (tall + tiny), village far below",
- "GRADE storm clouds breaking: cold blue → pink → gold sunrise; god rays",
- "STORM ENDS: last drizzle stops, clouds part, moon sets, SUNRISE",
- "warm → sad (short) → hopeful")
-s(4.0,"WIDE group steps onto the summit, crane-up","all 8 staggered","clouds tear open; the valley appears; sunrise begins","awe","god rays, wet stone sheen","—","wind, birds far, choir","cut","Beauty after the storm","")
-s(3.0,"3-SHOT Kai and the rivals","Kai, Brick, Fuse at the edge","Fuse cleans his monocle, Brick wipes a tear; Kai frames the view with his fingers","awe","sunrise","—","warm pad","cut","Shared moment","")
-s(3.5,"MS HB at his lantern","HB","he blinks the lantern twice — the same blink from the village","gentle, sad","lantern blink","—","the same chime","cut","PAYOFF: the light was him signalling","PAYOFF")
-s(3.5,"POV long lens to the village","Grandpa's porch far below","nobody answers… then Grandpa's porch lantern blinks twice back","—","emissive blink","—","chime answered","cut","Grandpa answers (emotional turn)","REHOOK")
-s(3.0,"2-SHOT Mo on the tiny seat, HB on the tall","bench","HB looks at Mo where the child used to sit; Pip pats his arm","moved","sunrise","—","music-box","cut","He's not alone now","")
+seq("F1","THE SUMMIT IN THE FOG — the light explained (still night)",
+ "SET G mountain summit: lantern post, 2-block bench (tall + tiny); the village far below, only Grandpa's porch lantern visible through fog",
+ "GRADE cold blue-grey, moon behind moving clouds, thick fog below the summit like a sea; lantern warm-white the only warm point",
+ "STORM moves away: rain stops, wind, FOG SEA rises from the valley, moon in and out of clouds",
+ "Sound: wind howl, distant rolling thunder, a lonely low music-box (Grandpa's theme, detuned), no bright music")
+s(4.0,"WIDE crane-up out of the stair hole onto the summit","all 8 emerge, staggered","the fog sea below hides the whole world; moon slides out of a cloud","awe + unease","fog sea, moon rays","—","wind howl, far thunder","cut","Eerie beauty, not sunshine","")
+s(3.5,"MS HB at his lantern","HB","he blinks the lantern twice — the same blink from the village","sad","lantern blink","—","the same chime, detuned","cut","PAYOFF: the light was him signalling","PAYOFF")
+s(4.0,"POV long lens down into the fog","only one tiny light below: Grandpa's porch","silence… nothing… then the tiny light blinks twice back","—","emissive blink in fog","—","wind drops to silence → one soft chime","cut","Grandpa answers after 50 years","REHOOK")
+s(3.0,"2-SHOT Mo on the tiny seat, HB on the tall","bench","HB looks at Mo where the child used to sit","moved","fog drift","—","detuned music-box","cut","He is not alone now","")
 
 # ================================================================ G1
-seq("G1","HOME — Mo returns, the reunion, the final gag",
- "SET A village in the morning: puddles, wet roofs, Tilda's house, Grandpa's porch; later the night campfire",
- "GRADE clean warm morning (grade lightened, low grain); night campfire warm",
- "CLEAR after rain (puddles, drips, faint rainbow) → clear starry night → teaser: distant thunder",
- "warm → emotional → happy → comedic → stinger")
-s(3.5,"WIDE village morning, crane-down","Tilda at the board, villagers' doors closed","Tilda looks at the forest path","worried","puddles, rainbow","—","birds, drips","dissolve","Stakes resolved soon","")
-s(3.0,"MS forest path","Pip runs out carrying the lantern, Mo on Rocky's shoulders","Mo waves","joy","—","—","footsteps, happy hit","cut","Return","")
-s(4.0,"MS Tilda and Mo","Tilda runs, Mo jumps down","big hug, Tilda lifts Mo","tears of joy","—","—","warm swell","cut","Emotional peak 1","PAYOFF")
-s(3.0,"WIDE HB steps out from the trees","HB half-hides behind a tree","Tilda freezes, scared; Mo pulls her hand toward HB, gives back the cloak","fear → surprise","—","—","chime","cut","Village meets him (mild startle for Tilda)","SCARE")
-s(3.0,"MS Tilda thanks HB","Tilda offers HB a loaf of bread from her basket; HB takes it carefully with two fingers","Mo giggles","shy, thankful","—","—","warm","cut","The village accepts him","")
-s(3.5,"MS Grandpa on his porch","Grandpa","he drops his walking stick; hand to chest; eyes water","shock → emotion","—","—","stick clatter, Grandpa theme","cut","Emotional peak 2","")
-s(4.0,"2-SHOT Grandpa + HB","they meet; HB kneels, offers the tiny hat","Grandpa puts the tiny hat on top of his own; both laugh","tears + laughs","—","—","musical laugh, warm","cut","Reunion","PAYOFF")
-s(3.5,"WIDE group hug","Grandpa, HB, kids; rivals awkwardly join last","staggered so faces show","joy","—","—","warm swell","cut","Loneliness ends","")
-s(3.0,"MS Wick at the forest edge","Wick leans on his staff, lantern","he smiles and winks — he knew all along — and walks back into the trees","knowing smile","—","—","lantern creak","cut","Payoff of Wick's wink","PAYOFF")
-s(4.0,"MONTAGE 3 × 1.3 s (whips)","(a) rivals stack dark blocks, (b) Kai fits a window, (c) Mo hangs the lantern","building HB a house by Grandpa's","busy, happy","pop-ins","—","block place, build music","whip x2","He gets a home","")
-s(3.0,"MS rivals set up a stall","sign HEROBRINE TOURS + gold icon","Wick walks by, takes the sign, turns it around: 'HELPERS WANTED'; rivals shrug and pick up hammers","Wick stern → rivals sheepish","—","(in-world) HELPERS WANTED","wood, comedic sting","cut","Rivals' final turn (comedy)","")
-s(3.0,"MS too-low door","HB bonks his head on the door frame; Rocky removes a block; HB walks in","—","oops → happy","dizzy stars (≤4.5 rad/s)","—","bonk, boing, ding","cut","Comedy","RELIEF")
-s(3.0,"WIDE sky time-lapse day → starry night","village","campfire lit at dusk","—","sky ramp","THAT NIGHT…","whoosh","dissolve","Bookend","")
-s(4.0,"WIDE campfire (= opening composition)","HB on Grandpa's bench 'telling' the story with the book; Mo on his knee; everyone around","sparks, laughter","warm","sparks, stars","—","fire, night music-box","cut","The legend tells his own story","")
-s(4.0,"FINAL GAG MS","Rocky's lamp now shines WHITE (HB fixed it); Rocky sneaks behind Brick and Fuse and switches it on","the rivals scream and jump; everyone laughs, HB loudest","laughing","white lamp glow","—","stinger small → laughs","cut","Comedy button: the scared one scares the pranksters","SCARE")
-s(5.0,"END CARD WIDE push-out","all characters at the fire","everyone waves; HB waves shyly","happy","fireflies","WOULD YOU BE HIS FRIEND?","jingle soft, resolve","fade 12f","Comment prompt","")
-s(4.0,"TEASER WIDE dark mountain, distant lightning","summit far away","in a far flash: TWO pairs of eyes — one tall, one SMALL — blink","—","lightning far, emissive dots","THE END…?","distant thunder","cut to black","Optional mini-cliffhanger","")
+seq("G1","BACK THROUGH THE FOG — an eerie homecoming and a final sting",
+ "SET A village at NIGHT in thick fog: Grandpa's porch with one lantern, Tilda's door, the forest edge; later Rocky's room; final: the statue room",
+ "GRADE stays dark: night teal, fog, vignette, grain; warm only at Grandpa's lantern and Tilda's door",
+ "THICK FOG, drizzle returns at the end, distant thunder; teaser: storm again over the mountain",
+ "Sound: low drone never stops; crickets absent; creaks, a far owl-free wind, heartbeat at the stingers; warm theme only 2 bars at the reunion, then drone returns")
+s(4.0,"WIDE village in fog, slow push","silhouettes walk out of the fog toward Grandpa's lantern: Pip, Rocky carrying Mo, Kai, rivals","they appear one by one like ghosts","exhausted, quiet","fog, drizzle","—","footsteps on wet stone, drone, a door creak somewhere","fade","Return, but the mood stays dark","")
+s(3.5,"MS Tilda's door opens, warm light spills into the fog","Tilda","she sees Mo, runs, hugs and lifts Mo","tears of joy","warm door light in fog","—","2 bars of warm theme, then drone again","cut","Emotional payoff kept short","PAYOFF")
+s(3.0,"MS Tilda looks past them — freezes","Tilda","her smile fades; she points into the fog behind the kids","fear","—","—","silence, heartbeat","cut","Set up a scare","")
+s(3.0,"WIDE the forest edge in fog","a TALL silhouette with two white eyes stands where the fog meets the trees — it does not come closer","the eyes glow, unmoving","—","eye glow, fog","—","low string swell, sub boom","cut","Scare: he stays at the edge","SCARE")
+s(3.5,"MS Grandpa steps off his porch with his lantern","Grandpa","he walks slowly into the fog toward the eyes, alone, holding the lantern up","calm, determined","lantern halo in fog","—","slow steps, drone, wind","cut","Tension: will he be safe?","")
+s(4.0,"2-SHOT Grandpa + HB in the fog","HB kneels; holds out the tiny straw hat","Grandpa takes it; his hand trembles; he puts it on top of his own hat; HB's eyes soften to pale blue","tears, quiet smile","fog swirls around them","—","detuned music-box → one warm chord","cut","Reunion — tender but eerie","PAYOFF")
+s(3.0,"MS HB steps back into the fog","HB","he raises one hand (goodbye / see you), the fog swallows him; only the eyes remain a second, then gone","—","fog","—","wind rises, eyes 'hum' out","cut","He doesn't come into the village — mystery stays","")
+s(3.0,"MS Wick at the fence in the fog","Wick leans on his staff, lantern","he winks with his one eye and walks away into the fog","knowing","—","—","lantern creak","cut","Payoff: Wick knew","PAYOFF")
+s(3.0,"MS rivals","Brick and Fuse take down their REWARD poster and pin MO back up, crossed out with FOUND","they nod at Pip","sheepish","—","(in-world) FOUND","paper, pin","cut","Rivals' arc closes","")
+s(3.5,"WIDE the group splits up in the fog","each walks to their own door; Rocky looks back at the forest twice","doors close one by one","uneasy","fog","—","door closes x4, drone","cut","Night closes in again","")
+s(3.5,"MS Rocky's room, one candle","Rocky sits on his bed (sitting, not lying), lamp helmet beside him","he finally smiles, blows out the candle","relieved","candle","—","candle puff, silence","cut","False calm","")
+s(3.0,"MS Rocky's window in the dark","window, fog outside","…a soft tap on the glass. Rocky freezes","dread","—","—","TAP… TAP…, heartbeat","cut","Build","SCARE")
+s(2.5,"CU the window","two pale-blue gentle eyes outside — HB sets Pip's forgotten lantern on the sill","Rocky exhales, waves; the eyes blink 'goodnight' and vanish","relief → small smile","eye glow","—","soft chime","cut","Relief (kid-safe), friendship sealed","RELIEF")
+s(4.0,"WIDE village from the hill, fog, drizzle again","village lights go out one by one","the mountain behind: lightning in the clouds","—","lightning far","WOULD YOU BE HIS FRIEND?","thunder roll, drone","fade 12f","End card + comment prompt","")
+s(2.0,"BLACK, silence","—","—","—","—","—","2 s of total silence","cut","Make the audience lean in","")
+s(3.0,"FINAL STING: statue room, lightning","rows of statues","in a flash we see NEW statues have been carved: Pip, Rocky, Kai, Mo — smiling (he remembers his new friends)","—","lightning flash","—","thunder, music-box note","cut","Creepy-sweet image","SCARE")
+s(3.0,"ECU the tiny Mo statue","statue","in the next flash its eyes are… two SMALL white glowing eyes that blink once","—","2 tiny eye glows","THE END…?","STINGER + cut to silence","cut to black","Unsettling final sting (no harm shown)","SCARE")
 
 # ---------------------------------------------------------------- write
 def fmt(t): return f"{int(t//60)}:{t%60:04.1f}"
@@ -287,12 +294,13 @@ def gaps(tag):
     return max(b-a for a,b in zip(ts,ts[1:]))
 scares=[f"{fmt(a)}(#{k})" for a,b,k in beats if b=="SCARE"]
 rehooks=[f"{fmt(a)}(#{k})" for a,b,k in beats if b in ("REHOOK","SCARE","PAYOFF")]
-head=f"""# STORYBOARD — MS35 v2 "We Went Looking for HEROBRINE" (working title)
+head=f"""# STORYBOARD — MS35 v3 "We Went Looking for HEROBRINE" (horror-film cut)
 Horizontal 1920x1080, 24 fps, wordless (faces/poses + short LuckiestGuy captions + in-world signs).
 Look: environment STYLE53 (approved Minecraft-like 16x16 world); characters = v5.3 Minecraft-skin style (A/B choice pending).
 **This video only (user 2026-12-30): dark horror-film look ALLOWED** — teal-green night grade, fog, vignette, grain, god rays, lightning, particles; camera always moving (dolly/crane/push/pull), varied angles.
-Kid-safe: no blood/gore/violence/death; nobody is hurt; Herobrine never attacks. Every scare is followed by relief within ~3 s.
-Generated by /home/user/mc_build/ms35_storyboard_gen.py (edit and re-run). v1: STORYBOARD_MS35_v1.md.
+Kid-safe: no blood/gore/violence/death/injury shown; nobody is hurt; Herobrine never attacks; Mo is never shown in danger (only safe by a fire). Relief beats are short; the DARK MOOD LASTS TO THE END (night + fog finale, final sting).
+**SOUND DESIGN (whole video):** a continuous low drone bed (never fully stops), weather layers (wind/rain/thunder/drips), creaks and distant knocks; music = musiclab moods tense/mystery/sad, detuned music-box for Grandpa's theme; bright themes only in 2-bar bursts. JUMP-SCARE RECIPE: (1) ambience drops to near silence 1–2 s, (2) slow build (heartbeat, rising string or drone), (3) 8–12 frames of total silence, (4) STINGER (orchestral hit + low boom) synced to the image, (5) cut to silence or a dry drip. No real screams/voices (wordless); faces sell the fear.
+Generated by /home/user/mc_build/ms35_storyboard_gen.py (edit and re-run). Older: STORYBOARD_MS35_v2.md, _v1.md.
 **Shots: {n} · total {fmt(TOTAL)} ({round(TOTAL*24)} frames).**
 
 | Seq | Time | Dur | Content | Weather |
