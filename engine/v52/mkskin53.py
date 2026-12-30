@@ -20,6 +20,14 @@ C = {
                   cloth=((104, 146, 206), (72, 112, 172), (50, 82, 132)), pants=((82, 92, 116), (60, 70, 92), (42, 48, 64)),
                   shoe=((120, 80, 46), (92, 58, 30), (60, 36, 18)), cap=((255, 176, 70), (255, 136, 20), (206, 96, 8)),
                   eye=((120, 76, 44), (70, 40, 20)), mouth=(84, 30, 20), tongue=(220, 90, 90), brow=(28, 16, 10)),
+    "grandpa": dict(skin=((250, 218, 190), (238, 200, 168), (210, 168, 136)), hair=((246, 246, 242), (222, 222, 214), (186, 186, 178)),
+                    cloth=((104, 178, 80), (74, 146, 56), (50, 108, 38)), pants=((138, 110, 82), (112, 88, 64), (82, 62, 44)),
+                    shoe=((96, 66, 40), (74, 50, 30), (50, 32, 18)), cap=None,
+                    eye=((110, 150, 90), (60, 96, 50)), mouth=(120, 50, 44), tongue=(220, 100, 100), brow=(206, 206, 198)),
+    "kai": dict(skin=((236, 184, 138), (224, 168, 118), (192, 136, 90)), hair=((255, 164, 70), (236, 122, 30), (190, 88, 18)),
+                cloth=((255, 226, 96), (250, 198, 40), (206, 154, 18)), pants=((158, 102, 56), (130, 80, 42), (98, 58, 28)),
+                shoe=((96, 66, 44), (72, 48, 30), (48, 30, 18)), cap=None,
+                eye=((80, 170, 120), (40, 120, 80)), mouth=(120, 40, 36), tongue=(230, 96, 100), brow=(190, 88, 18)),
 }
 YEL = ((255, 236, 110), (255, 212, 30), (214, 168, 10))
 
@@ -63,16 +71,16 @@ def paint_limb(A, part, k, arm):
                 edge_sh = (i == fw - 1 and side in ("front", "left")) or (i == 0 and side in ("back", "right"))
                 if arm:
                     if j >= 10: t = c["skin"]                                  # hand
-                    elif j == 9: t = c["cloth"] if k == "pip" else YEL          # cuff / reflective stripe
+                    elif j == 9: t = YEL if k == "rocky" else c["cloth"]          # cuff / reflective stripe
                     else: t = c["cloth"]
-                    col = t[2] if (j == 9 and k == "pip") else (t[0] if j == 0 else t[1])
+                    col = t[2] if (j == 9 and k != "rocky") else (t[0] if j == 0 else t[1])
                     if j == 11: col = t[2]
                     if k == "rocky" and j == 9: col = YEL[1] if i % 3 else YEL[0]
                     if j < 9 and edge_sh: col = t[2]
                 else:
                     if j >= 10:                                                 # shoes / boots
                         col = c["shoe"][1] if j == 10 else (c["shoe"][2] if k == "rocky" else (c["shoe"][0] if i % 2 else c["shoe"][1]))
-                        if k == "pip" and j == 11: col = c["shoe"][2]
+                        if k != "rocky" and j == 11: col = c["shoe"][2]
                     else:
                         col = c["pants"][1]
                         if edge_sh: col = c["pants"][2]
@@ -103,6 +111,14 @@ def paint_body(A, k):
                             if j == 7 and i in (1, 6): col = c["cloth"][1]
                     if side == "back" and j <= 2 and 1 <= i <= 6: col = c["cloth"][2] if j == 2 else c["cloth"][0]   # hood
                     if j == 11: col = c["cloth"][2]                                           # hem
+                elif k == "grandpa":
+                    if side == "front" and j <= 1 and i in (3, 4): col = c["cloth"][2]        # v-neck
+                    if side == "front" and i in (3, 4) and 2 <= j <= 9 and j % 3 == 2: col = (236, 226, 200)   # buttons
+                    if j == 11: col = c["cloth"][2]
+                elif k == "kai":
+                    if side in ("front", "back") and i in (1, 6) and j <= 7: col = c["pants"][1]   # overall straps
+                    if j >= 7: col = c["pants"][1] if not (j == 7 and side == "front" and 2 <= i <= 5) else c["pants"][2]
+                    if j == 11: col = c["pants"][2]
                 else:
                     if j in (4, 5): col = YEL[1] if (i + j) % 4 else YEL[0]                   # reflective stripe
                     if side == "front" and i in (3, 4) and j not in (4, 5): col = c["cloth"][2]  # zip line
@@ -161,7 +177,8 @@ def paint_hat(A, k):
 
 
 def atlas(k):
-    A = Atlas(); paint_head(A, k); paint_hat(A, k); paint_body(A, k)
+    A = Atlas(); paint_head(A, k); paint_body(A, k)
+    if C[k]["cap"]: paint_hat(A, k)
     paint_limb(A, "armR", k, True); paint_limb(A, "armL", k, True); paint_limb(A, "legR", k, False); paint_limb(A, "legL", k, False)
     A.im.save(os.path.join(OUT, f"{k}_atlas.png")); return A.im
 
@@ -211,6 +228,8 @@ def face_A(k, e):
          "worried": [(3, 6, m), (4, 6, m), (2, 7, m), (5, 7, m)], "sad": [(3, 6, m), (4, 6, m), (2, 7, m), (5, 7, m)],
          "angry": [(2, 6, m), (3, 6, m), (4, 6, m), (5, 6, m)], "focus": [(3, 6, m), (4, 6, m), (5, 6, m)],
          "smirk": [(3, 6, m), (4, 6, m), (5, 5, m)], "sleepy": [(3, 6, m)]}
+    if k == "grandpa":
+        for (x, y) in ((1, 6), (6, 6), (1, 7), (2, 7), (5, 7), (6, 7), (0, 6), (7, 6), (0, 7), (7, 7)): P(x, y, hr[1])
     for (x, y, col) in M.get(e, M["neutral"]): P(x, y, col)
     return im
 
@@ -281,6 +300,9 @@ def face_B(k, e):
     elif e == "phew": R(7, 12, 8, 14, m)
     elif e == "sleepy": R(7, 13, 8, 13, m)
     else: R(6, 13, 9, 13, m)
+    if k == "grandpa":                                         # white beard frame (chunky) + moustache
+        for (x, y) in ((0, 6), (1, 6), (6, 6), (7, 6), (0, 7), (1, 7), (2, 7), (5, 7), (6, 7), (7, 7)): BIG(x, y, hr[1])
+        for x in range(5, 11): P(x, 11, hr[0])
     return im
 
 
@@ -299,8 +321,9 @@ def blink(k, var):
 
 if __name__ == "__main__":
     sheet = Image.new("RGBA", (64 * 8 * 2 + 16, 64 * 8 + 8), (90, 160, 90, 255))
-    for i, k in enumerate(("pip", "rocky")):
-        a = atlas(k); sheet.alpha_composite(a.resize((512, 512), Image.NEAREST), (i * 528, 4))
+    for i, k in enumerate(("pip", "rocky", "grandpa", "kai")):
+        a = atlas(k)
+        if i < 2: sheet.alpha_composite(a.resize((512, 512), Image.NEAREST), (i * 528, 4))
         for var, fn in (("A", face_A), ("B", face_B)):
             for e in EXPRS: fn(k, e).resize((256, 256), Image.NEAREST).save(os.path.join(OUT, f"{k}_{var}_{e}.png"))
             blink(k, var).resize((256, 256), Image.NEAREST).save(os.path.join(OUT, f"{k}_{var}_blink.png"))

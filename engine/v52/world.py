@@ -29,7 +29,11 @@ PARTIAL = {"path", "water"}
 STYLE53 = False
 BT.update({"door_lo": ("planks", "door_lo", "planks", 1.0), "door_hi": ("planks", "door_hi", "planks", 1.0),
            "spruce": ("spruce", "spruce", "spruce", 1.0)})
-SEETHRU = {"glass", "door_hi", "water", "path"}   # neighbours that do NOT hide a face in v5.3
+SEETHRU = {"glass", "door_hi", "water", "path"}
+BT.update({k: (k, k, k, 1.0) for k in ("dark_oak", "spruce_leaves", "stone_bricks", "mossy_bricks", "deepslate", "deepslate_bricks",
+                                      "mossy_cobble", "snow", "crystal", "crystal_cyan")})
+BT.update({"spruce_log": ("log_top", "spruce_log", "log_top", 1.0), "snowy": ("snow", "grass_side", "dirt", 1.0)})
+EMIT = {"crystal": 1.6, "crystal_cyan": 1.6, "crystal_shard": 3.0, "crystal_cyan_shard": 3.0}    # emissive blocks (strength)   # neighbours that do NOT hide a face in v5.3
 
 
 def BLK4(tex):
@@ -46,13 +50,15 @@ def BLK4(tex):
             mx = n.new("ShaderNodeMath"); mx.operation = "MAXIMUM"; mx.inputs[1].default_value = 0.18
             l.new(t.outputs["Alpha"], mx.inputs[0]); l.new(mx.outputs[0], b.inputs["Alpha"])
         else: l.new(t.outputs["Alpha"], b.inputs["Alpha"])
+    if tex in EMIT:
+        l.new(t.outputs["Color"], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = EMIT[tex]
     b.inputs["Roughness"].default_value = 0.88 if tex not in ("water", "glass") else 0.15
     try: b.inputs["Specular IOR Level"].default_value = 0.12 if tex not in ("water", "glass") else 0.5
     except Exception: pass
     MATS[name] = m; return m
 
 
-SPRITES = {"poppy", "dandelion", "cornflower", "oxeye", "tallgrass"}
+SPRITES = {"poppy", "dandelion", "cornflower", "oxeye", "tallgrass", "cobweb", "vine", "crystal_shard", "crystal_cyan_shard"}
 
 
 class Sprites:
@@ -142,7 +148,7 @@ class Vox:
                                  (-1, 0, [(x, y + 1, z), (x, y, z), (x, y, z1), (x, y + 1, z1)])):
                 nb = self.get(x + dx, y + dy, z)
                 if solid(nb): continue
-                if nb is None and z < -1: continue
+                if nb is None and z < -1 and not getattr(self, 'allsides', False): continue
                 if nb == "path" and hgt == 1 and z < -1: continue
                 quad(ps, "dirt" if (t == "grass" and nb == "water") else side)
         me = bpy.data.meshes.new(name); me.from_pydata(verts, [], faces); me.update()

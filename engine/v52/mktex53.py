@@ -228,3 +228,121 @@ if __name__ == "__main__":
         strip.alpha_composite(t, (i * 136 + 4, 4))
     strip.convert("RGB").save(os.path.join(OUT, "_preview.png"))
     print("ok", len(names))
+
+
+# ================================================================ v5.3 HORROR set (MS35) - all our own pixel art
+def _noise_tex(name, pal, w=None, seed=0, alpha=255):
+    r = random.Random(seed); im = new()
+    for y in range(16):
+        for x in range(16): im.putpixel((x, y), (*pick(r, pal, w), alpha))
+    save(im, name); return im
+
+
+def bricks(name, pal, mortar, seed, moss=0.0):
+    r = random.Random(seed); im = new((*mortar, 255)); mos = [(70, 110, 46), (86, 128, 54), (58, 92, 38)]
+    for row in range(4):
+        off = 0 if row % 2 == 0 else 4
+        for b in range(3):
+            x0 = (b * 8 + off) % 16
+            base = pick(r, pal)
+            for j in range(3):
+                for i in range(7):
+                    x, y = (x0 + i) % 16, row * 4 + j
+                    c = base if not (j == 0 and i < 6) else tuple(min(255, int(v * 1.1)) for v in base)
+                    if j == 2 or i == 6: c = tuple(int(v * 0.85) for v in base)
+                    if moss and r.random() < moss * (1.4 if j == 0 else 0.6): c = pick(r, mos)
+                    im.putpixel((x, y), (*c, 255))
+    save(im, name)
+
+
+def horror_set():
+    planks("dark_oak", (70, 48, 26), 40)
+    r = random.Random(41); im = new()
+    pal = [(58, 40, 24), (44, 30, 18), (34, 22, 12), (66, 48, 30)]
+    cols = [pick(r, pal[:3]) for _ in range(16)]
+    for x in range(16):
+        for y in range(16): im.putpixel((x, y), (*(cols[x] if r.random() > 0.15 else pick(r, pal)), 255))
+    save(im, "spruce_log")
+    # spruce leaves: opaque, calm dark teal-greens in clusters
+    im = new((44, 78, 54, 255)); lt, dk = (60, 98, 66), (32, 60, 42)
+    for (cx, cy) in ((2, 2), (9, 1), (5, 7), (12, 7), (1, 11), (8, 12), (14, 13), (13, 1)):
+        for dy in range(0, 2):
+            for dx in range(0, 3): im.putpixel(((cx + dx) % 16, (cy + dy) % 16), (*(lt if dy == 0 else dk), 255))
+    save(im, "spruce_leaves")
+    bricks("stone_bricks", [(122, 122, 124), (112, 112, 116), (130, 130, 132)], (82, 82, 86), 42)
+    bricks("mossy_bricks", [(116, 118, 112), (104, 108, 102), (124, 126, 118)], (78, 80, 76), 43, moss=0.22)
+    bricks("deepslate_bricks", [(70, 70, 78), (60, 60, 68), (80, 80, 88)], (40, 40, 46), 44)
+    _noise_tex("deepslate", [(72, 72, 80), (62, 62, 70), (54, 54, 62), (82, 82, 90)], [4, 4, 2, 1], 45)
+    # mossy cobble = cobble + moss pixels
+    base = Image.open(os.path.join(OUT, "cobble.png")).copy(); r = random.Random(46)
+    for _ in range(60):
+        x, y = r.randrange(16), r.randrange(16)
+        if y < 9 or r.random() < 0.4: base.putpixel((x, y), (*pick(r, [(70, 110, 46), (86, 128, 54), (58, 92, 38)]), 255))
+    save(base, "mossy_cobble")
+    _noise_tex("snow", [(246, 250, 255), (232, 240, 250), (222, 232, 246)], [5, 3, 1], 47)
+    # crystal (violet) + crystal_cyan: facet pattern, emissive in the material
+    for nm, pal in (("crystal", [(150, 96, 220), (124, 74, 196), (98, 54, 168), (196, 150, 250), (236, 210, 255)]),
+                    ("crystal_cyan", [(80, 190, 228), (56, 156, 204), (40, 120, 176), (150, 230, 250), (220, 250, 255)])):
+        r = random.Random(50 + len(nm)); im = new()
+        for y in range(16):
+            for x in range(16): im.putpixel((x, y), (*pick(r, pal[:3], [3, 4, 2]), 255))
+        for _ in range(7):                                   # soft lighter facets (2-3 px) + a bright glint
+            x, y = r.randrange(15), r.randrange(15)
+            for (dx, dy) in ((0, 0), (1, 0), (0, 1)): im.putpixel(((x + dx) % 16, (y + dy) % 16), (*pal[3], 255))
+            im.putpixel((x, y), (*pal[4], 255))
+        save(im, nm)
+        # cluster sprite: 3 pointed shards (alpha), MC-amethyst-like silhouette but our own drawing
+        sp = new()
+        for (cx, w0, h0) in ((4, 3, 9), (8, 4, 14), (12, 3, 10)):
+            for j in range(h0):
+                ww = max(1, int(round(w0 * (1 - j / h0) + 0.4)))
+                for i in range(-ww // 2, ww - ww // 2):
+                    x = cx + i; y = 15 - j
+                    if 0 <= x < 16: sp.putpixel((x, y), (*(pal[4] if (i == 0 and j > 2) else (pal[3] if i < 0 else pal[1])), 255))
+        save(sp, nm + "_shard")
+    # campfire logs top
+    # cobweb + vine sprites (alpha)
+    im = new(); wc = (236, 236, 240, 230)
+    for i in range(16):
+        im.putpixel((i, i), wc); im.putpixel((15 - i, i), wc)
+        if i % 2 == 0: im.putpixel((7, i), wc); im.putpixel((i, 8), wc)
+    for (x, y) in ((4, 2), (11, 2), (2, 5), (13, 5), (2, 11), (13, 11), (5, 13), (10, 13), (5, 5), (10, 10), (10, 5), (5, 10)):
+        im.putpixel((x, y), wc)
+    save(im, "cobweb")
+    im = new(); r = random.Random(48)
+    for x in (1, 4, 6, 9, 12, 14):
+        L = r.randint(8, 16)
+        for y in range(L): im.putpixel((x + (1 if (y // 3) % 2 and x < 15 else 0), y), (*pick(r, [(54, 100, 40), (70, 122, 50), (44, 84, 32)]), 255))
+    save(im, "vine")
+    # sign: TURN BACK (own pixel lettering on dark-oak board)
+    im = new(); im = Image.new("RGBA", (32, 16), (0, 0, 0, 0))
+    for y in range(16):
+        for x in range(32): im.putpixel((x, y), (120, 88, 50, 255) if y % 5 else (96, 68, 38, 255))
+    G = {"T": ["111", "010", "010", "010", "010"], "U": ["101", "101", "101", "101", "111"], "R": ["110", "101", "110", "101", "101"],
+         "N": ["101", "111", "111", "111", "101"], "B": ["110", "101", "110", "101", "110"], "A": ["010", "101", "111", "101", "101"],
+         "C": ["011", "100", "100", "100", "011"], "K": ["101", "101", "110", "101", "101"]}
+    def word(w, x0, y0):
+        for k, ch in enumerate(w):
+            for j, rowp in enumerate(G[ch]):
+                for i, b in enumerate(rowp):
+                    if b == "1": im.putpixel((x0 + k * 4 + i, y0 + j), (150, 20, 16, 255))
+    word("TURN", 8, 2); word("BACK", 8, 9)
+    im.save(os.path.join(OUT, "sign_turnback.png"))
+    # mural: blocky villagers bowing to a tall hooded figure with white eyes (our own design)
+    im = Image.new("RGBA", (48, 24), (0, 0, 0, 0)); r = random.Random(49)
+    for y in range(24):
+        for x in range(48): im.putpixel((x, y), (*pick(r, [(150, 132, 104), (140, 122, 96), (158, 140, 112)]), 255))
+    def blk(x0, y0, w, h, c):
+        for y in range(y0, y0 + h):
+            for x in range(x0, x0 + w): im.putpixel((x, y), (*c, 255))
+    blk(20, 3, 8, 18, (48, 46, 54)); blk(21, 1, 6, 5, (48, 46, 54)); blk(22, 3, 4, 3, (110, 112, 120))
+    im.putpixel((22, 4), (255, 255, 255, 255)); im.putpixel((25, 4), (255, 255, 255, 255))
+    blk(20, 8, 1, 12, (120, 70, 170)); blk(27, 8, 1, 12, (120, 70, 170))
+    for x0 in (4, 10, 34, 40):
+        blk(x0, 13, 3, 3, (196, 150, 110)); blk(x0, 16, 3, 5, (60, 90, 150) if x0 < 20 else (150, 60, 60))
+    for x in range(48): im.putpixel((x, 0), (90, 70, 50, 255)); im.putpixel((x, 23), (90, 70, 50, 255))
+    im.save(os.path.join(OUT, "mural.png"))
+
+
+if __name__ == "__main__":
+    horror_set(); print("horror ok")
