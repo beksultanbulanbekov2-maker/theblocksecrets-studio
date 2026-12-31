@@ -1,0 +1,1855 @@
+{
+ "music": [
+  {
+   "title": "MS35 original horror score (drone beds, lantern motif, Herobrine choir motif, brothers' theme, chase, stingers)",
+   "composer": "The Block Secrets (original, composed in code: ms35_audio.py)",
+   "instruments": "GeneralUser GS v2.0.3 SoundFont, S. Christian Collins — licence: free for commercial music",
+   "licence_file": "/home/user/musiclab/licenses/GeneralUser-GS_LICENSE.txt"
+  }
+ ],
+ "sfx": [
+  {
+   "id": "air_burst_001",
+   "file": "air_burst/air_burst_001.flac",
+   "category": "air_burst",
+   "pack": "100 CC0 SFX #2",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/100-cc0-sfx-2",
+   "licence_file": "licenses/oga/100-cc0-sfx-2.txt"
+  },
+  {
+   "id": "amb_fire_000",
+   "file": "amb_fire/amb_fire_000.flac",
+   "category": "amb_fire",
+   "pack": "Fire Crackling",
+   "author": "AntumDeluge",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/fire-crackling",
+   "licence_file": "licenses/oga/fire-crackling.txt"
+  },
+  {
+   "id": "amb_fire_001",
+   "file": "amb_fire/amb_fire_001.flac",
+   "category": "amb_fire",
+   "pack": "Fireplace Sound loop",
+   "author": "PagDev",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/fireplace-sound-loop",
+   "licence_file": "licenses/oga/fireplace-sound-loop.txt"
+  },
+  {
+   "id": "amb_rain_000",
+   "file": "amb_rain/amb_rain_000.flac",
+   "category": "amb_rain",
+   "pack": "40 CC0 water / splash / slime SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+   "licence_file": "licenses/oga/40-cc0-water-splash-slime-sfx.txt"
+  },
+  {
+   "id": "amb_stream_001",
+   "file": "amb_stream/amb_stream_001.flac",
+   "category": "amb_stream",
+   "pack": "40 CC0 water / splash / slime SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+   "licence_file": "licenses/oga/40-cc0-water-splash-slime-sfx.txt"
+  },
+  {
+   "id": "amb_stream_003",
+   "file": "amb_stream/amb_stream_003.flac",
+   "category": "amb_stream",
+   "pack": "Park ambiences",
+   "author": "Thimras",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/park-ambiences",
+   "licence_file": "licenses/oga/park-ambiences.txt"
+  },
+  {
+   "id": "amb_wind_000",
+   "file": "amb_wind/amb_wind_000.flac",
+   "category": "amb_wind",
+   "pack": "Park ambiences",
+   "author": "Thimras",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/park-ambiences",
+   "licence_file": "licenses/oga/park-ambiences.txt"
+  },
+  {
+   "id": "amb_wind_001",
+   "file": "amb_wind/amb_wind_001.flac",
+   "category": "amb_wind",
+   "pack": "Mild Wind Background Noise",
+   "author": "Bashar3A",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/mild-wind-background-noise",
+   "licence_file": "licenses/oga/mild-wind-background-noise.txt"
+  },
+  {
+   "id": "block_break_wood_001",
+   "file": "block_break_wood/block_break_wood_001.flac",
+   "category": "block_break_wood",
+   "pack": "75 CC0 breaking / falling / hit sfx",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+   "licence_file": "licenses/oga/75-cc0-breaking-falling-hit-sfx.txt"
+  },
+  {
+   "id": "body_fall_000",
+   "file": "body_fall/body_fall_000.flac",
+   "category": "body_fall",
+   "pack": "12 wet towel hitting/falling/punching floor sounds",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/12-wet-towel-hittingfallingpunching-floor-sounds",
+   "licence_file": "licenses/oga/12-wet-towel-hittingfallingpunching-floor-sounds.txt"
+  },
+  {
+   "id": "body_fall_003",
+   "file": "body_fall/body_fall_003.flac",
+   "category": "body_fall",
+   "pack": "12 wet towel hitting/falling/punching floor sounds",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/12-wet-towel-hittingfallingpunching-floor-sounds",
+   "licence_file": "licenses/oga/12-wet-towel-hittingfallingpunching-floor-sounds.txt"
+  },
+  {
+   "id": "body_fall_004",
+   "file": "body_fall/body_fall_004.flac",
+   "category": "body_fall",
+   "pack": "12 wet towel hitting/falling/punching floor sounds",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/12-wet-towel-hittingfallingpunching-floor-sounds",
+   "licence_file": "licenses/oga/12-wet-towel-hittingfallingpunching-floor-sounds.txt"
+  },
+  {
+   "id": "bubble_000",
+   "file": "bubble/bubble_000.flac",
+   "category": "bubble",
+   "pack": "40 CC0 water / splash / slime SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+   "licence_file": "licenses/oga/40-cc0-water-splash-slime-sfx.txt"
+  },
+  {
+   "id": "bubble_001",
+   "file": "bubble/bubble_001.flac",
+   "category": "bubble",
+   "pack": "40 CC0 water / splash / slime SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+   "licence_file": "licenses/oga/40-cc0-water-splash-slime-sfx.txt"
+  },
+  {
+   "id": "bubble_002",
+   "file": "bubble/bubble_002.flac",
+   "category": "bubble",
+   "pack": "40 CC0 water / splash / slime SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+   "licence_file": "licenses/oga/40-cc0-water-splash-slime-sfx.txt"
+  },
+  {
+   "id": "bubble_003",
+   "file": "bubble/bubble_003.flac",
+   "category": "bubble",
+   "pack": "Fisheefects",
+   "author": "You're Perfect Studio",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/fisheefects",
+   "licence_file": "licenses/oga/fisheefects.txt"
+  },
+  {
+   "id": "cloth_000",
+   "file": "cloth/cloth_000.flac",
+   "category": "cloth",
+   "pack": "Footsteps Leather, Cloth, Armor",
+   "author": "HaelDB",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/footsteps-leather-cloth-armor",
+   "licence_file": "licenses/oga/footsteps-leather-cloth-armor.txt"
+  },
+  {
+   "id": "cloth_001",
+   "file": "cloth/cloth_001.flac",
+   "category": "cloth",
+   "pack": "Footsteps Leather, Cloth, Armor",
+   "author": "HaelDB",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/footsteps-leather-cloth-armor",
+   "licence_file": "licenses/oga/footsteps-leather-cloth-armor.txt"
+  },
+  {
+   "id": "cloth_002",
+   "file": "cloth/cloth_002.flac",
+   "category": "cloth",
+   "pack": "Footsteps Leather, Cloth, Armor",
+   "author": "HaelDB",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/footsteps-leather-cloth-armor",
+   "licence_file": "licenses/oga/footsteps-leather-cloth-armor.txt"
+  },
+  {
+   "id": "cloth_003",
+   "file": "cloth/cloth_003.flac",
+   "category": "cloth",
+   "pack": "Footsteps Leather, Cloth, Armor",
+   "author": "HaelDB",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/footsteps-leather-cloth-armor",
+   "licence_file": "licenses/oga/footsteps-leather-cloth-armor.txt"
+  },
+  {
+   "id": "cloth_004",
+   "file": "cloth/cloth_004.flac",
+   "category": "cloth",
+   "pack": "50 RPG sound effects",
+   "author": "Kenney",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+   "licence_file": "licenses/oga/50-rpg-sound-effects.txt"
+  },
+  {
+   "id": "cloth_005",
+   "file": "cloth/cloth_005.flac",
+   "category": "cloth",
+   "pack": "50 RPG sound effects",
+   "author": "Kenney",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+   "licence_file": "licenses/oga/50-rpg-sound-effects.txt"
+  },
+  {
+   "id": "cloth_006",
+   "file": "cloth/cloth_006.flac",
+   "category": "cloth",
+   "pack": "50 RPG sound effects",
+   "author": "Kenney",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+   "licence_file": "licenses/oga/50-rpg-sound-effects.txt"
+  },
+  {
+   "id": "cloth_007",
+   "file": "cloth/cloth_007.flac",
+   "category": "cloth",
+   "pack": "50 RPG sound effects",
+   "author": "Kenney",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+   "licence_file": "licenses/oga/50-rpg-sound-effects.txt"
+  },
+  {
+   "id": "cloth_008",
+   "file": "cloth/cloth_008.flac",
+   "category": "cloth",
+   "pack": "50 RPG sound effects",
+   "author": "Kenney",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+   "licence_file": "licenses/oga/50-rpg-sound-effects.txt"
+  },
+  {
+   "id": "cloth_009",
+   "file": "cloth/cloth_009.flac",
+   "category": "cloth",
+   "pack": "50 RPG sound effects",
+   "author": "Kenney",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+   "licence_file": "licenses/oga/50-rpg-sound-effects.txt"
+  },
+  {
+   "id": "crunch_impact_001",
+   "file": "crunch_impact/crunch_impact_001.flac",
+   "category": "crunch_impact",
+   "pack": "5 break, crunch impacts",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/5-break-crunch-impacts",
+   "licence_file": "licenses/oga/5-break-crunch-impacts.txt"
+  },
+  {
+   "id": "crunch_impact_002",
+   "file": "crunch_impact/crunch_impact_002.flac",
+   "category": "crunch_impact",
+   "pack": "5 break, crunch impacts",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/5-break-crunch-impacts",
+   "licence_file": "licenses/oga/5-break-crunch-impacts.txt"
+  },
+  {
+   "id": "crunch_impact_003",
+   "file": "crunch_impact/crunch_impact_003.flac",
+   "category": "crunch_impact",
+   "pack": "5 break, crunch impacts",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/5-break-crunch-impacts",
+   "licence_file": "licenses/oga/5-break-crunch-impacts.txt"
+  },
+  {
+   "id": "crunch_impact_004",
+   "file": "crunch_impact/crunch_impact_004.flac",
+   "category": "crunch_impact",
+   "pack": "5 break, crunch impacts",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/5-break-crunch-impacts",
+   "licence_file": "licenses/oga/5-break-crunch-impacts.txt"
+  },
+  {
+   "id": "door_close_006",
+   "file": "door_close/door_close_006.flac",
+   "category": "door_close",
+   "pack": "100 CC0 metal and wood SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+   "licence_file": "licenses/oga/100-cc0-metal-and-wood-sfx.txt"
+  },
+  {
+   "id": "door_close_007",
+   "file": "door_close/door_close_007.flac",
+   "category": "door_close",
+   "pack": "100 CC0 metal and wood SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+   "licence_file": "licenses/oga/100-cc0-metal-and-wood-sfx.txt"
+  },
+  {
+   "id": "door_close_011",
+   "file": "door_close/door_close_011.flac",
+   "category": "door_close",
+   "pack": "100 CC0 SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/100-cc0-sfx",
+   "licence_file": "licenses/oga/100-cc0-sfx.txt"
+  },
+  {
+   "id": "door_close_012",
+   "file": "door_close/door_close_012.flac",
+   "category": "door_close",
+   "pack": "100 CC0 SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/100-cc0-sfx",
+   "licence_file": "licenses/oga/100-cc0-sfx.txt"
+  },
+  {
+   "id": "door_close_021",
+   "file": "door_close/door_close_021.flac",
+   "category": "door_close",
+   "pack": "Door Open, Door Close Set",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/door-open-door-close-set",
+   "licence_file": "licenses/oga/door-open-door-close-set.txt"
+  },
+  {
+   "id": "door_open_007",
+   "file": "door_open/door_open_007.flac",
+   "category": "door_open",
+   "pack": "Door Open, Door Close Set",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/door-open-door-close-set",
+   "licence_file": "licenses/oga/door-open-door-close-set.txt"
+  },
+  {
+   "id": "door_open_009",
+   "file": "door_open/door_open_009.flac",
+   "category": "door_open",
+   "pack": "Door Open, Door Close Set",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/door-open-door-close-set",
+   "licence_file": "licenses/oga/door-open-door-close-set.txt"
+  },
+  {
+   "id": "drag_000",
+   "file": "drag/drag_000.flac",
+   "category": "drag",
+   "pack": "Stone, rock or wood moved sound",
+   "author": "pauliuw",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/stone-rock-or-wood-moved-sound",
+   "licence_file": "licenses/oga/stone-rock-or-wood-moved-sound.txt"
+  },
+  {
+   "id": "eat_006",
+   "file": "eat/eat_006.flac",
+   "category": "eat",
+   "pack": "7 Eating Crunches",
+   "author": "StarNinjas",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/7-eating-crunches",
+   "licence_file": "licenses/oga/7-eating-crunches.txt"
+  },
+  {
+   "id": "fall_debris_001",
+   "file": "fall_debris/fall_debris_001.flac",
+   "category": "fall_debris",
+   "pack": "75 CC0 breaking / falling / hit sfx",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+   "licence_file": "licenses/oga/75-cc0-breaking-falling-hit-sfx.txt"
+  },
+  {
+   "id": "fall_debris_004",
+   "file": "fall_debris/fall_debris_004.flac",
+   "category": "fall_debris",
+   "pack": "75 CC0 breaking / falling / hit sfx",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+   "licence_file": "licenses/oga/75-cc0-breaking-falling-hit-sfx.txt"
+  },
+  {
+   "id": "fire_whoosh_000",
+   "file": "fire_whoosh/fire_whoosh_000.flac",
+   "category": "fire_whoosh",
+   "pack": "80 CC0 RPG SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+   "licence_file": "licenses/oga/80-cc0-rpg-sfx.txt"
+  },
+  {
+   "id": "fire_whoosh_001",
+   "file": "fire_whoosh/fire_whoosh_001.flac",
+   "category": "fire_whoosh",
+   "pack": "80 CC0 RPG SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+   "licence_file": "licenses/oga/80-cc0-rpg-sfx.txt"
+  },
+  {
+   "id": "fire_whoosh_002",
+   "file": "fire_whoosh/fire_whoosh_002.flac",
+   "category": "fire_whoosh",
+   "pack": "80 CC0 RPG SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+   "licence_file": "licenses/oga/80-cc0-rpg-sfx.txt"
+  },
+  {
+   "id": "fire_whoosh_003",
+   "file": "fire_whoosh/fire_whoosh_003.flac",
+   "category": "fire_whoosh",
+   "pack": "80 CC0 RPG SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+   "licence_file": "licenses/oga/80-cc0-rpg-sfx.txt"
+  },
+  {
+   "id": "fire_whoosh_004",
+   "file": "fire_whoosh/fire_whoosh_004.flac",
+   "category": "fire_whoosh",
+   "pack": "80 CC0 RPG SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+   "licence_file": "licenses/oga/80-cc0-rpg-sfx.txt"
+  },
+  {
+   "id": "fire_whoosh_005",
+   "file": "fire_whoosh/fire_whoosh_005.flac",
+   "category": "fire_whoosh",
+   "pack": "80 CC0 RPG SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+   "licence_file": "licenses/oga/80-cc0-rpg-sfx.txt"
+  },
+  {
+   "id": "fire_whoosh_006",
+   "file": "fire_whoosh/fire_whoosh_006.flac",
+   "category": "fire_whoosh",
+   "pack": "80 CC0 RPG SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+   "licence_file": "licenses/oga/80-cc0-rpg-sfx.txt"
+  },
+  {
+   "id": "footstep_grass_000",
+   "file": "footstep_grass/footstep_grass_000.flac",
+   "category": "footstep_grass",
+   "pack": "Fantozzi's Footsteps (Grass/Sand & Stone)",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+   "licence_file": "licenses/oga/fantozzis-footsteps-grasssand-stone.txt"
+  },
+  {
+   "id": "footstep_grass_001",
+   "file": "footstep_grass/footstep_grass_001.flac",
+   "category": "footstep_grass",
+   "pack": "Fantozzi's Footsteps (Grass/Sand & Stone)",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+   "licence_file": "licenses/oga/fantozzis-footsteps-grasssand-stone.txt"
+  },
+  {
+   "id": "footstep_grass_002",
+   "file": "footstep_grass/footstep_grass_002.flac",
+   "category": "footstep_grass",
+   "pack": "Fantozzi's Footsteps (Grass/Sand & Stone)",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+   "licence_file": "licenses/oga/fantozzis-footsteps-grasssand-stone.txt"
+  },
+  {
+   "id": "footstep_grass_003",
+   "file": "footstep_grass/footstep_grass_003.flac",
+   "category": "footstep_grass",
+   "pack": "Fantozzi's Footsteps (Grass/Sand & Stone)",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+   "licence_file": "licenses/oga/fantozzis-footsteps-grasssand-stone.txt"
+  },
+  {
+   "id": "footstep_grass_004",
+   "file": "footstep_grass/footstep_grass_004.flac",
+   "category": "footstep_grass",
+   "pack": "Fantozzi's Footsteps (Grass/Sand & Stone)",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+   "licence_file": "licenses/oga/fantozzis-footsteps-grasssand-stone.txt"
+  },
+  {
+   "id": "footstep_grass_005",
+   "file": "footstep_grass/footstep_grass_005.flac",
+   "category": "footstep_grass",
+   "pack": "Fantozzi's Footsteps (Grass/Sand & Stone)",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+   "licence_file": "licenses/oga/fantozzis-footsteps-grasssand-stone.txt"
+  },
+  {
+   "id": "footstep_gravel_000",
+   "file": "footstep_gravel/footstep_gravel_000.flac",
+   "category": "footstep_gravel",
+   "pack": "Different steps on wood, stone, leaves, gravel and mud",
+   "author": "TinyWorlds",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud",
+   "licence_file": "licenses/oga/different-steps-on-wood-stone-leaves-gravel-and-mud.txt"
+  },
+  {
+   "id": "footstep_gravel_001",
+   "file": "footstep_gravel/footstep_gravel_001.flac",
+   "category": "footstep_gravel",
+   "pack": "42 Snow and Gravel Footsteps",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/42-snow-and-gravel-footsteps",
+   "licence_file": "licenses/oga/42-snow-and-gravel-footsteps.txt"
+  },
+  {
+   "id": "footstep_gravel_013",
+   "file": "footstep_gravel/footstep_gravel_013.flac",
+   "category": "footstep_gravel",
+   "pack": "42 Snow and Gravel Footsteps",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/42-snow-and-gravel-footsteps",
+   "licence_file": "licenses/oga/42-snow-and-gravel-footsteps.txt"
+  },
+  {
+   "id": "footstep_gravel_017",
+   "file": "footstep_gravel/footstep_gravel_017.flac",
+   "category": "footstep_gravel",
+   "pack": "42 Snow and Gravel Footsteps",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/42-snow-and-gravel-footsteps",
+   "licence_file": "licenses/oga/42-snow-and-gravel-footsteps.txt"
+  },
+  {
+   "id": "footstep_gravel_018",
+   "file": "footstep_gravel/footstep_gravel_018.flac",
+   "category": "footstep_gravel",
+   "pack": "42 Snow and Gravel Footsteps",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/42-snow-and-gravel-footsteps",
+   "licence_file": "licenses/oga/42-snow-and-gravel-footsteps.txt"
+  },
+  {
+   "id": "footstep_gravel_023",
+   "file": "footstep_gravel/footstep_gravel_023.flac",
+   "category": "footstep_gravel",
+   "pack": "42 Snow and Gravel Footsteps",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/42-snow-and-gravel-footsteps",
+   "licence_file": "licenses/oga/42-snow-and-gravel-footsteps.txt"
+  },
+  {
+   "id": "footstep_leaves_000",
+   "file": "footstep_leaves/footstep_leaves_000.flac",
+   "category": "footstep_leaves",
+   "pack": "Different steps on wood, stone, leaves, gravel and mud",
+   "author": "TinyWorlds",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud",
+   "licence_file": "licenses/oga/different-steps-on-wood-stone-leaves-gravel-and-mud.txt"
+  },
+  {
+   "id": "footstep_leaves_001",
+   "file": "footstep_leaves/footstep_leaves_001.flac",
+   "category": "footstep_leaves",
+   "pack": "Different steps on wood, stone, leaves, gravel and mud",
+   "author": "TinyWorlds",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud",
+   "licence_file": "licenses/oga/different-steps-on-wood-stone-leaves-gravel-and-mud.txt"
+  },
+  {
+   "id": "footstep_mud_000",
+   "file": "footstep_mud/footstep_mud_000.flac",
+   "category": "footstep_mud",
+   "pack": "Different steps on wood, stone, leaves, gravel and mud",
+   "author": "TinyWorlds",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud",
+   "licence_file": "licenses/oga/different-steps-on-wood-stone-leaves-gravel-and-mud.txt"
+  },
+  {
+   "id": "footstep_stone_000",
+   "file": "footstep_stone/footstep_stone_000.flac",
+   "category": "footstep_stone",
+   "pack": "Fantozzi's Footsteps (Grass/Sand & Stone)",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+   "licence_file": "licenses/oga/fantozzis-footsteps-grasssand-stone.txt"
+  },
+  {
+   "id": "footstep_stone_001",
+   "file": "footstep_stone/footstep_stone_001.flac",
+   "category": "footstep_stone",
+   "pack": "Fantozzi's Footsteps (Grass/Sand & Stone)",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+   "licence_file": "licenses/oga/fantozzis-footsteps-grasssand-stone.txt"
+  },
+  {
+   "id": "footstep_stone_002",
+   "file": "footstep_stone/footstep_stone_002.flac",
+   "category": "footstep_stone",
+   "pack": "Fantozzi's Footsteps (Grass/Sand & Stone)",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+   "licence_file": "licenses/oga/fantozzis-footsteps-grasssand-stone.txt"
+  },
+  {
+   "id": "footstep_stone_003",
+   "file": "footstep_stone/footstep_stone_003.flac",
+   "category": "footstep_stone",
+   "pack": "Fantozzi's Footsteps (Grass/Sand & Stone)",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+   "licence_file": "licenses/oga/fantozzis-footsteps-grasssand-stone.txt"
+  },
+  {
+   "id": "footstep_stone_004",
+   "file": "footstep_stone/footstep_stone_004.flac",
+   "category": "footstep_stone",
+   "pack": "Fantozzi's Footsteps (Grass/Sand & Stone)",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+   "licence_file": "licenses/oga/fantozzis-footsteps-grasssand-stone.txt"
+  },
+  {
+   "id": "footstep_stone_005",
+   "file": "footstep_stone/footstep_stone_005.flac",
+   "category": "footstep_stone",
+   "pack": "Fantozzi's Footsteps (Grass/Sand & Stone)",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+   "licence_file": "licenses/oga/fantozzis-footsteps-grasssand-stone.txt"
+  },
+  {
+   "id": "footstep_stone_006",
+   "file": "footstep_stone/footstep_stone_006.flac",
+   "category": "footstep_stone",
+   "pack": "Different steps on wood, stone, leaves, gravel and mud",
+   "author": "TinyWorlds",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud",
+   "licence_file": "licenses/oga/different-steps-on-wood-stone-leaves-gravel-and-mud.txt"
+  },
+  {
+   "id": "footstep_stone_007",
+   "file": "footstep_stone/footstep_stone_007.flac",
+   "category": "footstep_stone",
+   "pack": "100 CC0 SFX #2",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/100-cc0-sfx-2",
+   "licence_file": "licenses/oga/100-cc0-sfx-2.txt"
+  },
+  {
+   "id": "footstep_stone_008",
+   "file": "footstep_stone/footstep_stone_008.flac",
+   "category": "footstep_stone",
+   "pack": "100 CC0 SFX #2",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/100-cc0-sfx-2",
+   "licence_file": "licenses/oga/100-cc0-sfx-2.txt"
+  },
+  {
+   "id": "footstep_wet_000",
+   "file": "footstep_wet/footstep_wet_000.flac",
+   "category": "footstep_wet",
+   "pack": "100 CC0 SFX #2",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/100-cc0-sfx-2",
+   "licence_file": "licenses/oga/100-cc0-sfx-2.txt"
+  },
+  {
+   "id": "footstep_wet_001",
+   "file": "footstep_wet/footstep_wet_001.flac",
+   "category": "footstep_wet",
+   "pack": "100 CC0 SFX #2",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/100-cc0-sfx-2",
+   "licence_file": "licenses/oga/100-cc0-sfx-2.txt"
+  },
+  {
+   "id": "footstep_wet_002",
+   "file": "footstep_wet/footstep_wet_002.flac",
+   "category": "footstep_wet",
+   "pack": "100 CC0 SFX #2",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/100-cc0-sfx-2",
+   "licence_file": "licenses/oga/100-cc0-sfx-2.txt"
+  },
+  {
+   "id": "footstep_wood_001",
+   "file": "footstep_wood/footstep_wood_001.flac",
+   "category": "footstep_wood",
+   "pack": "Different steps on wood, stone, leaves, gravel and mud",
+   "author": "TinyWorlds",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud",
+   "licence_file": "licenses/oga/different-steps-on-wood-stone-leaves-gravel-and-mud.txt"
+  },
+  {
+   "id": "footstep_wood_004",
+   "file": "footstep_wood/footstep_wood_004.flac",
+   "category": "footstep_wood",
+   "pack": "50 RPG sound effects",
+   "author": "Kenney",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+   "licence_file": "licenses/oga/50-rpg-sound-effects.txt"
+  },
+  {
+   "id": "footstep_wood_006",
+   "file": "footstep_wood/footstep_wood_006.flac",
+   "category": "footstep_wood",
+   "pack": "50 RPG sound effects",
+   "author": "Kenney",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+   "licence_file": "licenses/oga/50-rpg-sound-effects.txt"
+  },
+  {
+   "id": "footstep_wood_011",
+   "file": "footstep_wood/footstep_wood_011.flac",
+   "category": "footstep_wood",
+   "pack": "50 RPG sound effects",
+   "author": "Kenney",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+   "licence_file": "licenses/oga/50-rpg-sound-effects.txt"
+  },
+  {
+   "id": "footstep_wood_016",
+   "file": "footstep_wood/footstep_wood_016.flac",
+   "category": "footstep_wood",
+   "pack": "Steps in wood floor",
+   "author": "mikeask",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/steps-in-wood-floor",
+   "licence_file": "licenses/oga/steps-in-wood-floor.txt"
+  },
+  {
+   "id": "footstep_wood_019",
+   "file": "footstep_wood/footstep_wood_019.flac",
+   "category": "footstep_wood",
+   "pack": "Steps in wood floor",
+   "author": "mikeask",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/steps-in-wood-floor",
+   "licence_file": "licenses/oga/steps-in-wood-floor.txt"
+  },
+  {
+   "id": "glass_break_002",
+   "file": "glass_break/glass_break_002.flac",
+   "category": "glass_break",
+   "pack": "75 CC0 breaking / falling / hit sfx",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+   "licence_file": "licenses/oga/75-cc0-breaking-falling-hit-sfx.txt"
+  },
+  {
+   "id": "hammer_010",
+   "file": "hammer/hammer_010.flac",
+   "category": "hammer",
+   "pack": "68 Workshop Sounds",
+   "author": "bart",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/68-workshop-sounds",
+   "licence_file": "licenses/oga/68-workshop-sounds.txt"
+  },
+  {
+   "id": "hammer_043",
+   "file": "hammer/hammer_043.flac",
+   "category": "hammer",
+   "pack": "68 Workshop Sounds",
+   "author": "bart",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/68-workshop-sounds",
+   "licence_file": "licenses/oga/68-workshop-sounds.txt"
+  },
+  {
+   "id": "hammer_059",
+   "file": "hammer/hammer_059.flac",
+   "category": "hammer",
+   "pack": "68 Workshop Sounds",
+   "author": "bart",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/68-workshop-sounds",
+   "licence_file": "licenses/oga/68-workshop-sounds.txt"
+  },
+  {
+   "id": "hammer_079",
+   "file": "hammer/hammer_079.flac",
+   "category": "hammer",
+   "pack": "68 Workshop Sounds",
+   "author": "bart",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/68-workshop-sounds",
+   "licence_file": "licenses/oga/68-workshop-sounds.txt"
+  },
+  {
+   "id": "hammer_088",
+   "file": "hammer/hammer_088.flac",
+   "category": "hammer",
+   "pack": "68 Workshop Sounds",
+   "author": "bart",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/68-workshop-sounds",
+   "licence_file": "licenses/oga/68-workshop-sounds.txt"
+  },
+  {
+   "id": "hammer_089",
+   "file": "hammer/hammer_089.flac",
+   "category": "hammer",
+   "pack": "68 Workshop Sounds",
+   "author": "bart",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/68-workshop-sounds",
+   "licence_file": "licenses/oga/68-workshop-sounds.txt"
+  },
+  {
+   "id": "impact_000",
+   "file": "impact/impact_000.flac",
+   "category": "impact",
+   "pack": "75 CC0 breaking / falling / hit sfx",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+   "licence_file": "licenses/oga/75-cc0-breaking-falling-hit-sfx.txt"
+  },
+  {
+   "id": "impact_wood_000",
+   "file": "impact_wood/impact_wood_000.flac",
+   "category": "impact_wood",
+   "pack": "75 CC0 breaking / falling / hit sfx",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+   "licence_file": "licenses/oga/75-cc0-breaking-falling-hit-sfx.txt"
+  },
+  {
+   "id": "impact_wood_001",
+   "file": "impact_wood/impact_wood_001.flac",
+   "category": "impact_wood",
+   "pack": "75 CC0 breaking / falling / hit sfx",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+   "licence_file": "licenses/oga/75-cc0-breaking-falling-hit-sfx.txt"
+  },
+  {
+   "id": "impact_wood_002",
+   "file": "impact_wood/impact_wood_002.flac",
+   "category": "impact_wood",
+   "pack": "75 CC0 breaking / falling / hit sfx",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+   "licence_file": "licenses/oga/75-cc0-breaking-falling-hit-sfx.txt"
+  },
+  {
+   "id": "impact_wood_003",
+   "file": "impact_wood/impact_wood_003.flac",
+   "category": "impact_wood",
+   "pack": "75 CC0 breaking / falling / hit sfx",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+   "licence_file": "licenses/oga/75-cc0-breaking-falling-hit-sfx.txt"
+  },
+  {
+   "id": "impact_wood_004",
+   "file": "impact_wood/impact_wood_004.flac",
+   "category": "impact_wood",
+   "pack": "75 CC0 breaking / falling / hit sfx",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+   "licence_file": "licenses/oga/75-cc0-breaking-falling-hit-sfx.txt"
+  },
+  {
+   "id": "impact_wood_005",
+   "file": "impact_wood/impact_wood_005.flac",
+   "category": "impact_wood",
+   "pack": "100 CC0 metal and wood SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+   "licence_file": "licenses/oga/100-cc0-metal-and-wood-sfx.txt"
+  },
+  {
+   "id": "impact_wood_006",
+   "file": "impact_wood/impact_wood_006.flac",
+   "category": "impact_wood",
+   "pack": "100 CC0 metal and wood SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+   "licence_file": "licenses/oga/100-cc0-metal-and-wood-sfx.txt"
+  },
+  {
+   "id": "impact_wood_007",
+   "file": "impact_wood/impact_wood_007.flac",
+   "category": "impact_wood",
+   "pack": "100 CC0 metal and wood SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+   "licence_file": "licenses/oga/100-cc0-metal-and-wood-sfx.txt"
+  },
+  {
+   "id": "impact_wood_010",
+   "file": "impact_wood/impact_wood_010.flac",
+   "category": "impact_wood",
+   "pack": "100 CC0 metal and wood SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+   "licence_file": "licenses/oga/100-cc0-metal-and-wood-sfx.txt"
+  },
+  {
+   "id": "item_drop_002",
+   "file": "item_drop/item_drop_002.flac",
+   "category": "item_drop",
+   "pack": "50 RPG sound effects",
+   "author": "Kenney",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+   "licence_file": "licenses/oga/50-rpg-sound-effects.txt"
+  },
+  {
+   "id": "item_drop_005",
+   "file": "item_drop/item_drop_005.flac",
+   "category": "item_drop",
+   "pack": "80 CC0 RPG SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+   "licence_file": "licenses/oga/80-cc0-rpg-sfx.txt"
+  },
+  {
+   "id": "item_drop_006",
+   "file": "item_drop/item_drop_006.flac",
+   "category": "item_drop",
+   "pack": "80 CC0 RPG SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+   "licence_file": "licenses/oga/80-cc0-rpg-sfx.txt"
+  },
+  {
+   "id": "keys_000",
+   "file": "keys/keys_000.flac",
+   "category": "keys",
+   "pack": "100 CC0 metal and wood SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+   "licence_file": "licenses/oga/100-cc0-metal-and-wood-sfx.txt"
+  },
+  {
+   "id": "keys_001",
+   "file": "keys/keys_001.flac",
+   "category": "keys",
+   "pack": "100 CC0 metal and wood SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+   "licence_file": "licenses/oga/100-cc0-metal-and-wood-sfx.txt"
+  },
+  {
+   "id": "keys_002",
+   "file": "keys/keys_002.flac",
+   "category": "keys",
+   "pack": "100 CC0 metal and wood SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+   "licence_file": "licenses/oga/100-cc0-metal-and-wood-sfx.txt"
+  },
+  {
+   "id": "keys_003",
+   "file": "keys/keys_003.flac",
+   "category": "keys",
+   "pack": "100 CC0 metal and wood SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+   "licence_file": "licenses/oga/100-cc0-metal-and-wood-sfx.txt"
+  },
+  {
+   "id": "latch_000",
+   "file": "latch/latch_000.flac",
+   "category": "latch",
+   "pack": "50 RPG sound effects",
+   "author": "Kenney",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+   "licence_file": "licenses/oga/50-rpg-sound-effects.txt"
+  },
+  {
+   "id": "latch_001",
+   "file": "latch/latch_001.flac",
+   "category": "latch",
+   "pack": "50 RPG sound effects",
+   "author": "Kenney",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+   "licence_file": "licenses/oga/50-rpg-sound-effects.txt"
+  },
+  {
+   "id": "latch_002",
+   "file": "latch/latch_002.flac",
+   "category": "latch",
+   "pack": "80 CC0 RPG SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+   "licence_file": "licenses/oga/80-cc0-rpg-sfx.txt"
+  },
+  {
+   "id": "latch_003",
+   "file": "latch/latch_003.flac",
+   "category": "latch",
+   "pack": "80 CC0 RPG SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+   "licence_file": "licenses/oga/80-cc0-rpg-sfx.txt"
+  },
+  {
+   "id": "latch_004",
+   "file": "latch/latch_004.flac",
+   "category": "latch",
+   "pack": "80 CC0 RPG SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+   "licence_file": "licenses/oga/80-cc0-rpg-sfx.txt"
+  },
+  {
+   "id": "metal_hit_000",
+   "file": "metal_hit/metal_hit_000.flac",
+   "category": "metal_hit",
+   "pack": "75 CC0 breaking / falling / hit sfx",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+   "licence_file": "licenses/oga/75-cc0-breaking-falling-hit-sfx.txt"
+  },
+  {
+   "id": "metal_hit_001",
+   "file": "metal_hit/metal_hit_001.flac",
+   "category": "metal_hit",
+   "pack": "75 CC0 breaking / falling / hit sfx",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+   "licence_file": "licenses/oga/75-cc0-breaking-falling-hit-sfx.txt"
+  },
+  {
+   "id": "metal_hit_003",
+   "file": "metal_hit/metal_hit_003.flac",
+   "category": "metal_hit",
+   "pack": "75 CC0 breaking / falling / hit sfx",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+   "licence_file": "licenses/oga/75-cc0-breaking-falling-hit-sfx.txt"
+  },
+  {
+   "id": "metal_hit_006",
+   "file": "metal_hit/metal_hit_006.flac",
+   "category": "metal_hit",
+   "pack": "50 RPG sound effects",
+   "author": "Kenney",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+   "licence_file": "licenses/oga/50-rpg-sound-effects.txt"
+  },
+  {
+   "id": "metal_hit_007",
+   "file": "metal_hit/metal_hit_007.flac",
+   "category": "metal_hit",
+   "pack": "50 RPG sound effects",
+   "author": "Kenney",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+   "licence_file": "licenses/oga/50-rpg-sound-effects.txt"
+  },
+  {
+   "id": "paper_000",
+   "file": "paper/paper_000.flac",
+   "category": "paper",
+   "pack": "50 RPG sound effects",
+   "author": "Kenney",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+   "licence_file": "licenses/oga/50-rpg-sound-effects.txt"
+  },
+  {
+   "id": "paper_001",
+   "file": "paper/paper_001.flac",
+   "category": "paper",
+   "pack": "50 RPG sound effects",
+   "author": "Kenney",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+   "licence_file": "licenses/oga/50-rpg-sound-effects.txt"
+  },
+  {
+   "id": "paper_002",
+   "file": "paper/paper_002.flac",
+   "category": "paper",
+   "pack": "50 RPG sound effects",
+   "author": "Kenney",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+   "licence_file": "licenses/oga/50-rpg-sound-effects.txt"
+  },
+  {
+   "id": "paper_003",
+   "file": "paper/paper_003.flac",
+   "category": "paper",
+   "pack": "50 RPG sound effects",
+   "author": "Kenney",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+   "licence_file": "licenses/oga/50-rpg-sound-effects.txt"
+  },
+  {
+   "id": "paper_004",
+   "file": "paper/paper_004.flac",
+   "category": "paper",
+   "pack": "50 RPG sound effects",
+   "author": "Kenney",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+   "licence_file": "licenses/oga/50-rpg-sound-effects.txt"
+  },
+  {
+   "id": "paper_005",
+   "file": "paper/paper_005.flac",
+   "category": "paper",
+   "pack": "50 RPG sound effects",
+   "author": "Kenney",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+   "licence_file": "licenses/oga/50-rpg-sound-effects.txt"
+  },
+  {
+   "id": "paper_006",
+   "file": "paper/paper_006.flac",
+   "category": "paper",
+   "pack": "50 RPG sound effects",
+   "author": "Kenney",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+   "licence_file": "licenses/oga/50-rpg-sound-effects.txt"
+  },
+  {
+   "id": "paper_007",
+   "file": "paper/paper_007.flac",
+   "category": "paper",
+   "pack": "50 RPG sound effects",
+   "author": "Kenney",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+   "licence_file": "licenses/oga/50-rpg-sound-effects.txt"
+  },
+  {
+   "id": "pickup_003",
+   "file": "pickup/pickup_003.flac",
+   "category": "pickup",
+   "pack": "80 CC0 RPG SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+   "licence_file": "licenses/oga/80-cc0-rpg-sfx.txt"
+  },
+  {
+   "id": "pop_010",
+   "file": "pop/pop_010.flac",
+   "category": "pop",
+   "pack": "3 Pop Sounds",
+   "author": "wubitog",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/3-pop-sounds",
+   "licence_file": "licenses/oga/3-pop-sounds.txt"
+  },
+  {
+   "id": "pop_016",
+   "file": "pop/pop_016.flac",
+   "category": "pop",
+   "pack": "Pop sounds",
+   "author": "cogitollc",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/pop-sounds",
+   "licence_file": "licenses/oga/pop-sounds.txt"
+  },
+  {
+   "id": "pop_019",
+   "file": "pop/pop_019.flac",
+   "category": "pop",
+   "pack": "Pop sounds",
+   "author": "cogitollc",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/pop-sounds",
+   "licence_file": "licenses/oga/pop-sounds.txt"
+  },
+  {
+   "id": "rock_fall_000",
+   "file": "rock_fall/rock_fall_000.flac",
+   "category": "rock_fall",
+   "pack": "75 CC0 breaking / falling / hit sfx",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+   "licence_file": "licenses/oga/75-cc0-breaking-falling-hit-sfx.txt"
+  },
+  {
+   "id": "rock_fall_005",
+   "file": "rock_fall/rock_fall_005.flac",
+   "category": "rock_fall",
+   "pack": "75 CC0 breaking / falling / hit sfx",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+   "licence_file": "licenses/oga/75-cc0-breaking-falling-hit-sfx.txt"
+  },
+  {
+   "id": "rustle_000",
+   "file": "rustle/rustle_000.flac",
+   "category": "rustle",
+   "pack": "20 Rustles of dry leaves",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/20-rustles-dry-leaves",
+   "licence_file": "licenses/oga/20-rustles-dry-leaves.txt"
+  },
+  {
+   "id": "rustle_001",
+   "file": "rustle/rustle_001.flac",
+   "category": "rustle",
+   "pack": "20 Rustles of dry leaves",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/20-rustles-dry-leaves",
+   "licence_file": "licenses/oga/20-rustles-dry-leaves.txt"
+  },
+  {
+   "id": "rustle_002",
+   "file": "rustle/rustle_002.flac",
+   "category": "rustle",
+   "pack": "20 Rustles of dry leaves",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/20-rustles-dry-leaves",
+   "licence_file": "licenses/oga/20-rustles-dry-leaves.txt"
+  },
+  {
+   "id": "rustle_003",
+   "file": "rustle/rustle_003.flac",
+   "category": "rustle",
+   "pack": "20 Rustles of dry leaves",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/20-rustles-dry-leaves",
+   "licence_file": "licenses/oga/20-rustles-dry-leaves.txt"
+  },
+  {
+   "id": "rustle_006",
+   "file": "rustle/rustle_006.flac",
+   "category": "rustle",
+   "pack": "20 Rustles of dry leaves",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/20-rustles-dry-leaves",
+   "licence_file": "licenses/oga/20-rustles-dry-leaves.txt"
+  },
+  {
+   "id": "rustle_007",
+   "file": "rustle/rustle_007.flac",
+   "category": "rustle",
+   "pack": "20 Rustles of dry leaves",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/20-rustles-dry-leaves",
+   "licence_file": "licenses/oga/20-rustles-dry-leaves.txt"
+  },
+  {
+   "id": "rustle_008",
+   "file": "rustle/rustle_008.flac",
+   "category": "rustle",
+   "pack": "20 Rustles of dry leaves",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/20-rustles-dry-leaves",
+   "licence_file": "licenses/oga/20-rustles-dry-leaves.txt"
+  },
+  {
+   "id": "rustle_009",
+   "file": "rustle/rustle_009.flac",
+   "category": "rustle",
+   "pack": "20 Rustles of dry leaves",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/20-rustles-dry-leaves",
+   "licence_file": "licenses/oga/20-rustles-dry-leaves.txt"
+  },
+  {
+   "id": "rustle_010",
+   "file": "rustle/rustle_010.flac",
+   "category": "rustle",
+   "pack": "20 Rustles of dry leaves",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/20-rustles-dry-leaves",
+   "licence_file": "licenses/oga/20-rustles-dry-leaves.txt"
+  },
+  {
+   "id": "rustle_011",
+   "file": "rustle/rustle_011.flac",
+   "category": "rustle",
+   "pack": "20 Rustles of dry leaves",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/20-rustles-dry-leaves",
+   "licence_file": "licenses/oga/20-rustles-dry-leaves.txt"
+  },
+  {
+   "id": "rustle_012",
+   "file": "rustle/rustle_012.flac",
+   "category": "rustle",
+   "pack": "20 Rustles of dry leaves",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/20-rustles-dry-leaves",
+   "licence_file": "licenses/oga/20-rustles-dry-leaves.txt"
+  },
+  {
+   "id": "rustle_013",
+   "file": "rustle/rustle_013.flac",
+   "category": "rustle",
+   "pack": "20 Rustles of dry leaves",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/20-rustles-dry-leaves",
+   "licence_file": "licenses/oga/20-rustles-dry-leaves.txt"
+  },
+  {
+   "id": "rustle_014",
+   "file": "rustle/rustle_014.flac",
+   "category": "rustle",
+   "pack": "20 Rustles of dry leaves",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/20-rustles-dry-leaves",
+   "licence_file": "licenses/oga/20-rustles-dry-leaves.txt"
+  },
+  {
+   "id": "rustle_015",
+   "file": "rustle/rustle_015.flac",
+   "category": "rustle",
+   "pack": "20 Rustles of dry leaves",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/20-rustles-dry-leaves",
+   "licence_file": "licenses/oga/20-rustles-dry-leaves.txt"
+  },
+  {
+   "id": "rustle_016",
+   "file": "rustle/rustle_016.flac",
+   "category": "rustle",
+   "pack": "20 Rustles of dry leaves",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/20-rustles-dry-leaves",
+   "licence_file": "licenses/oga/20-rustles-dry-leaves.txt"
+  },
+  {
+   "id": "rustle_017",
+   "file": "rustle/rustle_017.flac",
+   "category": "rustle",
+   "pack": "20 Rustles of dry leaves",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/20-rustles-dry-leaves",
+   "licence_file": "licenses/oga/20-rustles-dry-leaves.txt"
+  },
+  {
+   "id": "rustle_018",
+   "file": "rustle/rustle_018.flac",
+   "category": "rustle",
+   "pack": "20 Rustles of dry leaves",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/20-rustles-dry-leaves",
+   "licence_file": "licenses/oga/20-rustles-dry-leaves.txt"
+  },
+  {
+   "id": "rustle_019",
+   "file": "rustle/rustle_019.flac",
+   "category": "rustle",
+   "pack": "20 Rustles of dry leaves",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/20-rustles-dry-leaves",
+   "licence_file": "licenses/oga/20-rustles-dry-leaves.txt"
+  },
+  {
+   "id": "splash_000",
+   "file": "splash/splash_000.flac",
+   "category": "splash",
+   "pack": "40 CC0 water / splash / slime SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+   "licence_file": "licenses/oga/40-cc0-water-splash-slime-sfx.txt"
+  },
+  {
+   "id": "splash_001",
+   "file": "splash/splash_001.flac",
+   "category": "splash",
+   "pack": "40 CC0 water / splash / slime SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+   "licence_file": "licenses/oga/40-cc0-water-splash-slime-sfx.txt"
+  },
+  {
+   "id": "splash_002",
+   "file": "splash/splash_002.flac",
+   "category": "splash",
+   "pack": "40 CC0 water / splash / slime SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+   "licence_file": "licenses/oga/40-cc0-water-splash-slime-sfx.txt"
+  },
+  {
+   "id": "splash_003",
+   "file": "splash/splash_003.flac",
+   "category": "splash",
+   "pack": "40 CC0 water / splash / slime SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+   "licence_file": "licenses/oga/40-cc0-water-splash-slime-sfx.txt"
+  },
+  {
+   "id": "splash_005",
+   "file": "splash/splash_005.flac",
+   "category": "splash",
+   "pack": "40 CC0 water / splash / slime SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+   "licence_file": "licenses/oga/40-cc0-water-splash-slime-sfx.txt"
+  },
+  {
+   "id": "splash_006",
+   "file": "splash/splash_006.flac",
+   "category": "splash",
+   "pack": "40 CC0 water / splash / slime SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+   "licence_file": "licenses/oga/40-cc0-water-splash-slime-sfx.txt"
+  },
+  {
+   "id": "splash_008",
+   "file": "splash/splash_008.flac",
+   "category": "splash",
+   "pack": "40 CC0 water / splash / slime SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+   "licence_file": "licenses/oga/40-cc0-water-splash-slime-sfx.txt"
+  },
+  {
+   "id": "splash_011",
+   "file": "splash/splash_011.flac",
+   "category": "splash",
+   "pack": "40 CC0 water / splash / slime SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+   "licence_file": "licenses/oga/40-cc0-water-splash-slime-sfx.txt"
+  },
+  {
+   "id": "splash_012",
+   "file": "splash/splash_012.flac",
+   "category": "splash",
+   "pack": "40 CC0 water / splash / slime SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+   "licence_file": "licenses/oga/40-cc0-water-splash-slime-sfx.txt"
+  },
+  {
+   "id": "splash_014",
+   "file": "splash/splash_014.flac",
+   "category": "splash",
+   "pack": "40 CC0 water / splash / slime SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+   "licence_file": "licenses/oga/40-cc0-water-splash-slime-sfx.txt"
+  },
+  {
+   "id": "splash_016",
+   "file": "splash/splash_016.flac",
+   "category": "splash",
+   "pack": "6 Short water splashes",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/6-short-water-splashes",
+   "licence_file": "licenses/oga/6-short-water-splashes.txt"
+  },
+  {
+   "id": "splash_018",
+   "file": "splash/splash_018.flac",
+   "category": "splash",
+   "pack": "6 Short water splashes",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/6-short-water-splashes",
+   "licence_file": "licenses/oga/6-short-water-splashes.txt"
+  },
+  {
+   "id": "splash_019",
+   "file": "splash/splash_019.flac",
+   "category": "splash",
+   "pack": "6 Short water splashes",
+   "author": "qubodup",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/6-short-water-splashes",
+   "licence_file": "licenses/oga/6-short-water-splashes.txt"
+  },
+  {
+   "id": "splash_022",
+   "file": "splash/splash_022.flac",
+   "category": "splash",
+   "pack": "100 CC0 SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/100-cc0-sfx",
+   "licence_file": "licenses/oga/100-cc0-sfx.txt"
+  },
+  {
+   "id": "squish_000",
+   "file": "squish/squish_000.flac",
+   "category": "squish",
+   "pack": "40 CC0 water / splash / slime SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+   "licence_file": "licenses/oga/40-cc0-water-splash-slime-sfx.txt"
+  },
+  {
+   "id": "squish_002",
+   "file": "squish/squish_002.flac",
+   "category": "squish",
+   "pack": "40 CC0 water / splash / slime SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+   "licence_file": "licenses/oga/40-cc0-water-splash-slime-sfx.txt"
+  },
+  {
+   "id": "squish_004",
+   "file": "squish/squish_004.flac",
+   "category": "squish",
+   "pack": "40 CC0 water / splash / slime SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+   "licence_file": "licenses/oga/40-cc0-water-splash-slime-sfx.txt"
+  },
+  {
+   "id": "squish_008",
+   "file": "squish/squish_008.flac",
+   "category": "squish",
+   "pack": "40 CC0 water / splash / slime SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+   "licence_file": "licenses/oga/40-cc0-water-splash-slime-sfx.txt"
+  },
+  {
+   "id": "whoosh_001",
+   "file": "whoosh/whoosh_001.flac",
+   "category": "whoosh",
+   "pack": "Air whoosh",
+   "author": "pyranostudios",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/air-whoosh",
+   "licence_file": "licenses/oga/air-whoosh.txt"
+  },
+  {
+   "id": "whoosh_002",
+   "file": "whoosh/whoosh_002.flac",
+   "category": "whoosh",
+   "pack": "Air whoosh",
+   "author": "pyranostudios",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/air-whoosh",
+   "licence_file": "licenses/oga/air-whoosh.txt"
+  },
+  {
+   "id": "whoosh_003",
+   "file": "whoosh/whoosh_003.flac",
+   "category": "whoosh",
+   "pack": "Air whoosh",
+   "author": "pyranostudios",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/air-whoosh",
+   "licence_file": "licenses/oga/air-whoosh.txt"
+  },
+  {
+   "id": "whoosh_004",
+   "file": "whoosh/whoosh_004.flac",
+   "category": "whoosh",
+   "pack": "Air whoosh",
+   "author": "pyranostudios",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/air-whoosh",
+   "licence_file": "licenses/oga/air-whoosh.txt"
+  },
+  {
+   "id": "whoosh_005",
+   "file": "whoosh/whoosh_005.flac",
+   "category": "whoosh",
+   "pack": "Air whoosh",
+   "author": "pyranostudios",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/air-whoosh",
+   "licence_file": "licenses/oga/air-whoosh.txt"
+  },
+  {
+   "id": "whoosh_006",
+   "file": "whoosh/whoosh_006.flac",
+   "category": "whoosh",
+   "pack": "Air whoosh",
+   "author": "pyranostudios",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/air-whoosh",
+   "licence_file": "licenses/oga/air-whoosh.txt"
+  },
+  {
+   "id": "whoosh_011",
+   "file": "whoosh/whoosh_011.flac",
+   "category": "whoosh",
+   "pack": "Air whoosh",
+   "author": "pyranostudios",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/air-whoosh",
+   "licence_file": "licenses/oga/air-whoosh.txt"
+  },
+  {
+   "id": "wood_creak_000",
+   "file": "wood_creak/wood_creak_000.flac",
+   "category": "wood_creak",
+   "pack": "50 RPG sound effects",
+   "author": "Kenney",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+   "licence_file": "licenses/oga/50-rpg-sound-effects.txt"
+  },
+  {
+   "id": "wood_creak_001",
+   "file": "wood_creak/wood_creak_001.flac",
+   "category": "wood_creak",
+   "pack": "50 RPG sound effects",
+   "author": "Kenney",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+   "licence_file": "licenses/oga/50-rpg-sound-effects.txt"
+  },
+  {
+   "id": "wood_creak_002",
+   "file": "wood_creak/wood_creak_002.flac",
+   "category": "wood_creak",
+   "pack": "50 RPG sound effects",
+   "author": "Kenney",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+   "licence_file": "licenses/oga/50-rpg-sound-effects.txt"
+  },
+  {
+   "id": "wood_creak_003",
+   "file": "wood_creak/wood_creak_003.flac",
+   "category": "wood_creak",
+   "pack": "100 CC0 metal and wood SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+   "licence_file": "licenses/oga/100-cc0-metal-and-wood-sfx.txt"
+  },
+  {
+   "id": "wood_creak_004",
+   "file": "wood_creak/wood_creak_004.flac",
+   "category": "wood_creak",
+   "pack": "100 CC0 metal and wood SFX",
+   "author": "rubberduck",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+   "licence_file": "licenses/oga/100-cc0-metal-and-wood-sfx.txt"
+  },
+  {
+   "id": "wood_creak_005",
+   "file": "wood_creak/wood_creak_005.flac",
+   "category": "wood_creak",
+   "pack": "Creaky Door Hinge Spooky",
+   "author": "w.forster.1@gmail.com",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/creaky-door-hinge-spooky",
+   "licence_file": "licenses/oga/creaky-door-hinge-spooky.txt"
+  },
+  {
+   "id": "wood_creak_006",
+   "file": "wood_creak/wood_creak_006.flac",
+   "category": "wood_creak",
+   "pack": "Tree Creaking",
+   "author": "AntumDeluge",
+   "licence": "CC0",
+   "source_url": "https://opengameart.org/content/tree-creaking",
+   "licence_file": "licenses/oga/tree-creaking.txt"
+  }
+ ],
+ "loudness": {
+  "lufs": -24.0,
+  "tp_wav": -4.46999979019165,
+  "ceiling": -2.5
+ },
+ "soundfont_presets_used": [
+  "bank 0 prog 0: Grand Piano",
+  "bank 0 prog 10: Music Box",
+  "bank 0 prog 116: Taiko Drum",
+  "bank 0 prog 119: Reverse Cymbal",
+  "bank 0 prog 121: Breath Noise",
+  "bank 0 prog 14: Tubular Bells",
+  "bank 0 prog 44: Tremolo Strings",
+  "bank 0 prog 45: Pizzicato Strings",
+  "bank 0 prog 47: Timpani",
+  "bank 0 prog 48: Fast Strings",
+  "bank 0 prog 49: Slow Strings",
+  "bank 0 prog 52: Concert Choir",
+  "bank 0 prog 53: Voice Oohs",
+  "bank 0 prog 55: Orchestra Hit",
+  "bank 0 prog 58: Tuba",
+  "bank 0 prog 60: French Horn",
+  "bank 0 prog 61: Brass Section",
+  "bank 0 prog 68: Oboe",
+  "bank 0 prog 70: Bassoon",
+  "bank 0 prog 89: Warm Pad",
+  "bank 0 prog 8: Celeste",
+  "bank 0 prog 92: Bowed Glass",
+  "bank 0 prog 94: Halo Pad",
+  "bank 0 prog 99: Atmosphere",
+  "bank 1 prog 122: Rain",
+  "bank 11 prog 122: Howling Winds",
+  "bank 11 prog 127: Interference (static)",
+  "bank 2 prog 122: Thunder",
+  "bank 2 prog 125: Car-Stop (rail screech)",
+  "bank 3 prog 122: Wind",
+  "bank 4 prog 126: Heart Beat",
+  "bank 6 prog 125: Train (rolling rumble)",
+  "bank 8 prog 116: Concert Bass Drum"
+ ],
+ "soundfont_note": "Ambience/effect presets (Rain, Thunder, Wind, Howling Winds, Heart Beat, Breath Noise, Car-Stop, Train, Interference) are sampled sounds inside the same GeneralUser GS SoundFont (same licence). Reactions = 'Breath Noise' sample (no voice, no words).",
+ "timeline_source": "timeline.json",
+ "duration_s": 521.5,
+ "frames": 12516,
+ "mix_trims_db": {
+  "bed": 2.0,
+  "music": 2.0,
+  "sfx": -4.0,
+  "steps": 0.0,
+  "amb": 2.5,
+  "vox": 0.0,
+  "sting": -11.0
+ }
+}

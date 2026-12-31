@@ -1,0 +1,1743 @@
+{
+ "village": {
+  "doc": "SET A - village at gloomy dawn/day (A1). Grey drizzle default. Notice board with MISSING posters (Mo, Kai; REWARD hidden),\nGrandpa's porch + hinged shutter + candle, Kai's house (room with amber drawings visible through the window),\nMo's and Steve's houses, boarded windows, well, forest-edge fence + gate, Kai's camera in the mud.",
+  "marks": {
+   "board_front": [
+    4.0,
+    11.3,
+    0.0
+   ],
+   "grandpa_window": [
+    -5.5,
+    3.5,
+    1.5
+   ],
+   "grandpa_porch": [
+    -4.3,
+    1.5,
+    0.0
+   ],
+   "grandpa_door": [
+    -4.1,
+    1.5,
+    0.0
+   ],
+   "kai_door": [
+    -4.1,
+    33.5,
+    0.0
+   ],
+   "kai_window_peek": [
+    -4.4,
+    31.5,
+    0.0
+   ],
+   "mo_door": [
+    7.1,
+    39.5,
+    0.0
+   ],
+   "steve_door": [
+    7.1,
+    51.5,
+    0.0
+   ],
+   "steve_window": [
+    12.5,
+    54.5,
+    1.5
+   ],
+   "boarding_house": [
+    6.5,
+    31.0,
+    0.0
+   ],
+   "kai_camera": [
+    1.3,
+    61.2,
+    0.0
+   ],
+   "gate": [
+    0.5,
+    62.0,
+    0.0
+   ],
+   "forest_lane": [
+    0.6,
+    72.0,
+    0.0
+   ],
+   "well": [
+    0.5,
+    20.5,
+    0.0
+   ],
+   "street_south": [
+    0.5,
+    -10.0,
+    0.0
+   ],
+   "plaza": [
+    -2.5,
+    17.0,
+    0.0
+   ],
+   "rivals_enter": [
+    0.5,
+    -18.0,
+    0.0
+   ]
+  },
+  "facing": {
+   "board_front": 180,
+   "grandpa_porch": 90,
+   "kai_window_peek": -90,
+   "kai_door": -90,
+   "steve_door": 90
+  },
+  "paths": {
+   "street_to_gate": 6,
+   "gate_into_forest": 3,
+   "along_fence": 3,
+   "board_to_steve": 4
+  },
+  "cams": {
+   "A1_crane_street": {
+    "loc": [
+     2.8,
+     -14.0,
+     7.5
+    ],
+    "look": [
+     -0.5,
+     22.0,
+     1.2
+    ],
+    "lens": 22,
+    "note": "010 wide crane-down grey village (key from z 14 -> 7.5)"
+   },
+   "A1_board_push": {
+    "loc": [
+     4.3,
+     7.6,
+     1.6
+    ],
+    "look": [
+     4.0,
+     13.0,
+     1.8
+    ],
+    "lens": 30,
+    "note": "011 MS notice board push-in"
+   },
+   "A1_kai_door": {
+    "loc": [
+     -1.6,
+     27.0,
+     1.5
+    ],
+    "look": [
+     -5.6,
+     33.0,
+     1.3
+    ],
+    "lens": 26,
+    "note": "012 MS Steve at Kai's door"
+   },
+   "A1_kai_window": {
+    "loc": [
+     -3.2,
+     32.1,
+     1.75
+    ],
+    "look": [
+     -10.0,
+     31.6,
+     1.4
+    ],
+    "lens": 24,
+    "note": "013 through Kai's window (OTS Steve)"
+   },
+   "A1_forest_edge": {
+    "loc": [
+     -6.5,
+     55.5,
+     1.4
+    ],
+    "look": [
+     0.8,
+     63.0,
+     1.2
+    ],
+    "lens": 22,
+    "note": "014 wide forest edge, fence, camera in mud"
+   },
+   "A1_porch": {
+    "loc": [
+     -0.8,
+     -2.2,
+     1.6
+    ],
+    "look": [
+     -5.0,
+     2.0,
+     1.5
+    ],
+    "lens": 24,
+    "note": "Grandpa on his porch / shutter"
+   },
+   "A1_rivals": {
+    "loc": [
+     -3.0,
+     -8.0,
+     1.0
+    ],
+    "look": [
+     0.5,
+     6.0,
+     1.6
+    ],
+    "lens": 20,
+    "note": "rivals march in (low wide)"
+   },
+   "A1_into_forest": {
+    "loc": [
+     0.0,
+     52.0,
+     0.6
+    ],
+    "look": [
+     0.5,
+     80.0,
+     4.5
+    ],
+    "lens": 18,
+    "note": "two walk into the forest at dusk (low wide)"
+   }
+  },
+  "props": [
+   "candle",
+   "kai_camera",
+   "poster_kai",
+   "poster_mo",
+   "poster_reward",
+   "shutter"
+  ],
+  "lights": [
+   "candle",
+   "fill",
+   "fill2",
+   "kai_room",
+   "sun"
+  ],
+  "weather": "drizzle",
+  "solids": 10028,
+  "qc": []
+ },
+ "steve_interior": {
+  "doc": "SET A' - Steve's room at night: interior x 0..9, y 0..7, height 4 (z 0..4). Left wall (x=0, faces +x): faded MISSING poster of\nhis brother + framed photo of the two brothers (separate prop, can be taken down). Back wall (y=7): 2x2 window to the forest\nwith a sill (white lamp + compass marks). Front wall (y=-1) is a SEPARATE object 'steve_frontwall' (hide for cutaway wides).",
+  "marks": {
+   "photo_wall": [
+    0.06,
+    4.3,
+    1.85
+   ],
+   "poster_wall": [
+    0.0,
+    2.6,
+    2.0
+   ],
+   "steve_at_wall": [
+    1.3,
+    3.5,
+    0.0
+   ],
+   "sill_lamp": [
+    6.6,
+    6.8,
+    1.0
+   ],
+   "sill_compass": [
+    7.5,
+    6.78,
+    1.0
+   ],
+   "steve_at_window": [
+    7.0,
+    5.6,
+    0.0
+   ],
+   "door_in": [
+    4.5,
+    0.6,
+    0.0
+   ]
+  },
+  "facing": {
+   "steve_at_wall": -90,
+   "steve_at_window": 180
+  },
+  "paths": {},
+  "cams": {
+   "A1_wall_push": {
+    "loc": [
+     3.6,
+     3.4,
+     1.65
+    ],
+    "look": [
+     0.0,
+     3.4,
+     1.95
+    ],
+    "lens": 24,
+    "note": "018 MS Steve's house, push-in on the wall (poster + photo)"
+   },
+   "A1_steve_cu": {
+    "loc": [
+     2.9,
+     2.2,
+     1.55
+    ],
+    "look": [
+     1.3,
+     3.5,
+     1.55
+    ],
+    "lens": 35,
+    "note": "019 CU Steve with compass, looks at the forest window"
+   },
+   "E_room_wide": {
+    "loc": [
+     8.1,
+     0.5,
+     2.6
+    ],
+    "look": [
+     2.0,
+     5.5,
+     1.3
+    ],
+    "lens": 18,
+    "note": "154 Steve's room at night (frontwall can stay)"
+   },
+   "E_sill_cu": {
+    "loc": [
+     7.3,
+     5.6,
+     1.35
+    ],
+    "look": [
+     7.3,
+     7.2,
+     1.0
+    ],
+    "lens": 40,
+    "note": "155 CU compass on the windowsill, lamp + forest behind"
+   },
+   "cutaway_wide": {
+    "loc": [
+     4.5,
+     -5.5,
+     2.6
+    ],
+    "look": [
+     4.5,
+     4.0,
+     1.4
+    ],
+    "lens": 20,
+    "note": "dollhouse wide (hide props['front_wall'])"
+   }
+  },
+  "props": [
+   "candle",
+   "front_wall",
+   "photo",
+   "poster_brother",
+   "white_lamp"
+  ],
+  "lights": [
+   "candle",
+   "moon",
+   "room_fill",
+   "window_moon"
+  ],
+  "weather": "none",
+  "solids": 5252,
+  "qc": []
+ },
+ "dark_forest": {
+  "doc": "SET B - huge dark forest at dusk (A2): winding trail, giant 2x2 oaks + spruces, scratched warning marks (eyes + crossed\nlantern) on trunks, Kai's footprints + burned rings, firefly bushes, the rivals' PIT TRAP (leaf cover = prop) + net sign,\nblack stream with a fallen-log bridge (prop, walkable), a far warm hut window (Wick's hut is set wick_hut).",
+  "marks": {
+   "mark_tree_1": [
+    4.4,
+    13.0,
+    0.0
+   ],
+   "mark_decal_1": [
+    5.0,
+    13.0,
+    1.55
+   ],
+   "prints": [
+    1.43,
+    46.5,
+    0.0
+   ],
+   "bushes": [
+    3.53,
+    59.0,
+    0.0
+   ],
+   "pit": [
+    0.0,
+    55.0,
+    0.0
+   ],
+   "pit_sign": [
+    2.6,
+    53.2,
+    0.0
+   ],
+   "bridge_near": [
+    -1.42,
+    63.2,
+    0.0
+   ],
+   "bridge_far": [
+    -1.42,
+    71.8,
+    0.0
+   ],
+   "bridge_mid": [
+    -1.42,
+    67.5,
+    0.48
+   ],
+   "far_bank_eyes": [
+    4.08,
+    80.0,
+    1.9
+   ],
+   "far_hut": [
+    2.79,
+    124.0,
+    0.0
+   ],
+   "shape_in_trees": [
+    -8.92,
+    40.0,
+    0.0
+   ],
+   "trail_a": [
+    1.49,
+    9.0,
+    0.0
+   ],
+   "trail_b": [
+    2.29,
+    7.5,
+    0.0
+   ]
+  },
+  "facing": {
+   "mark_tree_1": 90
+  },
+  "paths": {
+   "trail": 19,
+   "trail_after_bridge": 13
+  },
+  "cams": {
+   "A2_track_side": {
+    "loc": [
+     -2.06,
+     5.0,
+     1.4
+    ],
+    "look": [
+     1.79,
+     9.0,
+     1.5
+    ],
+    "lens": 24,
+    "note": "030 tracking side, rain starts"
+   },
+   "A2_mark_ms": {
+    "loc": [
+     2.4,
+     12.2,
+     1.6
+    ],
+    "look": [
+     5.0,
+     13.0,
+     1.5
+    ],
+    "lens": 32,
+    "note": "032 MS scratched mark in torchlight"
+   },
+   "A2_prints_low": {
+    "loc": [
+     1.76,
+     42.4,
+     0.35
+    ],
+    "look": [
+     1.25,
+     48.0,
+     0.0
+    ],
+    "lens": 24,
+    "note": "035 LOW CU prints + burned rings"
+   },
+   "A2_pov_trunks": {
+    "loc": [
+     2.69,
+     33.0,
+     1.6
+    ],
+    "look": [
+     -8.92,
+     40.0,
+     1.6
+    ],
+    "lens": 30,
+    "note": "036 POV between trunks (shape_in_trees)"
+   },
+   "A2_bushes": {
+    "loc": [
+     -0.89,
+     55.6,
+     1.3
+    ],
+    "look": [
+     3.83,
+     59.5,
+     0.7
+    ],
+    "lens": 26,
+    "note": "038 MS bushes / fireflies"
+   },
+   "A2_pit_low": {
+    "loc": [
+     -2.3,
+     51.5,
+     0.45
+    ],
+    "look": [
+     0.5,
+     55.5,
+     0.2
+    ],
+    "lens": 22,
+    "note": "040 LOW CU boot on leaves (pit)"
+   },
+   "A2_bridge_wide": {
+    "loc": [
+     -7.44,
+     62.28,
+     2.0
+    ],
+    "look": [
+     -1.42,
+     67.5,
+     0.4
+    ],
+    "lens": 22,
+    "note": "042 WIDE fallen-log bridge over the black stream [auto-nudged 2.0 m]"
+   },
+   "A2_far_bank_pov": {
+    "loc": [
+     3.08,
+     78.5,
+     1.7
+    ],
+    "look": [
+     -1.42,
+     66.0,
+     0.8
+    ],
+    "lens": 30,
+    "note": "043 POV from the far bank (eyes watch)"
+   },
+   "A2_knock_wide": {
+    "loc": [
+     -0.2,
+     100.0,
+     1.3
+    ],
+    "look": [
+     2.79,
+     124.0,
+     1.4
+    ],
+    "lens": 28,
+    "note": "045 WIDE rain heavier, knocking from the dark"
+   }
+  },
+  "props": [
+   "fireflies",
+   "log_bridge",
+   "pit_cover"
+  ],
+  "lights": [
+   "dusk",
+   "far_hut",
+   "fill0",
+   "fill1",
+   "fill2",
+   "fill3",
+   "fill4",
+   "fill5",
+   "fill6",
+   "fill7",
+   "fill8"
+  ],
+  "weather": "rain",
+  "solids": 11463,
+  "qc": []
+ },
+ "wick_hut": {
+  "doc": "SET C - the Lantern Keeper's moss-roofed hut in a forest clearing (A3). Interior x -3..3, y 1..6, height 4 (z 0..4).\nFront wall (y=0, door + window + loose SHUTTER prop) is a separate object 'hut_frontwall' for interior cutaway wides.\nInside: stove + chimney, table with music box, shelf with jars + Mo's yellow button, 9 AMBER lanterns on the ceiling (each own\nmaterial/light, props['ceiling_lanterns']), a bare back wall for the giant shadow.",
+  "marks": {
+   "music_box": [
+    0.9,
+    3.5,
+    0.82
+   ],
+   "mo_button": [
+    3.6,
+    3.85,
+    1.66
+   ],
+   "wick_door": [
+    0.5,
+    -0.8,
+    0.0
+   ],
+   "arrive": [
+    0.5,
+    -4.5,
+    0.0
+   ],
+   "stove_steve": [
+    -2.0,
+    4.8,
+    0.0
+   ],
+   "stove_rocky": [
+    -1.0,
+    2.2,
+    0.0
+   ],
+   "wick_table": [
+    1.9,
+    4.9,
+    0.0
+   ],
+   "shadow_wall": [
+    0.5,
+    6.95,
+    1.8
+   ],
+   "window_fog": [
+    -1.5,
+    0.95,
+    1.9
+   ],
+   "window_watch": [
+    -1.5,
+    1.4,
+    0.0
+   ]
+  },
+  "facing": {
+   "wick_door": 0,
+   "arrive": 180
+  },
+  "paths": {
+   "approach": 3
+  },
+  "cams": {
+   "A3_door_ms": {
+    "loc": [
+     1.6,
+     -4.0,
+     1.5
+    ],
+    "look": [
+     0.5,
+     0.0,
+     1.6
+    ],
+    "lens": 28,
+    "note": "048 MS the door opens (exterior)"
+   },
+   "A3_inside_wide": {
+    "loc": [
+     2.9,
+     1.1,
+     2.3
+    ],
+    "look": [
+     -1.2,
+     5.0,
+     1.0
+    ],
+    "lens": 16,
+    "note": "049 WIDE inside: stove, lanterns, soup"
+   },
+   "A3_cutaway": {
+    "loc": [
+     0.5,
+     -6.5,
+     2.4
+    ],
+    "look": [
+     0.5,
+     4.0,
+     1.6
+    ],
+    "lens": 22,
+    "note": "interior dollhouse wide (hide props['front_wall'])"
+   },
+   "A3_shelf_pov": {
+    "loc": [
+     1.6,
+     2.6,
+     1.6
+    ],
+    "look": [
+     3.6,
+     3.85,
+     1.6
+    ],
+    "lens": 40,
+    "note": "053 INSERT shelf / Mo's button (Rocky POV)"
+   },
+   "A3_shadow_wall": {
+    "loc": [
+     0.0,
+     1.3,
+     1.4
+    ],
+    "look": [
+     0.5,
+     6.9,
+     2.0
+    ],
+    "lens": 22,
+    "note": "056 lightning: Wick's shadow on the back wall"
+   },
+   "A3_ext_wide": {
+    "loc": [
+     -3.0,
+     -10.5,
+     2.2
+    ],
+    "look": [
+     0.5,
+     1.5,
+     2.8
+    ],
+    "lens": 20,
+    "note": "061 WIDE outside, hut in the rain, Wick in the window"
+   }
+  },
+  "props": [
+   "ceiling_lanterns",
+   "front_wall",
+   "gift_lantern",
+   "mo_button",
+   "music_box",
+   "shutter",
+   "table_lantern"
+  ],
+  "lights": [
+   "cold_amb",
+   "door_glow",
+   "moon",
+   "moon_key",
+   "stove",
+   "winL",
+   "winR"
+  ],
+  "weather": "rain",
+  "solids": 10206,
+  "qc": []
+ },
+ "fog_forest": {
+  "doc": "SET D - foggy clearing at the mountain foot (A4): open meadow with boulders + dead trees, edge forest silhouettes,\na RIDGE (z up to 7) with a big dead tree 'arms out' + eyes mark beside it, the mountain behind. Dense fog default.",
+  "marks": {
+   "ridge_tree": [
+    2.5,
+    50.5,
+    7.0
+   ],
+   "ridge_eyes": [
+    4.3,
+    50.2,
+    8.85
+   ],
+   "hero_stop": [
+    0.5,
+    0.0,
+    0.0
+   ],
+   "rivals": [
+    1.5,
+    9.0,
+    0.0
+   ],
+   "amber_light": [
+    4.5,
+    26.0,
+    0.0
+   ],
+   "eyes": [
+    -3.5,
+    20.0,
+    0.0
+   ],
+   "net_drop": [
+    1.9,
+    12.0,
+    0.0
+   ],
+   "rivals_b": [
+    0.6,
+    10.8,
+    0.0
+   ],
+   "rocky_quit": [
+    0.5,
+    -6.0,
+    0.0
+   ],
+   "ridge_view": [
+    0.5,
+    30.0,
+    0.0
+   ]
+  },
+  "facing": {
+   "hero_stop": 0,
+   "rivals": 180
+  },
+  "paths": {
+   "rivals_to_lure": 3,
+   "to_ridge": 3
+  },
+  "cams": {
+   "A4_fog_wide": {
+    "loc": [
+     -3.5,
+     -9.0,
+     1.4
+    ],
+    "look": [
+     1.0,
+     8.0,
+     1.6
+    ],
+    "lens": 22,
+    "note": "062 WIDE fog rolls in"
+   },
+   "A4_rivals_lure": {
+    "loc": [
+     -2.5,
+     4.0,
+     1.2
+    ],
+    "look": [
+     4.0,
+     24.0,
+     1.8
+    ],
+    "lens": 24,
+    "note": "065 WIDE amber light beyond the rivals"
+   },
+   "A4_eyes_wide": {
+    "loc": [
+     6.0,
+     6.0,
+     1.5
+    ],
+    "look": [
+     -3.5,
+     20.0,
+     1.8
+    ],
+    "lens": 26,
+    "note": "067 WIDE white eyes near the rivals"
+   },
+   "A4_net_ground": {
+    "loc": [
+     4.6,
+     9.4,
+     0.9
+    ],
+    "look": [
+     1.8,
+     12.6,
+     0.1
+    ],
+    "lens": 28,
+    "note": "069 only the net + shovel lie on the grass"
+   },
+   "A4_ridge": {
+    "loc": [
+     0.0,
+     26.0,
+     1.2
+    ],
+    "look": [
+     2.5,
+     50.5,
+     11.0
+    ],
+    "lens": 28,
+    "note": "073 MS ridge in moonlight: dead tree, then eyes"
+   }
+  },
+  "props": [
+   "amber_lure",
+   "eyes",
+   "moon_disc",
+   "net_shovel"
+  ],
+  "lights": [
+   "cold_amb",
+   "moon"
+  ],
+  "weather": "fog",
+  "solids": 9437,
+  "qc": []
+ },
+ "mine_entrance": {
+  "doc": "SET E5 - old mine mouth in a cliff (A5): tunnel x -3..3 (7 wide), z 0..4 (5 high), rails from the meadow deep inside,\ndark-oak frame + supports, broken minecart, dead trees. Storm default (rain + lightning). Compass-on-rails mark inside.",
+  "marks": {
+   "entrance": [
+    0.5,
+    16.0,
+    0.0
+   ],
+   "inside_entrance": [
+    0.5,
+    21.0,
+    0.0
+   ],
+   "compass_rails": [
+    0.8,
+    31.0,
+    0.0
+   ],
+   "rocky_mouth": [
+    0.5,
+    19.5,
+    0.0
+   ],
+   "herobrine_outside": [
+    -1.5,
+    4.0,
+    0.0
+   ],
+   "tunnel_far": [
+    0.5,
+    70.0,
+    0.0
+   ],
+   "approach": [
+    0.5,
+    -8.0,
+    0.0
+   ],
+   "approach_b": [
+    2.1,
+    -6.6,
+    0.0
+   ]
+  },
+  "facing": {
+   "herobrine_outside": 0,
+   "rocky_mouth": 180
+  },
+  "paths": {
+   "run_in": 3,
+   "steve_into_dark": 3
+  },
+  "cams": {
+   "A5_storm_wide": {
+    "loc": [
+     5.0,
+     -16.0,
+     2.2
+    ],
+    "look": [
+     0.0,
+     16.0,
+     4.5
+    ],
+    "lens": 20,
+    "note": "076 WIDE storm hits, they run into the mine"
+   },
+   "A5_from_inside": {
+    "loc": [
+     0.3,
+     32.0,
+     1.3
+    ],
+    "look": [
+     -1.0,
+     4.0,
+     1.9
+    ],
+    "lens": 22,
+    "note": "077 WIDE from inside looking out (silhouette in the rain)"
+   },
+   "A5_tunnel_pov": {
+    "loc": [
+     0.6,
+     20.0,
+     1.65
+    ],
+    "look": [
+     0.5,
+     70.0,
+     1.6
+    ],
+    "lens": 30,
+    "note": "080 POV Steve: amber light far in the tunnel"
+   },
+   "A5_compass_low": {
+    "loc": [
+     1.9,
+     28.6,
+     0.35
+    ],
+    "look": [
+     0.8,
+     31.0,
+     0.0
+    ],
+    "lens": 30,
+    "note": "084 LOW MS compass on the rails"
+   },
+   "A5_rocky_mouth": {
+    "loc": [
+     2.3,
+     26.0,
+     1.5
+    ],
+    "look": [
+     0.4,
+     17.5,
+     1.7
+    ],
+    "lens": 26,
+    "note": "085 MS Rocky alone at the entrance, storm behind"
+   }
+  },
+  "props": [
+   "compass_on_rails",
+   "frame_lantern",
+   "minecart"
+  ],
+  "lights": [
+   "cold_amb",
+   "moon",
+   "tunnel_fill"
+  ],
+  "weather": "storm",
+  "solids": 5243,
+  "qc": []
+ },
+ "mine_tunnels": {
+  "doc": "SET F - the mine (B1). Rock only as a 2-block shell around carved space. Main tunnel x -3..3 (7 wide, z 0..4: 5 high, supports\nevery 6 m -> clear 5x4), water gutter at x=2; JUNCTION room y 56..66; RIGHT tunnel (+x, eyes) ; LEFT tunnel (-x) y 58..63 with\nthe arrow mark, a FLOODED DIP (x -40..-32, knee deep), AMBER wall lanterns (x -44..-72, props['wall_lanterns'] each own mat/light),\na stepped SLOPE down (x -76..-92, -8 m) with rails, broken track end + sand pile and the amber cavern glow at x -100.",
+  "marks": {
+   "start": [
+    0.0,
+    3.0,
+    0.0
+   ],
+   "torch_on_rails": [
+    0.4,
+    12.0,
+    0.0
+   ],
+   "junction": [
+    0.5,
+    61.0,
+    0.0
+   ],
+   "right_eyes": [
+    40.0,
+    60.5,
+    1.9
+   ],
+   "hide_beam": [
+    -12.6,
+    59.4,
+    0.0
+   ],
+   "arrow_mark": [
+    -22.0,
+    59.0,
+    0.0
+   ],
+   "flooded_mid": [
+    -36.0,
+    60.5,
+    -1.0
+   ],
+   "monocle": [
+    -35.0,
+    61.3,
+    -0.13
+   ],
+   "lanterns_start": [
+    -46.0,
+    59.7,
+    0.0
+   ],
+   "slope_top": [
+    -74.5,
+    60.5,
+    0.0
+   ],
+   "slope_bottom": [
+    -93.0,
+    60.5,
+    -8.0
+   ],
+   "track_end": [
+    -96.0,
+    60.5,
+    -8.0
+   ],
+   "sand": [
+    -98.0,
+    60.5,
+    -6.0
+   ],
+   "cavern_mouth": [
+    -99.5,
+    60.5,
+    -8.0
+   ],
+   "scratch_main": [
+    -2.4,
+    46.0,
+    0.0
+   ]
+  },
+  "facing": {
+   "start": 0,
+   "junction": 90
+  },
+  "paths": {
+   "main": 3,
+   "left_tunnel": 2,
+   "left_after_dip": 2,
+   "right_tunnel": 2,
+   "cart_ride": 11
+  },
+  "cams": {
+   "B1_track_behind": {
+    "loc": [
+     -0.9,
+     0.6,
+     2.0
+    ],
+    "look": [
+     -0.9,
+     12.0,
+     1.5
+    ],
+    "lens": 22,
+    "note": "086 TRACKING behind Rocky, beam only"
+   },
+   "B1_cart_back": {
+    "loc": [
+     1.3,
+     20.0,
+     1.4
+    ],
+    "look": [
+     0.0,
+     34.0,
+     0.6
+    ],
+    "lens": 26,
+    "note": "088/089 cart in the background (moves closer)"
+   },
+   "B1_junction_wide": {
+    "loc": [
+     -0.5,
+     50.5,
+     2.6
+    ],
+    "look": [
+     0.5,
+     61.5,
+     1.2
+    ],
+    "lens": 18,
+    "note": "091 WIDE junction, three tunnels"
+   },
+   "B1_right_pov": {
+    "loc": [
+     3.5,
+     60.5,
+     1.6
+    ],
+    "look": [
+     40.0,
+     60.5,
+     1.8
+    ],
+    "lens": 30,
+    "note": "092 POV right tunnel: white eyes far away"
+   },
+   "B1_left_chase": {
+    "loc": [
+     -16.0,
+     61.5,
+     1.6
+    ],
+    "look": [
+     -4.0,
+     60.5,
+     1.3
+    ],
+    "lens": 24,
+    "note": "094 tracking chase in the left tunnel"
+   },
+   "B1_flooded": {
+    "loc": [
+     -30.0,
+     61.8,
+     1.2
+    ],
+    "look": [
+     -37.0,
+     60.5,
+     -0.1
+    ],
+    "lens": 26,
+    "note": "102 MS water dip (monocle floats)"
+   },
+   "B1_lanterns_wide": {
+    "loc": [
+     -41.5,
+     60.0,
+     1.6
+    ],
+    "look": [
+     -72.0,
+     61.0,
+     2.0
+    ],
+    "lens": 20,
+    "note": "103 WIDE wall lanterns light up one by one"
+   },
+   "B1_slope_ride": {
+    "loc": [
+     -79.0,
+     62.4,
+     1.3
+    ],
+    "look": [
+     -90.0,
+     60.5,
+     -6.5
+    ],
+    "lens": 24,
+    "note": "106/107 minecart ride down the slope"
+   },
+   "B1_cavern_glow": {
+    "loc": [
+     -92.0,
+     61.2,
+     -6.8
+    ],
+    "look": [
+     -100.5,
+     60.5,
+     -6.3
+    ],
+    "lens": 26,
+    "note": "108 WIDE amber glow at the end of the tunnel"
+   }
+  },
+  "props": [
+   "cart_end",
+   "cart_main",
+   "cart_slope",
+   "monocle",
+   "wall_lanterns"
+  ],
+  "lights": [
+   "cav_glow",
+   "fill0",
+   "fill1",
+   "fill2",
+   "fill3",
+   "fill4",
+   "fill5",
+   "fill6",
+   "fill7"
+  ],
+  "weather": "none",
+  "solids": 169,
+  "qc": []
+ },
+ "amber_cavern": {
+  "doc": "SET G - the Amber Cavern: huge dome (x -22..22, y 14..54, up to z ~17), entrance tunnel from the south (x -2..2, y 0..16,\nz 0..3), arc of 6 seat stones (seat_mo, seat_brick, seat_fuse, seat_kai, seat_steve, seat_empty) around the stone PLATFORM\n(lantern altar) with the HUGE amber lantern, amber crystal clusters, Rocky's hiding boulder, ceiling CRACK with storm light.",
+  "marks": {
+   "seat_mo": [
+    -7.28,
+    40.05,
+    0.54
+   ],
+   "moth_mo": [
+    -7.28,
+    40.05,
+    2.3
+   ],
+   "seat_brick": [
+    -4.67,
+    37.53,
+    0.54
+   ],
+   "moth_brick": [
+    -4.67,
+    37.53,
+    2.3
+   ],
+   "seat_fuse": [
+    -1.31,
+    36.17,
+    0.54
+   ],
+   "moth_fuse": [
+    -1.31,
+    36.17,
+    2.3
+   ],
+   "seat_kai": [
+    2.31,
+    36.17,
+    0.54
+   ],
+   "moth_kai": [
+    2.31,
+    36.17,
+    2.3
+   ],
+   "seat_steve": [
+    5.67,
+    37.53,
+    0.54
+   ],
+   "moth_steve": [
+    5.67,
+    37.53,
+    2.3
+   ],
+   "seat_empty": [
+    8.28,
+    40.05,
+    0.54
+   ],
+   "moth_empty": [
+    8.28,
+    40.05,
+    2.3
+   ],
+   "mouth": [
+    0.5,
+    15.5,
+    0.0
+   ],
+   "rocky_hide": [
+    -4.4,
+    18.6,
+    0.0
+   ],
+   "platform": [
+    0.5,
+    45.5,
+    1.0
+   ],
+   "altar_front": [
+    0.5,
+    41.2,
+    0.0
+   ],
+   "herobrine_step": [
+    -1.5,
+    24.0,
+    0.0
+   ],
+   "lantern_man": [
+    0.5,
+    39.5,
+    0.0
+   ],
+   "crack": [
+    6.0,
+    39.0,
+    12.0
+   ],
+   "wick_seat_steve": [
+    2.5,
+    37.5,
+    0.0
+   ],
+   "rocky_peek": [
+    -2.4,
+    24.6,
+    0.0
+   ],
+   "seat_kai_stand": [
+    3.21,
+    35.57,
+    0.0
+   ]
+  },
+  "facing": {
+   "seat_mo": 125.0,
+   "seat_brick": 147.0,
+   "seat_fuse": 169.0,
+   "seat_kai": -169.0,
+   "seat_steve": -147.0,
+   "seat_empty": -125.0,
+   "seat_kai_stand": -169.0,
+   "mouth": 0,
+   "rocky_hide": 0,
+   "lantern_man": 180
+  },
+  "paths": {
+   "entrance_in": 3,
+   "along_rows": 3
+  },
+  "cams": {
+   "B2_reveal_crane": {
+    "loc": [
+     0.3,
+     21.0,
+     3.2
+    ],
+    "look": [
+     0.5,
+     40.0,
+     1.0
+    ],
+    "lens": 18,
+    "note": "109 WIDE cavern reveal, crane-down from the mouth"
+   },
+   "B2_rows_track": {
+    "loc": [
+     0.5,
+     31.0,
+     1.3
+    ],
+    "look": [
+     -6.0,
+     38.0,
+     0.9
+    ],
+    "lens": 26,
+    "note": "110 TRACKING along the rows (sleepers)"
+   },
+   "B2_seat_steve": {
+    "loc": [
+     6.5,
+     35.5,
+     1.5
+    ],
+    "look": [
+     5.67,
+     37.53,
+     1.2
+    ],
+    "lens": 30,
+    "note": "111 MS last stone: Steve"
+   },
+   "B2_rocky_cu": {
+    "loc": [
+     -2.6,
+     20.4,
+     1.9
+    ],
+    "look": [
+     -4.4,
+     18.6,
+     1.9
+    ],
+    "lens": 34,
+    "note": "113 CU Rocky behind the boulder"
+   },
+   "C_wide_behind": {
+    "loc": [
+     -3.5,
+     17.0,
+     2.2
+    ],
+    "look": [
+     0.5,
+     40.0,
+     2.4
+    ],
+    "lens": 20,
+    "note": "121 WIDE behind Rocky (eyes open behind him)"
+   },
+   "C_altar_cu": {
+    "loc": [
+     0.5,
+     41.5,
+     2.2
+    ],
+    "look": [
+     0.5,
+     45.5,
+     2.3
+    ],
+    "lens": 34,
+    "note": "128 CU the huge lantern cracks"
+   }
+  },
+  "props": [
+   "altar_lantern"
+  ],
+  "lights": [
+   "cold_fill",
+   "crack",
+   "dome0",
+   "dome1",
+   "dome2",
+   "mouth_fill",
+   "rows"
+  ],
+  "weather": "none",
+  "solids": 1032,
+  "qc": []
+ },
+ "forest_edge_end": {
+  "doc": "SET E - the SAME village at night in thick fog (ending): last tree by the gate where Herobrine stops, Steve's house window\nwith the WHITE lamp facing the forest, Grandpa's porch with his AMBER lantern (prop, blow-out-able), warm doorways.",
+  "marks": {
+   "board_front": [
+    4.0,
+    11.3,
+    0.0
+   ],
+   "grandpa_window": [
+    -5.5,
+    3.5,
+    1.5
+   ],
+   "grandpa_porch": [
+    -4.3,
+    1.5,
+    0.0
+   ],
+   "grandpa_door": [
+    -4.1,
+    1.5,
+    0.0
+   ],
+   "kai_door": [
+    -4.1,
+    33.5,
+    0.0
+   ],
+   "kai_window_peek": [
+    -4.4,
+    31.5,
+    0.0
+   ],
+   "mo_door": [
+    7.1,
+    39.5,
+    0.0
+   ],
+   "steve_door": [
+    7.1,
+    51.5,
+    0.0
+   ],
+   "steve_window": [
+    12.5,
+    54.5,
+    1.5
+   ],
+   "boarding_house": [
+    6.5,
+    31.0,
+    0.0
+   ],
+   "kai_camera": [
+    1.3,
+    61.2,
+    0.0
+   ],
+   "gate": [
+    0.5,
+    62.0,
+    0.0
+   ],
+   "forest_lane": [
+    0.6,
+    72.0,
+    0.0
+   ],
+   "well": [
+    0.5,
+    20.5,
+    0.0
+   ],
+   "street_south": [
+    0.5,
+    -10.0,
+    0.0
+   ],
+   "plaza": [
+    -2.5,
+    17.0,
+    0.0
+   ],
+   "rivals_enter": [
+    0.5,
+    -18.0,
+    0.0
+   ],
+   "window_lamp": [
+    12.35,
+    53.8,
+    1.0
+   ],
+   "herobrine_stop": [
+    1.4,
+    67.4,
+    0.0
+   ],
+   "steve_at_gate": [
+    -0.5,
+    64.9,
+    0.0
+   ]
+  },
+  "facing": {
+   "board_front": 180,
+   "grandpa_porch": 90,
+   "kai_window_peek": -90,
+   "kai_door": -90,
+   "steve_door": 90,
+   "herobrine_stop": 200,
+   "steve_at_gate": 20
+  },
+  "paths": {
+   "street_to_gate": 6,
+   "gate_into_forest": 3,
+   "along_fence": 3,
+   "board_to_steve": 4,
+   "kids_out_of_fog": 4
+  },
+  "cams": {
+   "E_forest_edge": {
+    "loc": [
+     1.2,
+     57.4,
+     1.5
+    ],
+    "look": [
+     0.5,
+     67.0,
+     1.8
+    ],
+    "lens": 28,
+    "note": "146 wide forest edge: Herobrine at the last tree, Steve pulls his hand"
+   },
+   "E_kids_from_fog": {
+    "loc": [
+     -1.8,
+     50.0,
+     1.0
+    ],
+    "look": [
+     0.6,
+     72.0,
+     1.4
+    ],
+    "lens": 22,
+    "note": "147 kids walk out of the fog toward the lights"
+   },
+   "E_porch": {
+    "loc": [
+     -1.2,
+     -2.6,
+     1.5
+    ],
+    "look": [
+     -4.0,
+     1.5,
+     1.8
+    ],
+    "lens": 26,
+    "note": "Grandpa + amber lantern on the porch"
+   },
+   "E_window_ext": {
+    "loc": [
+     11.0,
+     59.0,
+     1.6
+    ],
+    "look": [
+     12.5,
+     54.5,
+     1.4
+    ],
+    "lens": 30,
+    "note": "Steve's window from the forest side: white lamp"
+   },
+   "E_endcard_hill": {
+    "loc": [
+     6.0,
+     -34.0,
+     20.0
+    ],
+    "look": [
+     0.0,
+     40.0,
+     0.0
+    ],
+    "lens": 26,
+    "note": "155 END CARD: village from the hill in fog"
+   }
+  },
+  "props": [
+   "candle",
+   "grandpa_lantern",
+   "kai_camera",
+   "poster_kai",
+   "poster_mo",
+   "poster_reward",
+   "shutter",
+   "white_lamp"
+  ],
+  "lights": [
+   "candle",
+   "cold_amb",
+   "cold_amb2",
+   "kai_doorway",
+   "kai_room",
+   "mo_doorway",
+   "moon"
+  ],
+  "weather": "fog",
+  "solids": 10028,
+  "qc": []
+ }
+}
