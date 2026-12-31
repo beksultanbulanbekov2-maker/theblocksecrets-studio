@@ -31,6 +31,16 @@ C = {
                 cloth=((255, 226, 96), (250, 198, 40), (206, 154, 18)), pants=((158, 102, 56), (130, 80, 42), (98, 58, 28)),
                 shoe=((96, 66, 44), (72, 48, 30), (48, 30, 18)), cap=None,
                 eye=((80, 170, 120), (40, 120, 80)), mouth=(120, 40, 36), tongue=(230, 96, 100), brow=(190, 88, 18)),
+    # STEVE (our own pixel art in the classic scheme) and his brother HEROBRINE (same family look: paler/greyer skin,
+    # darker shirt, solid glowing white eyes). Own fringe/face layouts, own shading, darker collar + sleeve hems.
+    "steve": dict(skin=((210, 156, 116), (192, 138, 98), (158, 108, 74)), hair=((76, 50, 30), (58, 38, 22), (38, 24, 13)),
+                  cloth=((52, 198, 204), (28, 168, 176), (14, 124, 132)), pants=((72, 68, 180), (52, 48, 150), (36, 33, 112)),
+                  shoe=((84, 84, 90), (62, 62, 68), (42, 42, 46)), cap=None,
+                  eye=((128, 116, 236), (84, 70, 204)), mouth=(112, 62, 44), tongue=(210, 96, 96), brow=(46, 30, 17)),
+    "herobrine": dict(skin=((182, 146, 124), (164, 128, 106), (132, 100, 82)), hair=((64, 44, 28), (48, 32, 19), (32, 21, 12)),
+                      cloth=((22, 136, 142), (12, 110, 116), (6, 80, 86)), pants=((60, 56, 150), (42, 39, 122), (28, 26, 90)),
+                      shoe=((70, 70, 74), (52, 52, 56), (36, 36, 40)), cap=None,
+                      eye=((255, 255, 255), (255, 255, 255)), mouth=(96, 64, 50), tongue=(96, 64, 50), brow=(40, 26, 15)),
 }
 YEL = ((255, 236, 110), (255, 212, 30), (214, 168, 10))
 
@@ -72,7 +82,11 @@ def paint_limb(A, part, k, arm):
         for j in range(fh):
             for i in range(fw):
                 edge_sh = (i == fw - 1 and side in ("front", "left")) or (i == 0 and side in ("back", "right"))
-                if arm:
+                if arm and k in ("herobrine", "steve"):                          # short sleeves
+                    if j <= 3: col = c["cloth"][0] if j == 0 else (c["cloth"][2] if edge_sh else c["cloth"][1])
+                    elif j == 4: col = c["cloth"][2]                                     # sleeve hem (darker)
+                    else: col = c["skin"][2] if (edge_sh or j == 11) else (c["skin"][0] if j == 5 and side == "front" else c["skin"][1])
+                elif arm:
                     if j >= 10: t = c["skin"]                                  # hand
                     elif j == 9: t = YEL if k == "rocky" else c["cloth"]          # cuff / reflective stripe
                     else: t = c["cloth"]
@@ -118,6 +132,11 @@ def paint_body(A, k):
                     if side == "front" and j <= 1 and i in (3, 4): col = c["cloth"][2]        # v-neck
                     if side == "front" and i in (3, 4) and 2 <= j <= 9 and j % 3 == 2: col = (236, 226, 200)   # buttons
                     if j == 11: col = c["cloth"][2]
+                elif k in ("herobrine", "steve"):
+                    if j == 0: col = c["cloth"][2] if (side == "front" and 2 <= i <= 5) else c["cloth"][0]   # darker round collar
+                    if side == "front" and j == 1 and i in (3, 4): col = c["cloth"][2]                   # collar dip
+                    if side == "front" and j in (5, 6) and i in (1, 6): col = c["cloth"][2]              # fold shadow
+                    if j == 11: col = c["cloth"][2]                                                       # hem
                 elif k == "kai":
                     if side in ("front", "back") and i in (1, 6) and j <= 7: col = c["pants"][1]   # overall straps
                     if j >= 7: col = c["pants"][1] if not (j == 7 and side == "front" and 2 <= i <= 5) else c["pants"][2]
@@ -191,8 +210,41 @@ EXPRS = ["neutral", "smile", "happy", "grin", "excited", "laugh", "laugh2", "tal
          "scared", "eek", "sad", "angry", "focus", "smirk", "sleepy", "phew", "relief"]
 
 
+def face_hb(n):
+    """Herobrine face (n = 8 classic / 16 split grid): own side-parted fringe, straight heavy brows, SOLID WHITE eyes
+    (no pupils, 2x1 MC px each), nose + mouth shadow. Same face for every expression (he never emotes)."""
+    c = C["herobrine"]; sk, hr = c["skin"], c["hair"]; q = n // 8
+    im = Image.new("RGBA", (n, n), sk[1] + (255,))
+    def BIG(x, y, col):
+        for dx in range(q):
+            for dy in range(q): im.putpixel((q * x + dx, q * y + dy), tuple(col) + (255,))
+    for x in range(8): BIG(x, 0, hr[1] if x % 3 else hr[2])
+    for x in range(8):
+        if x not in (5, 6): BIG(x, 1, hr[1])
+    BIG(5, 1, sk[0]); BIG(6, 1, sk[0]); BIG(4, 1, hr[2])
+    BIG(0, 2, hr[1]); BIG(7, 2, hr[2]); BIG(0, 3, hr[2])
+    for x in (1, 2, 5, 6): BIG(x, 3, c["brow"])
+    BIG(3, 3, sk[2])
+    for x in (1, 2, 5, 6): BIG(x, 4, (255, 255, 255))
+    BIG(0, 4, sk[2]); BIG(7, 4, sk[2])
+    BIG(3, 5, sk[2]); BIG(4, 5, sk[2])
+    BIG(2, 6, sk[2]); BIG(5, 6, sk[2])
+    BIG(3, 6, c["mouth"]); BIG(4, 6, c["mouth"])
+    BIG(3, 7, sk[2]); BIG(4, 7, sk[2])
+    return im
+
+
+def eye_mask_hb(n):
+    im = Image.new("RGB", (n, n), (0, 0, 0)); q = n // 8
+    for x in (1, 2, 5, 6):
+        for dx in range(q):
+            for dy in range(q): im.putpixel((q * x + dx, q * 4 + dy), (255, 255, 255))
+    return im
+
+
 def face_A(k, e):
     """classic 8x8 MC-skin face: 2x1 eyes (white + iris), brow pixel rows, mouth pixels, hair fringe"""
+    if k == "herobrine": return face_hb(8)
     c = C[k]; im = Image.new("RGBA", (8, 8), c["skin"][1] + (255,)); P = lambda x, y, col: im.putpixel((x, y), tuple(col) + (255,))
     hr = c["hair"]
     for x in range(8): P(x, 0, hr[1]); P(x, 1, hr[1] if (k == "rocky" or x not in (3, 4)) else c["skin"][0])
@@ -240,6 +292,7 @@ def face_A(k, e):
 def face_B(k, e):
     """16x16 grid = MC pixels split in 2: hair stays chunky (2x2 blocks); eyes 2x2 MC px (white | iris + 1 sub-px highlight),
     tilted brows, bigger mouth shapes - still pixel art, still a Minecraft-skin face."""
+    if k == "herobrine": return face_hb(16)
     c = C[k]; sk, hr = c["skin"], c["hair"]
     im = Image.new("RGBA", (16, 16), sk[1] + (255,))
     def P(x, y, col):
@@ -251,6 +304,8 @@ def face_B(k, e):
     for x in range(8):
         if k == "rocky" or x not in (3, 4): BIG(x, 1, hr[1] if x % 3 else hr[2])
     if k == "pip": BIG(3, 1, sk[0]); BIG(4, 1, sk[0]); P(6, 2, hr[1]); P(7, 2, hr[1]); P(6, 3, hr[1])
+    if k == "steve":
+        BIG(3, 1, hr[1]); BIG(4, 1, hr[2]); BIG(2, 1, sk[0]); P(10, 2, hr[1]); P(11, 2, hr[1]); P(10, 3, hr[1])
     BIG(0, 2, hr[1]); BIG(7, 2, hr[1])
     if k == "rocky": BIG(0, 3, hr[2]); BIG(7, 3, hr[2])
     # eyes: rows 7-10 (MC rows 3.5-5), left eye cols 2-5, right eye cols 10-13
@@ -303,6 +358,8 @@ def face_B(k, e):
     elif e == "phew": R(7, 12, 8, 14, m)
     elif e == "sleepy": R(7, 13, 8, 13, m)
     else: R(6, 13, 9, 13, m)
+    if k == "steve":                                           # light stubble shadow along the jaw
+        for x in (3, 4, 11, 12): P(x, 15, sk[2])
     if k == "grandpa":                                         # white beard frame (chunky) + moustache
         for (x, y) in ((0, 6), (1, 6), (6, 6), (7, 6), (0, 7), (1, 7), (2, 7), (5, 7), (6, 7), (7, 7)): BIG(x, y, hr[1])
         for x in range(5, 11): P(x, 11, hr[0])
@@ -311,6 +368,7 @@ def face_B(k, e):
 
 def blink(k, var):
     c = C[k]; n = 8 if var == "A" else 16; im = Image.new("RGBA", (n, n), CLEAR)
+    if k == "herobrine": return im                          # he never blinks
     P = lambda x, y, col: im.putpixel((x, y), tuple(col) + (255,))
     if var == "A":
         for x in (1, 2, 5, 6): P(x, 4, c["skin"][2])
@@ -324,7 +382,9 @@ def blink(k, var):
 
 if __name__ == "__main__":
     sheet = Image.new("RGBA", (64 * 8 * 2 + 16, 64 * 8 + 8), (90, 160, 90, 255))
-    for i, k in enumerate(("pip", "rocky", "grandpa", "kai")):
+    for var, n in (("A", 8), ("B", 16)):
+        eye_mask_hb(n).resize((256, 256), Image.NEAREST).save(os.path.join(OUT, f"herobrine_{var}_eyemask.png"))
+    for i, k in enumerate(("pip", "rocky", "grandpa", "kai", "steve", "herobrine")):
         a = atlas(k)
         if i < 2: sheet.alpha_composite(a.resize((512, 512), Image.NEAREST), (i * 528, 4))
         for var, fn in (("A", face_A), ("B", face_B)):

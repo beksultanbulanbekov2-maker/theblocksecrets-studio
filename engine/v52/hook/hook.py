@@ -534,7 +534,7 @@ def setup_grade():
     div = n.new(MATH); div.operation = "DIVIDE"; l.new(sub.outputs[0], div.inputs[0]); l.new(add.outputs[0], div.inputs[1])
     mr = n.new(MATH); mr.operation = "MULTIPLY_ADD"; mr.use_clamp = True
     l.new(div.outputs[0], mr.inputs[0]); mr.inputs[1].default_value = 1.6; mr.inputs[2].default_value = -0.4
-    hs = n.new("CompositorNodeHueSat"); l.new(img, inp(hs, ["Image"])); setv(hs, ["Saturation"], 0.4)
+    hs = n.new("CompositorNodeHueSat"); l.new(img, inp(hs, ["Image"])); setv(hs, ["Saturation"], float(os.environ.get("HOOK_COLDSAT", "0.4")))
     cold = mix("MULTIPLY", 1.0, hs.outputs[0], (0.70, 0.92, 1.14, 1))
     hs2 = n.new("CompositorNodeHueSat"); l.new(img, inp(hs2, ["Image"])); setv(hs2, ["Saturation"], 0.9)
     graded = mix("MIX", mr.outputs[0], cold, hs2.outputs[0])
