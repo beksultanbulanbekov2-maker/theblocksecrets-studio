@@ -1,0 +1,146 @@
+[
+ {
+  "id": "thunder_roll",
+  "file": "thunder_roll.flac",
+  "source": "rain-thunder.ogg 21.0-31.5s",
+  "pack": "User login",
+  "author": "WuxiaScrub",
+  "licence": "CC0",
+  "url": "https://opengameart.org/content/rain-long-thunder"
+ },
+ {
+  "id": "thunder_crack",
+  "file": "thunder_crack.flac",
+  "source": "rain-thunder.ogg 21.6-25.0s",
+  "pack": "User login",
+  "author": "WuxiaScrub",
+  "licence": "CC0",
+  "url": "https://opengameart.org/content/rain-long-thunder"
+ },
+ {
+  "id": "sizzle_1",
+  "file": "sizzle_1.flac",
+  "source": "steam hisses - Marker #1.wav",
+  "pack": "User login",
+  "author": "bart",
+  "licence": "CC0",
+  "url": "https://opengameart.org/content/steam-release-sounds"
+ },
+ {
+  "id": "sizzle_2",
+  "file": "sizzle_2.flac",
+  "source": "steam hisses - Marker #2.wav",
+  "pack": "User login",
+  "author": "bart",
+  "licence": "CC0",
+  "url": "https://opengameart.org/content/steam-release-sounds"
+ },
+ {
+  "id": "sizzle_3",
+  "file": "sizzle_3.flac",
+  "source": "steam hisses - Marker #3.wav",
+  "pack": "User login",
+  "author": "bart",
+  "licence": "CC0",
+  "url": "https://opengameart.org/content/steam-release-sounds"
+ },
+ {
+  "id": "sizzle_4",
+  "file": "sizzle_4.flac",
+  "source": "steam hisses - Marker #4.wav",
+  "pack": "User login",
+  "author": "bart",
+  "licence": "CC0",
+  "url": "https://opengameart.org/content/steam-release-sounds"
+ },
+ {
+  "id": "sizzle_5",
+  "file": "sizzle_5.flac",
+  "source": "steam hisses - Marker #5.wav",
+  "pack": "User login",
+  "author": "bart",
+  "licence": "CC0",
+  "url": "https://opengameart.org/content/steam-release-sounds"
+ },
+ {
+  "id": "teleport_1",
+  "file": "teleport_1.flac",
+  "source": "teleport_01.ogg",
+  "pack": "User login",
+  "author": "rubberduck",
+  "licence": "CC0",
+  "url": "https://opengameart.org/content/50-cc0-sci-fi-sfx"
+ },
+ {
+  "id": "teleport_2",
+  "file": "teleport_2.flac",
+  "source": "teleport_02.ogg",
+  "pack": "User login",
+  "author": "rubberduck",
+  "licence": "CC0",
+  "url": "https://opengameart.org/content/50-cc0-sci-fi-sfx"
+ },
+ {
+  "id": "heartbeat_slow",
+  "file": "heartbeat_slow.flac",
+  "source": "heartbeat_slow_0.wav",
+  "pack": "User login",
+  "author": "bart",
+  "licence": "CC0",
+  "url": "https://opengameart.org/content/heartbeat-sounds"
+ },
+ {
+  "id": "heartbeat_fast",
+  "file": "heartbeat_fast.flac",
+  "source": "heartbeat_fast_0.wav",
+  "pack": "User login",
+  "author": "bart",
+  "licence": "CC0",
+  "url": "https://opengameart.org/content/heartbeat-sounds"
+ },
+ {
+  "id": "whimper_1",
+  "file": "whimper_1.flac",
+  "source": "Sad Dog.wav",
+  "pack": "User login",
+  "author": "pauliuw",
+  "licence": "CC0",
+  "url": "https://opengameart.org/content/dog-sounds"
+ },
+ {
+  "id": "whimper_2",
+  "file": "whimper_2.flac",
+  "source": "Sad Dog 1.wav",
+  "pack": "User login",
+  "author": "pauliuw",
+  "licence": "CC0",
+  "url": "https://opengameart.org/content/dog-sounds"
+ },
+ {
+  "id": "dog_1",
+  "file": "dog_1.flac",
+  "source": "Dog.wav",
+  "pack": "User login",
+  "author": "pauliuw",
+  "licence": "CC0",
+  "url": "https://opengameart.org/content/dog-sounds"
+ },
+ {
+  "id": "dog_2",
+  "file": "dog_2.flac",
+  "source": "Dog 1.wav",
+  "pack": "User login",
+  "author": "pauliuw",
+  "licence": "CC0",
+  "url": "https://opengameart.org/content/dog-sounds"
+ },
+ {
+  "id": "dog_3",
+  "file": "dog_3.flac",
+  "source": "Dog 2.wav",
+  "pack": "User login",
+  "author": "pauliuw",
+  "licence": "CC0",
+  "url": "https://opengameart.org/content/dog-sounds"
+ }
+]
